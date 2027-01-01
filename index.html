@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Osaka family trip guide</title>
+<meta name="claude:search" content="An interactive, phone-first guide to a four-day family trip in Osaka, January 3 to 6, styled like a Japanese magazine with illustrated covers and food pictures. Pick a day, switch between two routes or see both, swipe through several restaurant cards for each meal with scores, video links, hours and booking methods, and see the day on a simplified map. A button at the top switches the whole guide between Korean and English, and Japanese names stay visible. Like a travel itinerary app or trip planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f3f3f1);--mute:light-dark(#5a5a5a,#b4b4b0);--line:light-dark(#d9d9d9,#3a3a3a);--card:light-dark(#fff,#111);--soft:light-dark(#f3f3f2,#1f1f1f);--kid:light-dark(#d13b18,#ff805a);--gma:light-dark(#05747f,#45c5d0);--meet:light-dark(#1d4f93,#8ab8f5);--land:light-dark(#f1f1ee,#1b1c1c);--water:light-dark(#9fd0ea,#24506e);--park:light-dark(#cfe2c2,#23382a);--metro:light-dark(#9c9c9c,#555)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:122px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h2,h3,h4,.num,.v{font-family:"Shippori Mincho","Nanum Myeongjo",serif;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}ul{list-style:none;margin:0;padding:0}
+:focus-visible{outline:3px solid var(--meet);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.ko{color:var(--mute);font-size:15px}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ink)}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto}.days{grid-column:1/-1}.seg,.lang{border-top:1px solid var(--line)}.lang{display:flex;align-items:center;padding-left:10px}.lang button{border:1px solid var(--ink);background:none;font-size:14px;line-height:1;padding:0 9px;height:44px;min-width:44px}.lang button+button{border-left:0}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}[lang=ja]:not(.v){font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif}.opt>.ko{display:block}.crave h3{margin-bottom:10px}button.meet small .ko{font-size:14.5px;font-weight:400;line-height:1.5;font-family:"Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",sans-serif}.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.days button{background:none;border:0;border-bottom:4px solid transparent;padding:8px 2px 5px;min-height:56px;line-height:1.2;color:var(--mute)}
+.days b{display:block;font:700 19px/1.2 "Shippori Mincho",serif}.days span{font-size:13px}
+.days button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--kid)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg button{border:0;background:none;min-height:44px;color:var(--mute);font-size:15px}.seg button i{font-style:normal;font-size:13.5px;margin-left:5px}
+.seg button[aria-pressed=true]{color:var(--ink);font-weight:700}.seg button[aria-pressed=false] .dot{opacity:.3}
+.seg .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+@media(min-width:820px){.bar .wrap{grid-template-columns:1.35fr 1fr auto;gap:24px}.days{grid-column:auto}.seg,.lang{border:0}.seg button{min-height:56px}html{scroll-padding-top:78px}}
+.cover{position:relative;overflow:hidden}.cover svg{display:block;width:100%;height:clamp(250px,44vw,560px)}
+.cover .v{position:absolute;right:max(20px,calc(50vw - 600px));top:20px;writing-mode:vertical-rl;font-weight:800;font-size:clamp(58px,9vw,112px);line-height:1;color:#fff}
+.cover .hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:end;padding-top:22px;padding-bottom:18px}
+.num{font-size:clamp(100px,16vw,168px);line-height:.74;letter-spacing:-.05em;padding-bottom:.05em}
+.cover h1{margin:0;font:700 clamp(27px,5vw,48px)/1.12 "Shippori Mincho","Nanum Myeongjo",serif}.cover .hd p{margin:5px 0 0;color:var(--mute);font-size:15px;line-height:1.4}
+.now{border-block:1px solid var(--ink);font-size:14.5px}.now .wrap{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding-top:9px;padding-bottom:9px}
+.now button,.acts button{border:1px solid var(--ink);background:none;padding:6px 14px;min-height:44px;font-size:14.5px}
+.grid{display:grid;gap:30px;padding-top:20px}
+@media(min-width:1000px){.grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;align-items:start}.mapbox{position:sticky;top:78px}.mapwrap{height:calc(100vh - 230px)!important;max-height:720px!important}}
+.mapwrap{position:relative;height:52vh;min-height:320px;max-height:460px;overflow:hidden;background:var(--land)}
+#map{width:100%;height:100%;display:block;touch-action:manipulation}
+.tools{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:6px}
+.tools button{background:var(--bg);border:1px solid var(--ink);padding:6px 10px;min-height:44px;font-size:14px}.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);padding:8px 0 0}.legend span{display:inline-flex;align-items:center;gap:6px}.legend svg{flex:none}
+.land{fill:var(--land)}.park{fill:var(--park)}.river{stroke:var(--water);fill:none;stroke-linecap:round}.metro{stroke:var(--metro);fill:none;stroke-linejoin:round}
+.mtxt{fill:var(--mute)}.atxt{fill:var(--mute);opacity:.8;font-weight:700}.lg{fill:none;stroke-linecap:round}.lg.kids{stroke:var(--kid)}.lg.gma{stroke:var(--gma)}
+.mk{cursor:pointer}.mk circle,.mk rect{stroke:var(--card)}.mk.kids .b{fill:var(--kid)}.mk.gma .b{fill:var(--gma)}.mk.meet .b{fill:var(--meet)}.mk.home .b{fill:var(--ink)}
+.mk text{fill:light-dark(#fff,#111);font-weight:700;text-anchor:middle;dominant-baseline:central}.mk .ring{fill:none;stroke:var(--ink);opacity:0}.mk.on .ring{opacity:1}
+.lbl{fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--land);stroke-linejoin:round}
+.lead{margin:0 0 14px;font-size:17.5px;line-height:1.55;max-width:62ch}
+.tog b{color:var(--meet)}.tog{margin-bottom:12px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}.acts button.on{background:var(--ink);color:var(--bg)}
+.slot{border-top:1px solid var(--ink);padding:14px 0 26px}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px;margin-bottom:12px}
+.sh .sl{font:700 30px/1.25 "Shippori Mincho","Nanum Myeongjo",serif}.sh .sl i{font-style:normal;font-size:19px;color:var(--mute);margin-left:9px}.sh .hint{color:var(--mute);font-size:15px}
+.meetbar{background:var(--meet);color:var(--bg);padding:8px 14px;font-weight:700;font-size:15px;margin-bottom:14px}
+.rc+.rc{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.rt{font-weight:700;font-size:16px;margin-bottom:6px}.rc.kids .rt{color:var(--kid)}.rc.gma .rt{color:var(--gma)}
+.rc h3{font-size:19px;margin:0}
+.steps{margin-bottom:12px}.steps li,.tags li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:3px 0}.steps li>span:first-child,.tags li>span:first-child{text-align:center}
+.stop{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.stop.on{background:var(--soft);box-shadow:-10px 0 0 var(--soft),10px 0 0 var(--soft)}
+.pin{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:light-dark(#fff,#111);font-weight:700;font-size:16px}.pin.kids{background:var(--kid)}.pin.gma{background:var(--gma)}.pin.meet{background:var(--meet)}.pin.home{background:var(--ink);color:var(--bg)}.pin svg{width:18px;height:18px;fill:currentColor}
+.nm b{display:block;font:700 20px/1.3 "Shippori Mincho","Nanum Myeongjo",serif}.nm .ko{display:block}
+.tags{margin-top:6px;font-size:15px;line-height:1.5}
+.gm{align-self:start;font-size:14.5px;border:1px solid var(--ink);padding:0 13px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.leg{display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin-left:17px;padding:4px 0 8px 29px;border-left:2px dotted var(--mute);font-size:14.5px;color:var(--mute)}.leg.taxi{border-left-style:solid}.leg.train{border-left-style:dashed}
+.leg a{font-weight:700;color:var(--ink);text-underline-offset:3px;padding:9px 0}
+.pickh{margin:10px 0 10px}.pickh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}.arr{display:none;gap:6px}@media(hover:hover){.arr{display:flex}}.arr button{border:1px solid var(--ink);background:none;width:46px;height:44px;font-size:18px}@media(max-width:480px){.days span{font-size:12.5px;white-space:nowrap;letter-spacing:-.03em}.seg button{padding:0;font-size:14.5px;white-space:nowrap}.seg .dot{margin-right:4px}}.pickh p{margin:0;color:var(--mute);font-size:15px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:20px;margin:0 -20px 20px;padding:0 20px 10px;position:relative}
+.opt{flex:0 0 min(290px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;border-bottom:1px solid var(--ink)}
+.ph svg{display:block;width:100%;height:auto}.opt h4{font-size:24px;line-height:1.2;margin:12px 0 0}.opt .ko{margin:2px 0 0}.opt .d{margin:8px 0 10px;line-height:1.5}
+.opt .tags{margin:0 0 14px;font-size:14.5px}.opt .tags li{border-top:1px solid var(--line);padding:6px 0;grid-template-columns:22px minmax(0,1fr)}.opt .tags a{text-underline-offset:3px;padding:4px 0}
+.opt .go{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding-bottom:16px}.opt button{border:1px solid var(--ink);background:none;min-height:46px;font-size:15px}.opt.pick button{background:var(--kid);border-color:var(--kid);color:light-dark(#fff,#111);font-weight:700}.opt .gm{min-height:46px}
+.same{margin:4px 0 12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips .lab{width:100%;font-size:14px;color:var(--mute)}
+.chip{border:1px solid var(--line);background:none;padding:6px 14px;min-height:44px;font-size:15px}.chip em{font-style:normal;font-size:13px;margin-left:6px;color:var(--meet)}.chip small{font-size:13px;margin-left:6px;opacity:.75}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}.chip[aria-pressed=true] em{color:inherit}
+.endrow{font-size:15px;color:var(--mute);padding:4px 0}
+.next{display:flex;justify-content:space-between;gap:10px;margin:14px 0 6px}.next button{border:1px solid var(--ink);background:none;padding:10px 18px;min-height:48px}
+section.more{padding-top:44px;padding-bottom:4px}section.more h2{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0 0 12px;padding-top:16px;border-top:1px solid var(--ink)}section.more h2 i{font-style:normal;color:var(--mute);font-size:19px;margin-left:10px}
+.crave{display:grid;gap:30px 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}.crave h3{font-size:25px;line-height:1.2;margin:12px 0 0}.crave p{margin:2px 0 8px}
+.crave li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.crave a{text-decoration:none}.crave a b{display:block;text-decoration:underline;text-underline-offset:3px;font-weight:700}.crave a span{display:block;font-size:14.5px;color:var(--mute);line-height:1.45}.crave em{font:700 22px/1.3 "Shippori Mincho",serif}
+.meets{display:grid;gap:0 24px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}button.meet{border:0;border-top:1px solid var(--line);text-align:left;background:none;padding:12px 0}.meet b{display:block;color:var(--meet);font-size:14.5px}.meet span{font:700 20px/1.3 "Shippori Mincho",serif}.meet small{display:block;color:var(--mute);font-size:14.5px;margin-top:2px}
+.checks label{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}.checks input{width:24px;height:24px;flex:none;margin-top:1px;accent-color:var(--kid)}.checks input:checked+span{text-decoration:line-through;color:var(--mute)}
+@media(min-width:900px){.checks{columns:2;column-gap:40px}.checks li{break-inside:avoid}}
+.fine{font-size:14.5px;color:var(--mute);border-top:1px solid var(--ink);padding:14px 0 34px;margin:0}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+<nav class="days" id="days" role="tablist" aria-label="Trip day"></nav>
+<div class="seg" id="views" role="group" aria-label="Whose route"></div>
+<div class="lang" id="lang" role="group" aria-label="Language · 언어"><button data-lang="ko" lang="ko">한국어</button><button data-lang="en" lang="en">EN</button></div>
+</div></div>
+<header class="cover" id="cover"></header>
+<div class="now" id="now"></div>
+<main class="wrap grid">
+
+<section class="plan"><div class="dh" id="dh"></div><div id="slots"></div><div class="next" id="next"></div></section>
+<section class="mapbox" aria-label="Map of the day">
+<div class="mapwrap"><svg id="map" role="img" aria-label="Simplified map of the day's stops and travel lines"></svg>
+<div class="tools" id="tools"></div></div>
+<div class="legend" id="legend"></div>
+</section>
+</main>
+<section class="more wrap"><h2 data-t="Food by craving">Food by craving</h2><p class="lead" data-t="The number is the Tabelog score, where 3.5 is high. Hours are normal hours, not confirmed for New Year.">The number is the Tabelog score, where 3.5 is high. Hours are normal hours, not confirmed for New Year.</p><div class="crave"><article><div class="ph" data-f="nigiri"></div><h3 data-t="Kobe beef sushi">Kobe beef sushi</h3><ul><li><a href="https://restaurant.ikyu.com/148757/plan12855012" target="_blank" rel="noopener"><b data-t="Gotengo ¥8,800 course">Gotengo ¥8,800 course</b><span lang="ja">和牛 焼肉 すき焼き 五天五 道頓堀</span><span data-t="Matsusaka, Omi and Kobe beef, plus wagyu sushi with uni. The sushi’s brand is not stated">Matsusaka, Omi and Kobe beef, plus wagyu sushi with uni. The sushi’s brand is not stated</span></a><em>3.58</em></li><li><a href="https://tabelog.com/osaka/A2701/A270202/27098969/" target="_blank" rel="noopener"><b data-t="Wanomiya Set C">Wanomiya Set C</b><span lang="ja">神戸牛和ノ宮 道頓堀店</span><span data-t="3 pieces of Kobe beef sushi, ¥3,740">3 pieces of Kobe beef sushi, ¥3,740</span></a><em>3.13</em></li><li><a href="https://restaurant.ikyu.com/121870/" target="_blank" rel="noopener"><b data-t="Tao, near Sakaisuji-Hommachi">Tao, near Sakaisuji-Hommachi</b><span lang="ja">和流歳彩 多を</span><span data-t="About ¥13,000, book ahead, closed Mondays">About ¥13,000, book ahead, closed Mondays</span></a><em></em></li></ul></article><article><div class="ph" data-f="tako"></div><h3 data-t="Takoyaki">Takoyaki</h3><ul><li><a href="https://tabelog.com/osaka/A2701/A270101/27012248/" target="_blank" rel="noopener"><b data-t="Hanadako, Umeda">Hanadako, Umeda</b><span lang="ja">はなだこ</span><span data-t="10 AM to 9:45 PM">10 AM to 9:45 PM</span></a><em>3.49</em></li><li><a href="https://tabelog.com/osaka/A2701/A270202/27002320/" target="_blank" rel="noopener"><b data-t="Wanaka, Sennichimae">Wanaka, Sennichimae</b><span lang="ja">たこ焼道楽 わなか 千日前本店</span><span data-t="Hours not confirmed">Hours not confirmed</span></a><em>3.49</em></li><li><a href="https://tabelog.com/osaka/A2701/A270202/27051667/" target="_blank" rel="noopener"><b data-t="Acchichi Honpo, Dotonbori">Acchichi Honpo, Dotonbori</b><span lang="ja">あっちち本舗</span><span data-t="9 AM to 2 AM">9 AM to 2 AM</span></a><em>3.49</em></li></ul></article><article><div class="ph" data-f="yaki"></div><h3 data-t="Yakiniku">Yakiniku</h3><ul><li><a href="https://tabelog.com/osaka/A2701/A270202/27128100/" target="_blank" rel="noopener"><b data-t="Kitan, Hozenji">Kitan, Hozenji</b><span lang="ja">焼肉 㐂舌 法善寺</span><span data-t="¥8,000 to ¥10,000, also open for lunch">¥8,000 to ¥10,000, also open for lunch</span></a><em>3.56</em></li><li><a href="https://www.hotpepper.jp/strJ001258214/" target="_blank" rel="noopener"><b data-t="Gorichan, Umeda">Gorichan, Umeda</b><span lang="ja">焼肉ごりちゃん 梅田本店</span><span data-t="¥5,000 to ¥6,000, from 5 PM, book by phone">¥5,000 to ¥6,000, from 5 PM, book by phone</span></a><em>3.46</em></li><li><a href="https://tabelog.com/osaka/A2701/A270202/27006636/" target="_blank" rel="noopener"><b data-t="Takara, Sennichimae">Takara, Sennichimae</b><span lang="ja">焼肉 宝</span><span data-t="¥4,000 to ¥10,000, cash only, smoking">¥4,000 to ¥10,000, cash only, smoking</span></a><em>3.23</em></li></ul></article><article><div class="ph" data-f="sushi"></div><h3 data-t="Sushi">Sushi</h3><ul><li><a href="https://tabelog.com/osaka/A2701/A270201/27140321/" target="_blank" rel="noopener"><b data-t="Ginza Onodera conveyor, Shinsaibashi">Ginza Onodera conveyor, Shinsaibashi</b><span lang="ja">廻転鮨 銀座おのでら 大阪店</span><span data-t="11 AM to 10 PM, queues">11 AM to 10 PM, queues</span></a><em>3.48</em></li><li><a href="https://tabelog.com/osaka/A2701/A270202/27025397/" target="_blank" rel="noopener"><b data-t="Kurogin tuna bowls, Kuromon">Kurogin tuna bowls, Kuromon</b><span lang="ja">まぐろ屋 黒銀</span><span data-t="¥1,500 to ¥4,000">¥1,500 to ¥4,000</span></a><em>3.43</em></li><li><a href="https://tabelog.com/osaka/A2701/A270202/27130472/" target="_blank" rel="noopener"><b data-t="Sashisu, Namba Walk">Sashisu, Namba Walk</b><span lang="ja">すし酒場 さしす</span><span data-t="¥2,000 to ¥5,000, no bookings">¥2,000 to ¥5,000, no bookings</span></a><em>3.39</em></li></ul></article><article><div class="ph" data-f="parfait"></div><h3 data-t="Dessert">Dessert</h3><ul><li><a href="https://tabelog.com/osaka/A2701/A270202/27015375/" target="_blank" rel="noopener"><b data-t="Meoto Zenzai, Hozenji">Meoto Zenzai, Hozenji</b><span lang="ja">夫婦善哉</span><span data-t="Under ¥1,000">Under ¥1,000</span></a><em>3.58</em></li><li><a href="https://tabelog.com/osaka/A2701/A270101/27130931/" target="_blank" rel="noopener"><b data-t="Grenier mille-feuille, Umeda">Grenier mille-feuille, Umeda</b><span lang="ja">グルニエ 梅田</span><span data-t="¥1,000 to ¥2,000">¥1,000 to ¥2,000</span></a><em>3.55</em></li><li><a href="https://tabelog.com/osaka/rstLst/?vs=1&amp;sa=大阪府&amp;sk=パフェテリア パル&amp;sw=パフェテリア パル" target="_blank" rel="noopener"><b data-t="PaL parfaits, Shinsaibashi">PaL parfaits, Shinsaibashi</b><span lang="ja">パフェテリア パル</span><span data-t="¥2,000 to ¥3,000, from 5 PM">¥2,000 to ¥3,000, from 5 PM</span></a><em>3.53</em></li><li><a href="https://tabelog.com/osaka/rstLst/?vs=1&amp;sa=大阪府&amp;sk=りくろーおじさんの店&amp;sw=りくろーおじさんの店" target="_blank" rel="noopener"><b data-t="Rikuro cheesecake, Namba">Rikuro cheesecake, Namba</b><span lang="ja">りくろーおじさんの店</span><span data-t="¥500 to ¥1,500">¥500 to ¥1,500</span></a><em>3.52</em></li></ul></article></div></section>
+<section class="more wrap"><h2 data-t="Where the family meets">Where the family meets</h2><p class="fine" style="padding:0;margin:-4px 0 10px" data-t="Updates with the options you pick. Tap one to open that day.">Updates with the options you pick. Tap one to open that day.</p><div class="meets" id="meets"></div></section>
+<section class="more wrap"><h2 data-t="Before you go">Before you go</h2><ul class="checks" id="checks"></ul></section>
+<section class="more wrap"><p class="fine" data-t="The hotel is booked. The restaurants and the cruise still need booking. Scores are from Tabelog, read December 31, 2026 and January 1, 2027. Video notes come from subtitles or descriptions, not from watching. Check hours again before you go. The map is simplified, and your picks are saved only on this device.">The hotel is booked. The restaurants and the cruise still need booking. Scores are from Tabelog, read December 31, 2026 and January 1, 2027. Video notes come from subtitles or descriptions, not from watching. Check hours again before you go. The map is simplified, and your picks are saved only on this device.</p></section>
+<script>
+{
+const PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+// id: [English, Korean, lat, lng, short label, tags]  tag kinds: g good, w heads-up, b book or call, i info
+const P={
+kix:['Kansai International Airport','간사이 공항',34.4319994,135.2366019,'Kansai Airport',[]],
+hotel:['voco Osaka Central','보코 오사카 센트럴',34.687972,135.496533,'Hotel',[['g','Booked Jan 3 to 6'],['i','Check-in 3 PM, check-out 11 AM'],['i','Higobashi Station exit 7, 3 min walk']]],
+glico:['Glico sign, Dotonbori','글리코 사인 (도톤보리)',34.6689189,135.5010687,'Glico sign',[]],
+castle:['Osaka Castle','오사카성 천수각',34.6872962,135.5258605,'Osaka Castle',[['i','9 AM to 6 PM'],['g','Ask staff for the direct elevator to 8F'],['g','Road train to Sakuramon Gate'],['g','5 museum wheelchairs, first come']]],
+hokkyokusei:['Hokkyokusei omurice, Shinsaibashi','북극성 오므라이스',34.6696344,135.4987265,'Hokkyokusei',[['i','Opens 11:30'],['i','No reservations'],['w','Tatami floor seating'],['i','Wait over 30 min: go to Tsuruhashi Fugetsu']]],
+neel:['Nakazakicho alleys and neel cafe','나카자키초 골목 · neel 카페',34.7087745,135.5034573,'Nakazakicho',[]],
+imai:["Dotonbori Imai", "도톤보리 이마이 우동", 34.6686331, 135.5027144, "Imai", [["o", "Jan 4: likely open. Confirm Monday hours by phone"], ["b", "Phone only, 06-6211-0319. Not reserved yet"], ["q", "Walk-ins take a number at the door"], ["g", "Private room, ask for table seats"], ["w", "Closed Wednesdays"]]],
+spaworld:['Spa World','스파월드',34.6498479,135.5055826,'Spa World',[['w','No tattoos, even covered'],['i','Under 12 need a guardian in the pool'],['i','January pool hours not posted yet']]],
+pal:['Parfaiteria PaL','파르페테리아 PaL',34.672807,135.5025769,'Parfaiteria PaL',[['w','Opens 5 PM on weekdays']]],
+cruise:['Tonbori River Cruise pier','톤보리 리버 크루즈',34.6691406,135.5027077,'River cruise',[['i','Every 30 min, 11 AM to 9 PM'],['i','¥2,000 per adult'],['i','Seated, about 20 min'],['w','No roof, heating or wheelchair access']]],
+kani:['Kani Doraku Dotonbori','카니도라쿠 (게 요리)',34.6687993,135.5014873,'Kani Doraku main',[['b','Reserve ahead'],['w','Mostly sunken floor seating']]],
+umeda:['Umeda Sky Building observatory','우메다 스카이빌딩',34.7054375,135.4903279,'Umeda Sky',[['g','Elevators to the 40th-floor deck'],['g','Accessible toilets, 39F and 40F'],['g','1 wheelchair to borrow'],['w','Skip the glass escalator']]],
+kaiyukan:['Kaiyukan aquarium','가이유칸 수족관',34.6545182,135.4289645,'Kaiyukan',[['g','All indoors, elevator to the top'],['g','Free wheelchair, call ahead'],['i','Closed only Jan 13 to 14']]],
+joterrace:['JO-TERRACE OSAKA','조테라스 오사카',34.6887249,135.5329563,'Jo-Terrace',[['i','Cafes beside the castle']]],
+amato:['Amato Maeda dango, Namba Walk','아마토 마에다 (당고)',34.6672007,135.5055673,'Amato Maeda',[['g','Underground, warm and indoors']]],
+nambawalk:['Namba Walk underground mall','난바 워크 지하상가',34.6672007,135.5055673,'Namba Walk',[['g','Underground, out of the rain']]],
+usj:['Universal Studios Japan','유니버설 스튜디오 재팬',34.6656768,135.4323185,'Universal',[['i','Full day'],['w','Space Fantasy closed through Jan 24']]],
+amemura:['America-mura','아메리카무라',34.6719318,135.4988498,'America-mura',[]],
+suji:['Shinsaibashi-suji arcade','신사이바시스지 상점가',34.6725086,135.5013657,'Shinsaibashi-suji',[['g','Covered arcade']]],
+shinsekai:['Shinsekai and Tsutenkaku tower','신세카이 · 츠텐카쿠',34.6516013,135.5059562,'Shinsekai',[]],
+toyotei:["Grill Capital Toyotei", "그릴캐피탈 동양정 (한큐 우메다 12층)", 34.70229, 135.4975, "Toyotei", [["o", "Jan 4: likely open, the store is back from Jan 3"], ["q", "Take a queue number online. About 1 hour wait"]]],
+motolucua:["Gyukatsu Motomura, LUCUA", "규카츠 모토무라 루쿠아점", 34.70315, 135.4951, "Motomura", [["o", "Jan 4: likely open, the mall is on normal hours"], ["q", "No bookings. Waits run 1 to 2 hours"], ["w", "Low score for the crowd it draws"]]],
+hanadako:['Hanadako takoyaki, Umeda','하나다코 (타코야키)',34.70317,135.49797,'Hanadako',[['w','Standing only'],['i','Normal hours 10 AM to about 10 PM, New Year not confirmed']]],
+wanomiya:['Kobe Beef Wanomiya Dotonbori','고베규 와노미야 도톤보리 (고베규 스시)',34.66888,135.50414,'Kobe beef sushi',[['i','Set C, 3 pieces, ¥3,740'],['i','Normal hours 11 AM to 10 PM, New Year not confirmed']]],
+takara:['Yakiniku Takara','야키니쿠 타카라',34.66547,135.50406,'Takara',[['b','Not reserved: 06-6632-0003 or Instagram takara_reserve'],['w','Cash only, 12 seats'],['w','Smoking at every seat, may turn children away'],['i','Last order 11 PM, New Year not confirmed']]],
+kasumi:['Ramen Kasumi, Awaza','라멘 카스미',34.68502,135.48932,'Kasumi ramen',[['i','About ¥1,000'],['i','Sunday to 11 PM, New Year not confirmed']]],
+waon:['Waon izakaya, Kyomachibori','이자카야 와온',34.68374,135.48608,'Waon',[['i','¥3,000 to ¥4,000, 050-5385-7743'],['i','Last order 11:30 PM, irregular closing'],['w','For adults, 20 seats']]],
+gorichanz:['Onigiri Gorichan, Nakazakicho','오니기리 고리짱',34.70703,135.50589,'Gorichan',[['i','About ¥1,000'],['w','12 seats, can sell out']]],
+lokal:['LOKAL HOUSE, in the hotel','로컬 하우스 (호텔 안)',34.68813,135.49653,'LOKAL HOUSE',[['g','No travel'],['i','Lunch 11:30 AM to 3 PM, ¥3,000 to ¥5,000'],['i','New Year buffet until Jan 4'],['i','Book: 06-6445-1100']]],
+lashang:['La Shang Sen, Chinese','라샹센 (중식)',34.68685,135.49573,'La Shang Sen',[['i','¥1,000 to ¥2,000, book online'],['i','Lunch 11:30 AM to 3 PM, food order by 2 PM']]],
+deserted:["Most Deserted Ramen Bar", "세상에서 가장 한가한 라멘집", 34.69281, 135.49367, "Deserted Ramen", [["o", "Jan 4: not confirmed"], ["q", "No bookings. Lines up at lunch"], ["m", "About ¥1,000"], ["g", "Table seats"]]],
+harijyu:["Harijyu Dotonbori", "하리쥬 (스키야키)", 34.66839, 135.50037, "Harijyu", [["o", "Jan 4: not confirmed. Closed Tuesdays"], ["b", "Book online or 06-6211-7777"], ["m", "Dinner from ¥9,900, lunch ¥7,150"], ["w", "Shoes off, seats upstairs. Hard for Grandma"]]],
+tomita:['Gyukatsu Tomita, Namba','규카츠 토미타',34.66277,135.50396,'Tomita',[['g','Best-scoring gyukatsu found'],['w','Cash only, no bookings, about 30 min queue'],['i','11 AM to 9 PM, New Year not confirmed']]],
+kome710:["710 GARDEN", "710 가든 (낫토, 돼지고기 정식)", 34.682953, 135.521881, "710 GARDEN", [["o", "Jan 4: open, 11 AM to 8 PM"], ["b", "Book on Tabelog or 050-5456-1906"], ["m", "About ¥1,400"], ["w", "Small staff, can be slow at noon"]]],
+shuhari:["Shuhari, Tanimachi 4-chome", "슈하리 (수타 소바)", 34.682285, 135.514633, "Shuhari", [["o", "Jan 4: not confirmed, call 06-6944-8808"], ["q", "No lunch bookings, line up"], ["m", "¥1,000 to ¥3,000"], ["i", "Lunch 11:30 AM to 3 PM"]]],
+daruma:["Kushikatsu Daruma", "쿠시카츠 다루마 도톤보리점", 34.66881, 135.50303, "Daruma", [["o", "Jan 4: likely open, 11 AM to 10:30 PM"], ["q", "No bookings, line up"], ["m", "¥2,000 to ¥3,000"], ["g", "140 seats"]]],
+ginpei:["Ginpei Dotonbori", "긴페이 (해산물, 도미밥)", 34.668682, 135.499817, "Ginpei", [["o", "Jan 4: not confirmed, call 06-6211-9825"], ["b", "Book on Hot Pepper or Tabelog"], ["m", "¥8,000 to ¥10,000"], ["g", "Private rooms"], ["w", "No children under school age"]]],
+yukari:["Yukari, Sonezaki main shop", "유카리 본점 (오코노미야키)", 34.700897, 135.500458, "Yukari", [["o", "Jan 4: likely open, 11 AM to 11 PM. Call first"], ["b", "Book online or 06-6311-0214"], ["m", "¥1,000 to ¥3,000"], ["g", "96 seats, children welcome"]]],
+sashisuw:["Sushi Sakaba Sashisu, Whity Umeda", "스시 사카바 사시스 우메다점", null, null, "Sashisu Umeda", [["o", "Jan 4: likely open, 11 AM to 10 PM"], ["q", "No bookings. Long lines, so go early"], ["m", "¥1,000 to ¥3,000"], ["g", "Underground mall, 46 seats"]]],
+izumo:["Izumo, LUCUA", "이즈모 루쿠아점 (장어덮밥)", 34.70315, 135.4951, "Izumo", [["o", "Jan 4: likely open, the mall is on normal hours"], ["b", "Book online"], ["m", "¥3,000 to ¥4,000"], ["w", "Listing says school age and up"]]],
+ajikuraya:["Ajikuraya, Uehonmachi", "아지쿠라야 (오코노미야키)", 34.666462, 135.524048, "Ajikuraya", [["o", "Jan 4: closed over New Year, dates not given. Call first"], ["b", "Book on Tabelog or 06-6764-5213"], ["m", "¥2,000 to ¥4,000"], ["g", "70 seats, children welcome"], ["w", "Needs a taxi or subway from the castle"]]],
+ryotaro:["Yakiniku Okini Ryotaro", "야키니쿠 오키니 료타로", 34.678524, 135.502457, "Ryotaro", [["o", "Jan 4: open, 5 PM to 4 AM"], ["b", "Book online or 06-6224-0280"], ["m", "¥5,000 to ¥8,000"], ["i", "Near Shinsaibashi, 36 seats"]]],
+ajinoya:['Ajinoya okonomiyaki','아지노야 (오코노미야키)',34.6681,135.50065,'Ajinoya',[['i','Lunch ¥1,000 to ¥2,000, dinner ¥3,000 to ¥4,000'],['i','Takes bookings, closed Mondays']]],
+mizuno:["Mizuno", "미즈노 (오코노미야키)", 34.66839, 135.50321, "Mizuno", [["o", "Jan 4: open"], ["q", "No bookings, expect a line"], ["m", "¥500 to ¥1,500"], ["w", "Only 38 seats, hard for all 7"]]],
+kitan:['Yakiniku Kitan Hozenji','야키니쿠 키탄',34.66886,135.50209,'Kitan',[['b','Not reserved'],['g','Private rooms'],['i','¥8,000 to ¥10,000, irregular closing']]],
+acchichi:['Acchichi Honpo takoyaki, Dotonbori','앗치치 (타코야키)',34.66925,135.50319,'Acchichi',[['i','9 AM to 2 AM']]],
+meoto:['Meoto Zenzai, Hozenji','메오토 젠자이 (단팥죽)',34.66786,135.50222,'Meoto Zenzai',[['i','Under ¥1,000, 10 AM to 10 PM']]],
+wanaka:['Takoyaki Wanaka Sennichimae','타코야키 와나카 센니치마에 본점',34.66522,135.50334,'Wanaka',[['i','Check New Year hours']]],
+rikuro:['Rikuro Ojisan cheesecake, Namba','리쿠로 치즈케이크',34.66614,135.50157,'Rikuro',[['i','Check New Year hours']]],
+nintendo:['Nintendo Osaka and Pokémon Center, Daimaru 13F','닌텐도 오사카 · 포켓몬센터',34.70152,135.49627,'Nintendo',[['i','10 AM to 8 PM']]],
+gotengo:['Gotengo Dotonbori, wagyu sukiyaki','고텐고 (와규 스키야키)',34.66883,135.50455,'Gotengo',[['b','Not reserved yet: 06-6226-8374'],['g','Table seats'],['w','4th floor, confirm the elevator']]],
+kanihigashi:['Kani Doraku Dotonbori Higashi','카니도라쿠 도톤보리 히가시 (게 요리)',34.66882,135.5059,'Kani Doraku Higashi',[['b','Not reserved yet: 06-6211-0417'],['g','Elevator and table rooms'],['i','Lunch sets ¥3,520 to ¥5,940']]],
+tsurutontan:["Tsurutontan Soemoncho", "츠루동탄 (우동)", 34.66925, 135.506, "Tsurutontan", [["o", "Jan 4: open, regular hours"], ["b", "Takes bookings, 06-6211-0021"], ["g", "Private rooms for the whole family"]]],
+kuromon:['Kuromon Market','구로몬 시장',34.6653511,135.5062417,'Kuromon',[['w','Cash only'],['w','Not wheelchair friendly']]],
+sasisu:["Sushi Sakaba Sashisu, Namba", "스시 사카바 사시스 난바점", 34.6669629, 135.5051421, "Sashisu Namba", [["o", "Jan 4: likely open"], ["q", "No bookings. Waits can reach 2 hours"], ["g", "Underground mall, 50 seats"]]],
+isaribi:["Robatayaki Isaribi", "로바타야키 이사리비", 34.7064892, 135.4977256, "Isaribi", [["o", "Jan 4: likely open, 4 PM to 11 PM"], ["b", "Book on Hot Pepper"], ["m", "All you can eat and drink, ¥5,000"], ["w", "Loud basement"]]],
+};
+// r:1 marks a rain-friendly option, full:1 takes the next half day too, m overrides travel mode to a place
+const DAYS=[
+{id:'jan3',en:'Sun, Jan 3',ko:'1월 3일 (일)',tab:'Jan 3',sub:'Arrive',start:null,
+ intro:'Arrival night. Jan 3 is the last day of the New Year holiday, so many shops are shut and trains are busy.',
+ slots:[
+ {k:'travel',h:'Flight 5:20 PM',
+  kids:[{s:'Fly',t:'Fly Gimpo 5:20 PM, land Kansai 7:00 PM (Korean Air)',p:['kix']}],
+  gma:[{s:'Fly',t:'Fly Gimpo 5:20 PM, land Kansai 7:00 PM. Ask Korean Air for wheelchair help at Gimpo and Kansai when her seat is booked',p:['kix']}]},
+ {k:'evening',h:'From 7:00 PM',
+  kids:[{s:'Hotel',r:1,t:'Nankai train to Namba, then the Yotsubashi subway line to Higobashi. At the hotel about 9:25 PM, with food from the airport or a convenience store. Anyone who wants a late meal out can pick one in the options',p:['hotel']},
+        {s:'Glico walk',t:'Drop bags at the hotel, then the Glico sign, about 25 minutes each way by subway',p:['hotel','glico','hotel']},
+        {s:'Late meal out',t:'Optional, only for whoever wants it. Drop bags at the hotel, then go out about 10 PM. For Takara, leave the airport by 8:30 PM or skip it, because the last order is 11 PM',p:['hotel','takara','hotel'],m:{'hotel>takara':'taxi','takara>hotel':'taxi','hotel>tsurutontan':'taxi','tsurutontan>hotel':'taxi'}}],
+  gma:[{s:'Taxi',r:1,t:'Taxi from Kansai to the hotel, so no station stairs or transfers. Light takeout dinner in the room',p:['hotel']},
+       {s:'Train',t:'Nankai train with reserved seats to Namba, then a taxi to the hotel. Ask station staff for the elevator route at Namba',p:['hotel'],m:{hotel:'train'}}]}
+ ]},
+{id:'jan4',en:'Mon, Jan 4',ko:'1월 4일 (월)',tab:'Jan 4',sub:'Castle',start:'hotel',end:'hotel',
+ intro:'Everyone meets at Osaka Castle at 9:30, then udon dinner together at 6 PM. The kids spend the afternoon around Umeda.',
+ slots:[
+ {k:'morning',h:'Castle 9:30 to 11:30 AM',
+  kids:[{s:'Castle',t:'Leave the hotel at 8:45 for Osaka Castle with Grandma at 9:30.',p:['castle']},
+        {s:'Arcade',r:1,t:'The covered Shinsaibashi-suji shopping arcade',p:['suji']},
+        {s:'Sleep in',t:'Sleep in and meet Grandma at the castle by 10:30',p:['castle']}],
+  gma:[{s:'Castle',t:'9:10 taxi to Osaka Castle, meeting everyone there at 9:30. Accessible road train to Sakuramon Gate, a museum wheelchair, and the direct elevator to 8F',p:['castle']},
+       {s:'Aquarium',r:1,t:'Kaiyukan aquarium: an elevator to the top, then a spiral path down. Call ahead for a free wheelchair',p:['kaiyukan']},
+       {s:'Rest',t:'Rest at the hotel, and meet everyone at dinner',p:['hotel']}]},
+ {k:'afternoon',h:'Umeda, from 12:15 PM',
+  kids:[{s:'Lunch + Umeda',t:'12:15 PM lunch, with gyukatsu as the first choice. About 1:40 PM Nintendo Osaka and Pokémon Center. About 3:15 PM takoyaki at Hanadako. Then Nakazakicho alleys and neel for cake',p:['motolucua','nintendo','hanadako','neel']},
+        {s:'Shinsaibashi',t:'Hokkyokusei omurice, then America-mura, all walkable',p:['hokkyokusei','amemura']},
+        {s:'Jo-Terrace',t:'JO-TERRACE cafes beside the castle, then Nakazakicho',p:['joterrace','neel']},
+        {s:'Lunch near the castle',t:'Lunch near the castle about noon, 20 to 35 minutes on foot from the keep. Then Nintendo Osaka and Pokémon Center, takoyaki at Hanadako and cake at neel',p:['kome710','nintendo','hanadako','neel']}],
+  gma:[{s:'Lunch + rest',t:'Taxi back, lunch in or near the hotel, then rest',p:['lokal','hotel']},
+       {s:'Dango',r:1,t:'Amato Maeda dango in the Namba Walk underground mall, warm and indoors',p:['amato']},
+       {s:'Jo-Terrace',t:'JO-TERRACE cafes beside the castle before the taxi back',p:['joterrace','hotel']},
+       {s:'Lunch near the castle',t:'Lunch near the castle with the kids, then a taxi back to rest',p:['kome710','hotel']}]},
+ {k:'evening',h:'Family dinner 6 PM',
+  kids:[{s:'Family dinner',t:'6 PM family dinner, with Imai udon as the first choice. Then the Glico sign, and about 7:45 PM Kobe beef sushi at Wanomiya',p:['imai','glico','wanomiya']},
+        {s:'Isaribi',t:'Robatayaki Isaribi in Umeda, loud and fun, kids only',p:['isaribi']}],
+  gma:[{s:'Family dinner',t:'6 PM family dinner, with Imai udon and a table room as the first choice. She can join the Kobe beef sushi after, or taxi back',p:['imai']},
+       {s:'Takeout',t:'Takeout in the room if she is tired',p:['hotel']}]}
+ ]},
+{id:'jan5',en:'Tue, Jan 5',ko:'1월 5일 (화)',tab:'Jan 5',sub:'Spa + sukiyaki',start:'hotel',end:'hotel',
+ intro:'Spa World and shopping for the kids, sunset at Umeda Sky for Grandma, then wagyu sukiyaki together at 6:15 PM.',
+ slots:[
+ {k:'morning',h:'Spa World 10 AM to 1 PM',
+  kids:[{s:'Spa World',t:'Leave at 9:30 for Spa World in Shinsekai at 10 AM: baths and the swimsuit pool',p:['spaworld']},
+        {s:'Universal',t:'Universal Studios, a full day that replaces the afternoon too',p:['usj'],full:1},
+        {s:'Aquarium',r:1,t:'Kaiyukan aquarium, all indoors',p:['kaiyukan']}],
+  gma:[{s:'Rest',t:'Slow morning at the hotel',p:['hotel']},
+       {s:'Dango',r:1,t:'Amato Maeda in Namba Walk, if skipped on Jan 4',p:['amato']},
+       {s:'Breakfast',t:'Slow breakfast near the hotel',p:['hotel']}]},
+ {k:'afternoon',h:'Kids 1:20 PM · Grandma 3:45 PM',
+  kids:[{s:'Lunch + arcade',t:'1:20 PM lunch, with Hokkyokusei omurice as the first choice, then the Shinsaibashi-suji arcade',p:['hokkyokusei','suji']},
+        {s:'Shinsekai',t:'Shinsekai and Tsutenkaku tower, next to Spa World',p:['shinsekai']},
+        {s:'Rest',t:'Back to the hotel to rest',p:['hotel']}],
+  gma:[{s:'Umeda Sky',t:'Lunch in or near the hotel. 3:45 PM taxi to Umeda Sky Building for the 5:01 PM sunset. Tower East elevator to the 39th floor, then a private elevator to the 40th-floor deck. Skip the glass escalator. Leave by 5:45 PM',p:['lokal','hotel','umeda']},
+       {s:'Aquarium',r:1,t:'Rain or cloud: Kaiyukan aquarium',p:['kaiyukan']},
+       {s:'Rest',t:'Rest, and join everyone for dinner',p:['hotel']}]},
+ {k:'evening',h:'Family dinner 6:15 PM',
+  kids:[{s:'Cruise + dinner',t:'5:30 PM Tonbori River Cruise, kids only. 6:15 PM family dinner, with Gotengo wagyu sukiyaki as the first choice. Dessert after, if anyone has room',p:['cruise','gotengo','pal']},
+        {s:'Dinner only',r:1,t:'Rain: dinner only, skip the cruise',p:['gotengo']},
+        {s:'Imai udon',t:'Imai udon, open Tuesdays',p:['imai']}],
+  gma:[{s:'Family dinner',t:'Taxi from Umeda Sky, about 27 minutes. 6:15 PM family dinner, with Gotengo as the first choice',p:['gotengo']},
+       {s:'Takeout',t:'Takeout in the room if she is tired',p:['hotel']},
+       {s:'Imai udon',t:'Imai udon, open Tuesdays',p:['imai']}]}
+ ]},
+{id:'jan6',en:'Wed, Jan 6',ko:'1월 6일 (수)',tab:'Jan 6',sub:'Crab + home',start:'hotel',
+ intro:'Check out, crab lunch together at 11:30, then the airport. Grandma leaves at 4:20 PM by taxi, the kids by 4:45 PM for the 8:20 PM flight.',
+ slots:[
+ {k:'morning',h:'Check out by 11 AM',
+  kids:[{s:'Check out',t:'Check out, leave bags at the hotel and set off by 10:55',p:['hotel']},
+        {s:'Kuromon first',t:'Kuromon Market before lunch instead of after, cash only',p:['kuromon']},
+        {s:'Namba Walk',r:1,t:'Rain: Namba Walk underground shops',p:['nambawalk']}],
+  gma:[{s:'Slow morning',t:'Slow morning, check out and leave bags at the hotel. Taxi at 11:10',p:['hotel']}]},
+ {k:'lunch',h:'Family lunch 11:30 AM',
+  kids:[{s:'Lunch + Kuromon',t:'11:30 lunch with everyone, with crab at Kani Doraku Higashi as the first choice. Then on foot: Kuromon Market, takoyaki about 2:40 PM, and Rikuro cheesecake to take away. Back at the hotel by 4 PM',p:['kanihigashi','kuromon','wanaka','rikuro']},
+        {s:'Sashisu',t:'Sushi Sakaba Sashisu, queue at opening',p:['sasisu']}],
+  gma:[{s:'Family lunch',t:'11:30 lunch with everyone, with a table room at Kani Doraku Higashi as the first choice. Taxi back and rest in the lobby, or ask voco about a late check-out',p:['kanihigashi']},
+       {s:'Toyotei',t:'Toyotei hamburg steak in Umeda',p:['toyotei']},
+       {s:'Hotel lunch',t:'Light lunch at the hotel, then rest before the taxi',p:['hotel']}]},
+ {k:'depart',h:'Grandma 4:20 · Kids 4:45',
+  kids:[{s:'Airport',t:'Pick up bags by 4 PM and leave the hotel by 4:45 PM for the 8:20 PM flight. Subway from Higobashi to Namba, then the Nankai train',p:['hotel','kix']}],
+  gma:[{s:'Airport',t:'Taxi to Kansai at 4:20 PM, with airline wheelchair help',p:['hotel','kix']}]}
+ ]}
+];
+const KO={"Jan 3":"1월 3일","Jan 4":"1월 4일","Jan 5":"1월 5일","Jan 6":"1월 6일","Arrive":"도착","Castle":"오사카성","Spa + sukiyaki":"온천 · 스키야키","Crab + home":"대게 · 귀국","Arrival night":"도착하는 날","Castle and Umeda":"오사카성과 우메다","Hot springs and a sunset":"온천과 노을","Crab, then home":"대게 먹고 집으로","Osaka family trip":"오사카 가족 여행","Kids":"손주들","Grandma":"할머니","Both":"모두","Together":"함께","Walk":"도보","Taxi":"택시","Train":"전철","Train or subway":"전철·지하철","Flight":"비행기","Morning":"오전","Lunch":"점심","Afternoon":"오후","Evening":"저녁","To the airport":"공항으로","Flight 5:20 PM":"오후 5:20 비행기","From 7:00 PM":"오후 7시부터","Castle 9:30 to 11:30 AM":"오사카성 오전 9:30~11:30","Umeda, from 12:15 PM":"우메다, 오후 12:15부터","Family dinner 6 PM":"가족 저녁 식사 6시","Spa World 10 AM to 1 PM":"스파월드 오전 10시~오후 1시","Kids 1:20 PM · Grandma 3:45 PM":"손주들 1:20 · 할머니 3:45","Family dinner 6:15 PM":"가족 저녁 식사 6:15","Check out by 11 AM":"오전 11시까지 체크아웃","Family lunch 11:30 AM":"가족 점심 11:30","Grandma 4:20 · Kids 4:45":"할머니 4:20 · 손주들 4:45","Arrival night. Jan 3 is the last day of the New Year holiday, so many shops are shut and trains are busy.":"밤에 도착하는 날이에요. 1월 3일은 일본 새해 연휴 마지막 날이라 문 닫은 가게가 많고 전철이 붐벼요.","Everyone meets at Osaka Castle at 9:30, then udon dinner together at 6 PM. The kids spend the afternoon around Umeda.":"9시 30분에 오사카성에서 다 같이 만나고, 저녁 6시에 함께 우동을 먹어요. 손주들은 오후에 우메다를 둘러봐요.","Spa World and shopping for the kids, sunset at Umeda Sky for Grandma, then wagyu sukiyaki together at 6:15 PM.":"손주들은 스파월드와 쇼핑, 할머니는 우메다 스카이빌딩에서 노을 구경. 저녁 6시 15분에 다 같이 와규 스키야키를 먹어요.","Check out, crab lunch together at 11:30, then the airport. Grandma leaves at 4:20 PM by taxi, the kids by 4:45 PM for the 8:20 PM flight.":"체크아웃하고 11시 30분에 다 같이 대게 점심을 먹은 뒤 공항으로 가요. 할머니는 오후 4시 20분 택시로, 손주들은 4시 45분까지 출발해요. 비행기는 저녁 8시 20분이에요.","Fly":"비행","Hotel":"호텔","Glico walk":"글리코 산책","Late meal out":"늦은 외식","Arcade":"상점가","Sleep in":"늦잠","Aquarium":"수족관","Rest":"휴식","Lunch + Umeda":"점심 + 우메다","Shinsaibashi":"신사이바시","Jo-Terrace":"조테라스","Lunch near the castle":"오사카성 근처 점심","Lunch + rest":"점심 + 휴식","Dango":"당고","Family dinner":"가족 저녁","Isaribi":"이사리비","Takeout":"포장","Spa World":"스파월드","Universal":"유니버설","Breakfast":"아침 식사","Lunch + arcade":"점심 + 상점가","Shinsekai":"신세카이","Umeda Sky":"우메다 스카이","Cruise + dinner":"크루즈 + 저녁","Dinner only":"저녁만","Imai udon":"이마이 우동","Check out":"체크아웃","Kuromon first":"구로몬 먼저","Namba Walk":"난바 워크","Slow morning":"느긋한 아침","Lunch + Kuromon":"점심 + 구로몬","Sashisu":"사시스","Family lunch":"가족 점심","Toyotei":"동양정","Hotel lunch":"호텔 점심","Airport":"공항","Fly Gimpo 5:20 PM, land Kansai 7:00 PM (Korean Air)":"대한항공, 김포 오후 5:20 출발, 간사이 7:00 도착","Fly Gimpo 5:20 PM, land Kansai 7:00 PM":"김포 오후 5:20 출발, 간사이 7:00 도착","Ask Korean Air for wheelchair help at Gimpo and Kansai when her seat is booked":"할머니 좌석을 예약할 때 대한항공에 김포·간사이 휠체어 서비스 신청","Nankai train to Namba, then the Yotsubashi subway line to Higobashi":"난카이 전철로 난바, 지하철 요쓰바시선으로 갈아타고 히고바시역","At the hotel about 9:25 PM, with food from the airport or a convenience store":"밤 9:25쯤 호텔 도착. 저녁은 공항이나 편의점에서 사 오기","Anyone who wants a late meal out can pick one in the options":"늦게라도 외식하고 싶은 사람은 아래에서 고르기","Drop bags at the hotel, then the Glico sign, about 25 minutes each way by subway":"호텔에 짐을 두고 도톤보리 글리코 사인 야경 보러 가기. 지하철로 편도 약 25분","Optional, only for whoever wants it":"가고 싶은 사람만","Drop bags at the hotel, then go out about 10 PM":"호텔에 짐을 두고 밤 10시쯤 나가기","For Takara, leave the airport by 8:30 PM or skip it, because the last order is 11 PM":"타카라는 마지막 주문이 밤 11시라, 공항에서 8:30까지 못 나오면 포기","Taxi from Kansai to the hotel, so no station stairs or transfers":"공항에서 호텔까지 택시로. 계단도 환승도 없어요","Light takeout dinner in the room":"저녁은 포장해 와서 방에서 가볍게","Nankai train with reserved seats to Namba, then a taxi to the hotel":"난카이 전철 지정석으로 난바, 거기서 호텔까지 택시","Ask station staff for the elevator route at Namba":"난바역에서는 역무원에게 엘리베이터 위치 물어보기","Leave the hotel at 8:45 for Osaka Castle with Grandma at 9:30":"8:45에 호텔 출발, 9:30에 오사카성에서 할머니와 만나기","The covered Shinsaibashi-suji shopping arcade":"지붕 있는 신사이바시스지 상점가 구경","Sleep in and meet Grandma at the castle by 10:30":"늦잠 자고 10:30까지 오사카성에서 할머니와 만나기","9:10 taxi to Osaka Castle, meeting everyone there at 9:30":"9:10 택시로 출발, 9:30에 오사카성에서 다 같이 만나기","Accessible road train to Sakuramon Gate, a museum wheelchair, and the direct elevator to 8F":"사쿠라몬까지 로드 트레인, 천수각 휠체어 빌리기, 8층 직행 엘리베이터","Kaiyukan aquarium: an elevator to the top, then a spiral path down":"가이유칸 수족관: 엘리베이터로 맨 위까지 올라가 천천히 내려오며 구경","Call ahead for a free wheelchair":"무료 휠체어는 미리 전화로 문의","Rest at the hotel, and meet everyone at dinner":"호텔에서 쉬고 저녁 식사 때 만나기","12:15 PM lunch, with gyukatsu as the first choice":"12:15 점심, 1순위는 규카츠","About 1:40 PM Nintendo Osaka and Pokémon Center":"1:40쯤 닌텐도 오사카와 포켓몬센터","About 3:15 PM takoyaki at Hanadako":"3:15쯤 하나다코 타코야키","Then Nakazakicho alleys and neel for cake":"나카자키초 골목을 걷고 neel에서 케이크","Hokkyokusei omurice, then America-mura, all walkable":"북극성 오므라이스 먹고 아메리카무라로. 전부 걸어갈 수 있어요","JO-TERRACE cafes beside the castle, then Nakazakicho":"오사카성 옆 조테라스 카페, 그다음 나카자키초","Lunch near the castle about noon, 20 to 35 minutes on foot from the keep":"12시쯤 오사카성 근처에서 점심. 천수각에서 걸어서 20~35분","Then Nintendo Osaka and Pokémon Center, takoyaki at Hanadako and cake at neel":"닌텐도 오사카와 포켓몬센터, 하나다코 타코야키, neel 케이크","Taxi back, lunch in or near the hotel, then rest":"택시로 돌아와 호텔이나 근처에서 점심, 그리고 휴식","Amato Maeda dango in the Namba Walk underground mall, warm and indoors":"따뜻한 난바 워크 지하상가의 아마토 마에다에서 당고","JO-TERRACE cafes beside the castle before the taxi back":"오사카성 옆 조테라스 카페에 들렀다가 택시로 호텔","Lunch near the castle with the kids, then a taxi back to rest":"손주들과 오사카성 근처에서 점심, 택시로 돌아와 휴식","6 PM family dinner, with Imai udon as the first choice":"6시 가족 저녁, 1순위는 이마이 우동","Then the Glico sign, and about 7:45 PM Kobe beef sushi at Wanomiya":"글리코 사인 야경을 보고, 7:45쯤 와노미야에서 고베규 스시","Robatayaki Isaribi in Umeda, loud and fun, kids only":"우메다의 로바타야키 이사리비. 시끌벅적해서 손주들만","6 PM family dinner, with Imai udon and a table room as the first choice":"6시 가족 저녁, 1순위는 이마이 우동의 테이블 방","She can join the Kobe beef sushi after, or taxi back":"고베규 스시까지 함께하거나 택시로 먼저 호텔","Takeout in the room if she is tired":"피곤하시면 포장해서 방에서 식사","Leave at 9:30 for Spa World in Shinsekai at 10 AM: baths and the swimsuit pool":"9:30 출발, 10시에 신세카이 스파월드에서 온천과 수영장","Universal Studios, a full day that replaces the afternoon too":"유니버설 스튜디오에서 하루 종일. 오후 일정도 대신해요","Kaiyukan aquarium, all indoors":"전부 실내인 가이유칸 수족관","Slow morning at the hotel":"호텔에서 느긋한 아침","Amato Maeda in Namba Walk, if skipped on Jan 4":"1월 4일에 못 갔다면 난바 워크의 아마토 마에다","Slow breakfast near the hotel":"호텔 근처에서 느긋한 아침 식사","1:20 PM lunch, with Hokkyokusei omurice as the first choice, then the Shinsaibashi-suji arcade":"1:20 점심, 1순위는 북극성 오므라이스. 그다음 신사이바시스지 상점가","Shinsekai and Tsutenkaku tower, next to Spa World":"스파월드 바로 옆 신세카이와 츠텐카쿠","Back to the hotel to rest":"호텔로 돌아가 휴식","Lunch in or near the hotel":"호텔이나 근처에서 점심","3:45 PM taxi to Umeda Sky Building for the 5:01 PM sunset":"3:45 택시로 우메다 스카이빌딩, 해 지는 시각은 5:01","Tower East elevator to the 39th floor, then a private elevator to the 40th-floor deck":"동쪽 타워 엘리베이터로 39층, 전용 엘리베이터로 40층 전망대","Skip the glass escalator":"유리 에스컬레이터는 타지 않기","Leave by 5:45 PM":"5:45까지 출발","Rain or cloud: Kaiyukan aquarium":"비 오거나 흐리면 가이유칸 수족관","Rest, and join everyone for dinner":"쉬다가 저녁 식사 때 만나기","5:30 PM Tonbori River Cruise, kids only":"5:30 톤보리 리버 크루즈, 손주들만","6:15 PM family dinner, with Gotengo wagyu sukiyaki as the first choice":"6:15 가족 저녁, 1순위는 고텐고 와규 스키야키","Dessert after, if anyone has room":"배에 자리가 남으면 디저트","Rain: dinner only, skip the cruise":"비가 오면 크루즈는 빼고 저녁만","Imai udon, open Tuesdays":"이마이 우동, 화요일 영업","Taxi from Umeda Sky, about 27 minutes":"우메다 스카이빌딩에서 택시로 약 27분","6:15 PM family dinner, with Gotengo as the first choice":"6:15 가족 저녁, 1순위는 고텐고","Check out, leave bags at the hotel and set off by 10:55":"체크아웃하고 짐은 호텔에 맡긴 뒤 10:55까지 출발","Kuromon Market before lunch instead of after, cash only":"점심 전에 구로몬 시장 먼저. 현금만 받아요","Rain: Namba Walk underground shops":"비가 오면 난바 워크 지하상가","Slow morning, check out and leave bags at the hotel":"느긋하게 체크아웃하고 짐은 호텔에 맡기기","Taxi at 11:10":"11:10 택시","11:30 lunch with everyone, with crab at Kani Doraku Higashi as the first choice":"11:30 다 같이 점심, 1순위는 카니도라쿠 히가시점 대게","Then on foot: Kuromon Market, takoyaki about 2:40 PM, and Rikuro cheesecake to take away":"걸어서 구로몬 시장, 2:40쯤 타코야키, 리쿠로 치즈케이크 포장","Back at the hotel by 4 PM":"4시까지 호텔로","Sushi Sakaba Sashisu, queue at opening":"스시 사카바 사시스, 문 열 때 맞춰 줄 서기","11:30 lunch with everyone, with a table room at Kani Doraku Higashi as the first choice":"11:30 다 같이 점심, 1순위는 카니도라쿠 히가시점 테이블 방","Taxi back and rest in the lobby, or ask voco about a late check-out":"택시로 돌아와 로비에서 쉬거나, 호텔에 레이트 체크아웃 문의","Toyotei hamburg steak in Umeda":"우메다 동양정 함박스테이크","Light lunch at the hotel, then rest before the taxi":"호텔에서 가볍게 점심 먹고 택시 시간까지 휴식","Pick up bags by 4 PM and leave the hotel by 4:45 PM for the 8:20 PM flight":"4시까지 짐을 찾고 4:45까지 호텔 출발. 비행기는 저녁 8:20","Subway from Higobashi to Namba, then the Nankai train":"히고바시에서 지하철로 난바, 난카이 전철로 공항","Taxi to Kansai at 4:20 PM, with airline wheelchair help":"4:20 택시로 공항. 항공사 휠체어 서비스 이용","Booked Jan 3 to 6":"1월 3~6일 예약 완료","Check-in 3 PM, check-out 11 AM":"체크인 오후 3시, 체크아웃 오전 11시","Higobashi Station exit 7, 3 min walk":"히고바시역 7번 출구에서 걸어서 3분","9 AM to 6 PM":"오전 9시~오후 6시","Ask staff for the direct elevator to 8F":"8층 직행 엘리베이터는 직원에게 문의","Road train to Sakuramon Gate":"사쿠라몬까지 로드 트레인","5 museum wheelchairs, first come":"휠체어 5대, 선착순 대여","Opens 11:30":"오전 11:30 오픈","No reservations":"예약 불가","Tatami floor seating":"다다미 좌식","Wait over 30 min: go to Tsuruhashi Fugetsu":"30분 넘게 기다리면 쓰루하시 후게쓰로","Jan 4: likely open. Confirm Monday hours by phone":"1/4 영업할 듯. 월요일 영업은 전화로 확인","Phone only, 06-6211-0319. Not reserved yet":"전화 예약만 가능 06-6211-0319. 아직 예약 전","Walk-ins take a number at the door":"예약 없이 가면 입구에서 번호표","Private room, ask for table seats":"개별 방 있음, 테이블석 요청","Closed Wednesdays":"수요일 휴무","No tattoos, even covered":"문신 있으면 입장 불가, 가려도 안 됨","Under 12 need a guardian in the pool":"12세 미만은 수영장에 보호자 동반","January pool hours not posted yet":"1월 수영장 시간은 아직 공지 전","Opens 5 PM on weekdays":"평일은 오후 5시 오픈","Every 30 min, 11 AM to 9 PM":"오전 11시~밤 9시, 30분마다","¥2,000 per adult":"어른 ¥2,000","Seated, about 20 min":"앉아서 약 20분","No roof, heating or wheelchair access":"지붕·난방 없음, 휠체어 탑승 불가","Reserve ahead":"미리 예약","Mostly sunken floor seating":"대부분 호리고타쓰 좌석","Elevators to the 40th-floor deck":"40층 전망대까지 엘리베이터","Accessible toilets, 39F and 40F":"39·40층에 장애인 화장실","1 wheelchair to borrow":"대여 휠체어 1대","All indoors, elevator to the top":"전부 실내, 맨 위까지 엘리베이터","Free wheelchair, call ahead":"무료 휠체어, 미리 전화","Closed only Jan 13 to 14":"1월 휴관은 13~14일뿐","Cafes beside the castle":"오사카성 바로 옆 카페들","Underground, warm and indoors":"지하라 따뜻해요","Underground, out of the rain":"지하라 비 걱정 없음","Full day":"하루 종일","Space Fantasy closed through Jan 24":"스페이스 판타지는 1/24까지 운휴","Covered arcade":"지붕 있는 상점가","Jan 4: likely open, the store is back from Jan 3":"1/4 영업할 듯. 백화점이 1/3부터 영업","Take a queue number online. About 1 hour wait":"온라인 번호표. 대기 1시간 정도","Jan 4: likely open, the mall is on normal hours":"1/4 영업할 듯. 쇼핑몰은 정상 영업","No bookings. Waits run 1 to 2 hours":"예약 불가. 대기 1~2시간","Low score for the crowd it draws":"인기에 비해 평점은 낮은 편","Standing only":"서서 먹는 곳","Normal hours 10 AM to about 10 PM, New Year not confirmed":"평소 오전 10시~밤 10시쯤, 새해 영업은 미확인","Set C, 3 pieces, ¥3,740":"C세트 3점 ¥3,740","Normal hours 11 AM to 10 PM, New Year not confirmed":"평소 오전 11시~밤 10시, 새해 영업은 미확인","Not reserved: 06-6632-0003 or Instagram takara_reserve":"예약 전: 06-6632-0003 또는 인스타그램 takara_reserve","Cash only, 12 seats":"현금만, 12석","Smoking at every seat, may turn children away":"전 좌석 흡연, 아이는 못 들어갈 수도 있음","Last order 11 PM, New Year not confirmed":"마지막 주문 밤 11시, 새해 영업은 미확인","About ¥1,000":"약 ¥1,000","Sunday to 11 PM, New Year not confirmed":"일요일 밤 11시까지, 새해 영업은 미확인","¥3,000 to ¥4,000, 050-5385-7743":"¥3,000~4,000, 050-5385-7743","Last order 11:30 PM, irregular closing":"마지막 주문 밤 11:30, 휴무일 불규칙","For adults, 20 seats":"어른들끼리 갈 곳, 20석","12 seats, can sell out":"12석, 재료 소진되면 마감","No travel":"이동 없이 호텔 안에서","Lunch 11:30 AM to 3 PM, ¥3,000 to ¥5,000":"점심 11:30~3시, ¥3,000~5,000","New Year buffet until Jan 4":"새해 뷔페는 1/4까지","Book: 06-6445-1100":"예약 06-6445-1100","¥1,000 to ¥2,000, book online":"¥1,000~2,000, 온라인 예약","Lunch 11:30 AM to 3 PM, food order by 2 PM":"점심 11:30~3시, 주문은 2시까지","Jan 4: not confirmed":"1/4 영업 미확인","No bookings. Lines up at lunch":"예약 불가. 점심에 줄 섬","Table seats":"테이블석","Jan 4: not confirmed. Closed Tuesdays":"1/4 영업 미확인. 화요일 휴무","Book online or 06-6211-7777":"온라인 또는 06-6211-7777 예약","Dinner from ¥9,900, lunch ¥7,150":"저녁 ¥9,900부터, 점심 ¥7,150","Shoes off, seats upstairs. Hard for Grandma":"신발 벗고 위층으로 올라가야 해서 할머니껜 힘들어요","Best-scoring gyukatsu found":"찾아본 규카츠 중 평점 최고","Cash only, no bookings, about 30 min queue":"현금만, 예약 불가, 대기 30분쯤","11 AM to 9 PM, New Year not confirmed":"오전 11시~밤 9시, 새해 영업은 미확인","Jan 4: open, 11 AM to 8 PM":"1/4 영업, 오전 11시~저녁 8시","Book on Tabelog or 050-5456-1906":"타베로그 또는 050-5456-1906 예약","About ¥1,400":"약 ¥1,400","Small staff, can be slow at noon":"직원이 적어 점심엔 늦게 나올 수 있음","Jan 4: not confirmed, call 06-6944-8808":"1/4 영업 미확인, 06-6944-8808로 문의","No lunch bookings, line up":"점심 예약 불가, 줄 서기","¥1,000 to ¥3,000":"¥1,000~3,000","Lunch 11:30 AM to 3 PM":"점심 11:30~3시","Jan 4: likely open, 11 AM to 10:30 PM":"1/4 영업할 듯, 오전 11시~밤 10:30","No bookings, line up":"예약 불가, 줄 서기","¥2,000 to ¥3,000":"¥2,000~3,000","140 seats":"140석","Jan 4: not confirmed, call 06-6211-9825":"1/4 영업 미확인, 06-6211-9825로 문의","Book on Hot Pepper or Tabelog":"핫페퍼·타베로그 예약","¥8,000 to ¥10,000":"¥8,000~10,000","Private rooms":"개별 방 있음","No children under school age":"미취학 아동 입장 불가","Jan 4: likely open, 11 AM to 11 PM. Call first":"1/4 영업할 듯, 오전 11시~밤 11시. 전화로 확인","Book online or 06-6311-0214":"온라인 또는 06-6311-0214 예약","96 seats, children welcome":"96석, 아이 환영","Jan 4: likely open, 11 AM to 10 PM":"1/4 영업할 듯, 오전 11시~밤 10시","No bookings. Long lines, so go early":"예약 불가. 줄이 길어 일찍 가기","Underground mall, 46 seats":"지하상가, 46석","Book online":"온라인 예약","¥3,000 to ¥4,000":"¥3,000~4,000","Listing says school age and up":"초등학생부터 입장 가능하다고 안내","Jan 4: closed over New Year, dates not given. Call first":"새해 휴무, 날짜 미공지. 1/4 영업은 전화로 확인","Book on Tabelog or 06-6764-5213":"타베로그 또는 06-6764-5213 예약","¥2,000 to ¥4,000":"¥2,000~4,000","70 seats, children welcome":"70석, 아이 환영","Needs a taxi or subway from the castle":"오사카성에서 택시나 지하철로 이동","Jan 4: open, 5 PM to 4 AM":"1/4 영업, 오후 5시~새벽 4시","Book online or 06-6224-0280":"온라인 또는 06-6224-0280 예약","¥5,000 to ¥8,000":"¥5,000~8,000","Near Shinsaibashi, 36 seats":"신사이바시 근처, 36석","Lunch ¥1,000 to ¥2,000, dinner ¥3,000 to ¥4,000":"점심 ¥1,000~2,000, 저녁 ¥3,000~4,000","Takes bookings, closed Mondays":"예약 가능, 월요일 휴무","Jan 4: open":"1/4 영업","No bookings, expect a line":"예약 불가, 줄 설 각오","¥500 to ¥1,500":"¥500~1,500","Only 38 seats, hard for all 7":"38석뿐이라 7명이 함께 앉기 어려움","Not reserved":"아직 예약 전","¥8,000 to ¥10,000, irregular closing":"¥8,000~10,000, 휴무일 불규칙","9 AM to 2 AM":"오전 9시~새벽 2시","Under ¥1,000, 10 AM to 10 PM":"¥1,000 이하, 오전 10시~밤 10시","Check New Year hours":"새해 영업시간 확인 필요","10 AM to 8 PM":"오전 10시~저녁 8시","Not reserved yet: 06-6226-8374":"아직 예약 전: 06-6226-8374","4th floor, confirm the elevator":"4층, 엘리베이터 확인 필요","Not reserved yet: 06-6211-0417":"아직 예약 전: 06-6211-0417","Elevator and table rooms":"엘리베이터, 테이블 방 있음","Lunch sets ¥3,520 to ¥5,940":"점심 세트 ¥3,520~5,940","Jan 4: open, regular hours":"1/4 정상 영업","Takes bookings, 06-6211-0021":"예약 가능, 06-6211-0021","Private rooms for the whole family":"온 가족이 들어갈 방 있음","Cash only":"현금만","Not wheelchair friendly":"휠체어로 다니기 불편","Jan 4: likely open":"1/4 영업할 듯","No bookings. Waits can reach 2 hours":"예약 불가. 2시간까지 기다릴 수도","Underground mall, 50 seats":"지하상가, 50석","Jan 4: likely open, 4 PM to 11 PM":"1/4 영업할 듯, 오후 4시~밤 11시","Book on Hot Pepper":"핫페퍼 예약","All you can eat and drink, ¥5,000":"음식·음료 무제한 ¥5,000","Loud basement":"지하, 시끌벅적함","Beef cutlet you finish on a hot stone.":"뜨거운 돌판에 살짝 구워 먹는 소고기 카츠.","Osaka’s savory cabbage pancake, hot off the grill.":"철판에서 바로 먹는 오사카식 오코노미야키.","Lively sushi bar with fatty tuna piled high.":"참치 뱃살을 듬뿍 올려 주는 활기찬 스시 주점.","Rich ramen in a stylish room, busy despite the name.":"진한 라멘, 세련된 공간. 이름과 달리 늘 붐벼요.","Hamburg steak in foil and a whole cold tomato.":"포일에 싼 함박스테이크와 시원한 통토마토.","Huge eel rice bowls.":"양이 푸짐한 장어덮밥.","Rice sets with natto, seafood or pork.":"낫토, 해산물, 돼지고기 정식.","Handmade soba, a short walk from the castle.":"오사카성에서 가까운 수타 소바.","The okonomiyaki a Korean food show picked as Osaka’s best.":"‘또간집’이 오사카 최고로 뽑은 오코노미야키.","Gentle kitsune udon in clear broth, a Dotonbori classic.":"맑은 국물에 유부를 올린 도톤보리 대표 우동.","Udon in giant bowls by the river.":"강가에서 먹는 대야만 한 그릇의 우동.","Wagyu sukiyaki in upstairs tatami rooms.":"위층 다다미방에서 먹는 와규 스키야키.","Yam-batter okonomiyaki, grilled in front of you.":"마 반죽을 눈앞에서 구워 주는 오코노미야키.","Backstreet yakiniku with big portions.":"양 많은 뒷골목 야키니쿠.","Fried skewers. No double dipping!":"바삭한 꼬치 튀김. 소스는 한 번만 찍기!","Fresh fish and sea bream rice from the pot.":"신선한 생선과 솥에 지은 도미밥.","Seafood grilled over charcoal and passed on long paddles.":"숯불에 구운 해산물을 긴 주걱에 얹어 건네줘요.","Old-school yakiniku, just 12 seats.":"12석뿐인 노포 야키니쿠.","A quick bowl near the hotel.":"호텔 근처에서 간단히 라멘 한 그릇.","Quiet izakaya near the hotel.":"호텔 근처 이자카야.","The New Year buffet in the hotel.":"호텔 안에서 먹는 새해 뷔페.","Chinese lunch, a short walk from the hotel.":"호텔에서 가까운 중식 점심.","The shop known for omurice.":"오므라이스로 유명한 집.","Gyukatsu so tender you barely sear it.":"살짝만 구워도 되는 부드러운 규카츠.","Fluffy okonomiyaki, full of cabbage.":"양배추 듬뿍, 폭신한 오코노미야키.","Wagyu sukiyaki at table seats.":"테이블석에서 먹는 와규 스키야키.","Yakiniku in private rooms.":"개별 방에서 먹는 야키니쿠.","Parfaits for after dinner.":"저녁 먹고 즐기는 파르페.","Sweet red bean soup, served in two bowls.":"두 그릇에 나눠 나오는 단팥죽.","Crab course lunch for everyone.":"온 가족이 먹는 대게 점심.","The shop with the big moving crab.":"움직이는 대형 게 간판이 있는 본점.","Crisp outside, soft inside.":"겉은 바삭, 속은 촉촉.","Takoyaki by the river, open late.":"강가의 타코야키, 늦게까지 영업.","tasty, but a 1 to 2 hour line":"맛있지만 1~2시간 대기","SS tier for this chain":"유카리 체인을 SS등급으로 평가","“너무 맛있어” at the Namba shop":"난바점에서 “너무 맛있어”","lists the Namba shop":"난바점을 맛집으로 소개","the first place they think of in Osaka, with a line at the door":"오사카 하면 가장 먼저 떠오르는 집. 줄은 있음","waited an hour, rich sauce":"1시간 대기, 진한 소스","enormous. Leftover rice becomes rice balls":"양이 엄청남. 남은 밥은 주먹밥으로","“全部美味しい”, all of it was good":"“全部美味しい”, 전부 맛있다고","chosen as the best in Osaka":"오사카 1등으로 선정","went there too":"여기도 다녀감","great udon, always a line":"우동이 훌륭함, 늘 줄이 있음","worth the visit, a little rich":"가 볼 만함, 조금 느끼할 수 있음","soft beef, treat meal":"부드러운 소고기, 특별한 날 한 끼","good, but skip it if over 10 are waiting":"맛있지만 10명 넘게 서 있으면 포기","about 1.5 times the usual portion, good value":"양이 보통의 1.5배쯤, 가성비 좋음","goes back on every trip":"오사카 갈 때마다 들르는 집","great value (the video has a whisky ad)":"가성비 최고 (영상에 위스키 광고 포함)","SSS tier":"SSS등급","liked it":"맛있다고 평가","lists it":"맛집으로 소개","Food by craving":"먹고 싶은 것별 맛집","The number is the Tabelog score, where 3.5 is high. Hours are normal hours, not confirmed for New Year.":"숫자는 타베로그 평점이에요. 3.5점이면 높은 편이에요. 영업시간은 평소 기준이고 새해 영업은 확인 전이에요.","Kobe beef sushi":"고베규 스시","Takoyaki":"타코야키","Yakiniku":"야키니쿠","Sushi":"스시","Dessert":"디저트","Gotengo ¥8,800 course":"고텐고 ¥8,800 코스","Matsusaka, Omi and Kobe beef, plus wagyu sushi with uni. The sushi’s brand is not stated":"마쓰사카·오미·고베규와 우니 와규 스시. 스시에 쓰는 소고기 브랜드는 표기 없음","Wanomiya Set C":"와노미야 C세트","3 pieces of Kobe beef sushi, ¥3,740":"고베규 스시 3점 ¥3,740","Tao, near Sakaisuji-Hommachi":"타오, 사카이스지혼마치 근처","About ¥13,000, book ahead, closed Mondays":"약 ¥13,000, 예약 필수, 월요일 휴무","Hanadako, Umeda":"하나다코, 우메다","10 AM to 9:45 PM":"오전 10시~밤 9:45","Wanaka, Sennichimae":"와나카, 센니치마에","Hours not confirmed":"영업시간 미확인","Acchichi Honpo, Dotonbori":"앗치치 혼포, 도톤보리","Kitan, Hozenji":"키탄, 호젠지","¥8,000 to ¥10,000, also open for lunch":"¥8,000~10,000, 점심도 영업","Gorichan, Umeda":"고리짱, 우메다","¥5,000 to ¥6,000, from 5 PM, book by phone":"¥5,000~6,000, 오후 5시부터, 전화 예약","Takara, Sennichimae":"타카라, 센니치마에","¥4,000 to ¥10,000, cash only, smoking":"¥4,000~10,000, 현금만, 흡연 가능","Ginza Onodera conveyor, Shinsaibashi":"긴자 오노데라 회전초밥, 신사이바시","11 AM to 10 PM, queues":"오전 11시~밤 10시, 줄 있음","Kurogin tuna bowls, Kuromon":"쿠로긴 참치덮밥, 구로몬 시장","¥1,500 to ¥4,000":"¥1,500~4,000","Sashisu, Namba Walk":"사시스, 난바 워크","¥2,000 to ¥5,000, no bookings":"¥2,000~5,000, 예약 불가","Meoto Zenzai, Hozenji":"메오토 젠자이, 호젠지","Under ¥1,000":"¥1,000 이하","Grenier mille-feuille, Umeda":"그르니에 밀푀유, 우메다","¥1,000 to ¥2,000":"¥1,000~2,000","PaL parfaits, Shinsaibashi":"PaL 파르페, 신사이바시","¥2,000 to ¥3,000, from 5 PM":"¥2,000~3,000, 오후 5시부터","Rikuro cheesecake, Namba":"리쿠로 치즈케이크, 난바","Where the family meets":"다 같이 만나는 시간","Updates with the options you pick. Tap one to open that day.":"고른 일정에 따라 바뀌어요. 누르면 그날 일정이 열려요.","Before you go":"출발 전 확인","The hotel is booked. The restaurants and the cruise still need booking. Scores are from Tabelog, read December 31, 2026 and January 1, 2027. Video notes come from subtitles or descriptions, not from watching. Check hours again before you go. The map is simplified, and your picks are saved only on this device.":"호텔은 예약했고, 식당과 크루즈는 아직 예약해야 해요. 평점은 2026년 12월 31일과 2027년 1월 1일에 확인한 타베로그 점수예요. 영상 내용은 직접 보지 않고 자막이나 설명글로 확인했어요. 가기 전에 영업시간을 다시 확인하세요. 지도는 간단히 그린 것이고, 고른 내용은 이 기기에만 저장돼요.","Check that the voco Osaka Central booking has enough beds for all 7":"보코 오사카 센트럴 예약에 7명이 잘 침대가 충분한지 확인","Book everyone’s flight seats":"모두의 항공 좌석 예약","Ask Korean Air for wheelchair help at Gimpo and Kansai once Grandma’s seat is booked":"할머니 좌석을 예약한 뒤 대한항공에 김포·간사이 휠체어 서비스 신청","Call Dotonbori Imai, 06-6211-0319, for 7 on Jan 4 at 6 PM. Phone only, closed Jan 1. Confirm they open that Monday, and ask for the table room and the elevator":"도톤보리 이마이에 전화 예약: 1월 4일 저녁 6시, 7명, 06-6211-0319. 예약은 전화로만 받고 1월 1일은 쉬어요. 4일 월요일에 여는지, 테이블 방과 엘리베이터가 있는지 확인","Reserve Kani Doraku Higashi for 7 on Jan 6 at 11:30: <a>book online</a> or 06-6211-0417. Ask for the 8-person room or the wheelchair-accessible table room":"카니도라쿠 히가시점 예약: 1월 6일 11:30, 7명. <a>온라인 예약</a> 또는 06-6211-0417. 8인실이나 휠체어가 들어가는 테이블 방 요청","Reserve Gotengo for 7 on Jan 5 at 6:15 PM: <a>book online</a> or 06-6226-8374. Confirm the elevator. Same-day cancellation costs ¥3,000 a person":"고텐고 예약: 1월 5일 저녁 6:15, 7명. <a>온라인 예약</a> 또는 06-6226-8374. 엘리베이터 확인. 당일 취소하면 1인당 ¥3,000","Book the 5:30 PM river cruise on Jan 5 for the kids: <a>prepay online</a>":"손주들 리버 크루즈 예약: 1월 5일 오후 5:30. <a>온라인 결제</a>","Buy Osaka Castle tickets for Jan 4 ahead, ¥1,200 per adult":"1월 4일 오사카성 입장권 미리 사기, 어른 ¥1,200","Check that nobody going to Spa World has a tattoo":"스파월드 가는 사람 중 문신 있는 사람이 없는지 확인","If you pick Kaiyukan for Grandma, call ahead for the free wheelchair":"할머니 일정으로 가이유칸을 고르면 무료 휠체어 미리 전화 문의","Bring yen in cash for Kuromon Market":"구로몬 시장에서 쓸 엔화 현금 챙기기","Check opening hours again the week before the trip":"여행 직전에 영업시간 다시 확인","This day":"이날","Namba close-up":"난바 확대","Whole trip":"전체 일정","Simplified map drawn from each place’s coordinates. Tap a pin to find it in the plan, or tap Map for Google Maps.":"간단히 그린 지도예요. 핀을 누르면 일정에서 찾아 주고, ‘지도’를 누르면 구글 지도가 열려요.","Umeda":"우메다","Namba":"난바","Higobashi":"히고바시","Osaka Castle Park":"오사카성 공원","Tennoji":"덴노지","Bay area":"베이 지역","Nakazakicho":"나카자키초","Midosuji subway line":"지하철 미도스지선","Dotonbori River":"도톤보리강","Map":"지도","Directions":"길찾기","Choose":"선택","Your pick ✓":"선택됨 ✓","Swipe sideways to see them all.":"옆으로 넘기면 모두 볼 수 있어요.","Same restaurant choice as above":"위에서 고른 식당과 같아요","Other plans for this half day":"다른 일정으로 바꾸기","main":"기본","rain":"비","Rainy day plan":"비 오는 날 일정","Back to main plan":"기본 일정으로","no meeting with these picks":"지금 고른 일정에는 없어요","With these picks, the two groups don’t meet.":"지금 고른 일정으로는 함께하는 시간이 없어요.","At Universal Studios all day (picked for the morning).":"오전에 고른 유니버설 스튜디오에서 하루 종일 보내요.","Back to the hotel":"호텔로 돌아가기","Hotel booked. See Before you go below for the rest.":"호텔 예약 완료. 나머지는 아래 ‘출발 전 확인’에서 보세요.","Trip complete":"여행 끝","Jan 3 to 6, 2027":"2027년 1월 3~6일","Jump to now":"지금 일정 보기","Now in Osaka":"오사카 현재 시각","Previous restaurants":"이전 식당","More restaurants":"다음 식당","Restaurant choices":"식당 선택지"};
+const SK={"kix":"간사이 공항","hotel":"호텔","glico":"글리코 사인","castle":"오사카성","hokkyokusei":"북극성","neel":"나카자키초","imai":"이마이","spaworld":"스파월드","pal":"PaL","cruise":"리버 크루즈","kani":"카니도라쿠 본점","umeda":"우메다 스카이","kaiyukan":"가이유칸","joterrace":"조테라스","amato":"아마토 마에다","nambawalk":"난바 워크","usj":"유니버설","amemura":"아메리카무라","suji":"신사이바시스지","shinsekai":"신세카이","toyotei":"동양정","motolucua":"모토무라","hanadako":"하나다코","wanomiya":"고베규 스시","takara":"타카라","kasumi":"카스미","waon":"와온","gorichanz":"고리짱","lokal":"로컬 하우스","lashang":"라샹센","deserted":"한가한 라멘집","harijyu":"하리쥬","tomita":"토미타","kome710":"710 가든","shuhari":"슈하리","daruma":"다루마","ginpei":"긴페이","yukari":"유카리","sashisuw":"사시스 우메다","izumo":"이즈모","ajikuraya":"아지쿠라야","ryotaro":"료타로","ajinoya":"아지노야","mizuno":"미즈노","kitan":"키탄","acchichi":"앗치치","meoto":"메오토 젠자이","wanaka":"와나카","rikuro":"리쿠로","nintendo":"닌텐도","gotengo":"고텐고","kanihigashi":"카니도라쿠 히가시","tsurutontan":"츠루동탄","kuromon":"구로몬","sasisu":"사시스 난바","isaribi":"이사리비"};
+// Japanese names, shown in both languages for staff and taxi drivers
+const JA={"kix":"関西国際空港","hotel":"voco大阪セントラル","glico":"グリコサイン","castle":"大阪城","hokkyokusei":"北極星 心斎橋本店","neel":"neel 中崎町","imai":"道頓堀 今井 本店","spaworld":"スパワールド","pal":"パフェテリア パル","cruise":"とんぼりリバークルーズ","kani":"かに道楽 道頓堀本店","kaiyukan":"海遊館","joterrace":"ジョーテラス大阪","amato":"甘党まえだ","usj":"ユニバーサル・スタジオ・ジャパン","amemura":"アメリカ村","shinsekai":"新世界・通天閣","toyotei":"グリルキャピタル東洋亭","motolucua":"牛かつもと村 ルクア大阪店","hanadako":"はなだこ","wanomiya":"神戸牛和ノ宮 道頓堀店","takara":"焼肉 宝","kasumi":"らーめん香澄 阿波座本店","waon":"味酒屋 和温","gorichanz":"おにぎり ごりちゃん 中崎町本店","lokal":"LOKAL HOUSE voco大阪セントラル","lashang":"熱香森 LA SHANG SEN","deserted":"世界一暇なラーメン屋","harijyu":"はり重","tomita":"牛かつ 冨田","kome710":"710 GARDEN なノにわ店","shuhari":"守破離 谷町四丁目店","daruma":"元祖串かつ だるま 道頓堀店","ginpei":"魚匠 銀平 道頓堀店","yukari":"ゆかり 曽根崎本店","izumo":"うなぎ 串料理 いづも ルクア","ajikuraya":"お好み焼き あじくらや","ryotaro":"焼肉 おーきに良太郎","ajinoya":"味乃家 本店","mizuno":"美津の","kitan":"焼肉 㐂舌 法善寺","acchichi":"あっちち本舗","meoto":"夫婦善哉","wanaka":"たこ焼道楽 わなか 千日前本店","rikuro":"りくろーおじさんの店","nintendo":"Nintendo OSAKA","gotengo":"和牛 焼肉 すき焼き 五天五 道頓堀","kanihigashi":"かに道楽 道頓堀東店","tsurutontan":"つるとんたん 宗右衛門町","kuromon":"黒門市場","sasisu":"すし酒場 さしす","isaribi":"炉端焼き 漁火","umeda":"梅田スカイビル","nambawalk":"なんばウォーク","suji":"心斎橋筋商店街","sashisuw":"すし酒場 さしす ホワイティうめだ店"};
+let lang='en';const ko=()=>lang==='ko';
+const T=t=>{if(!ko())return t;if(t in KO)return KO[t];(window.__miss??=new Set()).add(t);return t};
+// links inside a sentence keep their address in both languages
+const TA=t=>{const a=t.match(/<a [^>]*>/);return a?T(t.replace(a[0],'<a>')).replace('<a>',a[0]):T(t)};
+const N=id=>P[id][ko()?1:0].replace(ko()?/ \(.*\)$/:/$^/,''),S4=id=>ko()?SK[id]:P[id][4],DN=D=>ko()?D.ko:D.en;
+const jn=id=>'<span class="ko" lang="ja">'+JA[id]+'</span>';
+const SL={travel:['Flight','비행'],morning:['Morning','오전'],lunch:['Lunch','점심'],afternoon:['Afternoon','오후'],evening:['Evening','저녁'],depart:['To the airport','공항으로']};
+const RT={kids:['Kids','손주들'],gma:['Grandma','할머니']};
+const MODE={walk:['Walk','도보','walking'],taxi:['Taxi','택시','driving'],train:['Train or subway','전철','transit']};
+const CHECKS=[
+['rooms','Check that the voco Osaka Central booking has enough beds for all 7'],
+['flights','Book everyone’s flight seats'],
+['wheel','Ask Korean Air for wheelchair help at Gimpo and Kansai once Grandma’s seat is booked'],
+['imai2','Call Dotonbori Imai, 06-6211-0319, for 7 on Jan 4 at 6 PM. Phone only, closed Jan 1. Confirm they open that Monday, and ask for the table room and the elevator'],
+['crab','Reserve Kani Doraku Higashi for 7 on Jan 6 at 11:30: <a href="https://www.hotpepper.jp/strJ000018291/" target="_blank" rel="noopener">book online</a> or 06-6211-0417. Ask for the 8-person room or the wheelchair-accessible table room'],
+['gotengo','Reserve Gotengo for 7 on Jan 5 at 6:15 PM: <a href="https://www.tablecheck.com/ja/gotengo-namba-dotonbori/reserve" target="_blank" rel="noopener">book online</a> or 06-6226-8374. Confirm the elevator. Same-day cancellation costs ¥3,000 a person'],
+['boat','Book the 5:30 PM river cruise on Jan 5 for the kids: <a href="https://www.ipponmatsu.co.jp/support/reserve.html" target="_blank" rel="noopener">prepay online</a>'],
+['tickets','Buy Osaka Castle tickets for Jan 4 ahead, ¥1,200 per adult'],
+['spa','Check that nobody going to Spa World has a tattoo'],
+['kaiyu','If you pick Kaiyukan for Grandma, call ahead for the free wheelchair'],
+['cash','Bring yen in cash for Kuromon Market'],
+['hours','Check opening hours again the week before the trip']
+];
+const DATE={'2027-01-03':'jan3','2027-01-04':'jan4','2027-01-05':'jan5','2027-01-06':'jan6'};
+const $=i=>document.getElementById(i);
+const DAY=Object.fromEntries(DAYS.map(d=>[d.id,d]));
+const LS='osaka-guide-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(LS)||'{}')||{}}catch(e){}
+// hv 5: the plan approved on Dec 31, then its meal choices, replaced the options, so older saved picks are dropped
+const fresh=o=>o.hv===5?o:{...o,sel:{},meal:{}};
+saved=fresh(saved);
+const state={hv:5,lang:saved.lang,meal:saved.meal||{},view:saved.view||'both',sel:saved.sel||{},checks:saved.checks||{}};
+let day='jan3',fit='day',active=null;
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}};
+
+const dist=(a,b)=>{const A=P[a],B=P[b];if(A[2]==null||B[2]==null)return null;const t=Math.PI/180,x=Math.sin((B[2]-A[2])*t/2)**2+Math.cos(A[2]*t)*Math.cos(B[2]*t)*Math.sin((B[3]-A[3])*t/2)**2;return 12742000*Math.asin(Math.sqrt(x))};
+const mode=(r,a,b,o)=>{if(o&&o.m&&(o.m[a+'>'+b]||o.m[b]))return o.m[a+'>'+b]||o.m[b];if(a==='kix'||b==='kix')return r==='gma'?'taxi':'train';const d=dist(a,b);if(d==null)return r==='gma'?'taxi':'walk';if(r==='gma')return d<400?'walk':'taxi';return d<1300?'walk':'train'};
+// places to choose from for each meal: the first is the main pick, and a family meal changes for both routes
+const MEAL={'jan4:kome710':['kome710','shuhari','ajikuraya'],'jan3:takara':['takara','kasumi','waon','tsurutontan'],'jan4:motolucua':['motolucua','yukari','sashisuw','deserted','toyotei','izumo'],'jan4:lokal':['lokal','lashang','deserted'],'jan5:lokal':['lokal','lashang','deserted'],
+'jan4:imai':['imai','tsurutontan','harijyu','mizuno','sasisu','ryotaro','daruma','ginpei'],'jan5:hokkyokusei':['hokkyokusei','tomita','ajinoya','mizuno'],'jan5:gotengo':['gotengo','kitan','ajinoya'],'jan5:pal':['pal','meoto'],'jan6:kanihigashi':['kanihigashi','kani','harijyu'],'jan6:wanaka':['wanaka','acchichi']};
+const TB={yukari:3.48,sashisuw:3.48,izumo:3.46,ajikuraya:3.60,ryotaro:3.32,sasisu:3.39,isaribi:3.47,kome710:3.43,shuhari:3.65,daruma:3.38,ginpei:3.51,takara:3.23,kasumi:3.71,waon:3.44,tsurutontan:3.39,motolucua:3.19,toyotei:3.43,gorichanz:3.48,lokal:3.51,lashang:3.67,deserted:3.69,imai:3.58,harijyu:3.56,hokkyokusei:3.46,tomita:3.46,ajinoya:3.58,mizuno:3.55,gotengo:3.58,kitan:3.56,pal:3.53,meoto:3.58,kanihigashi:3.08,kani:3.42,wanaka:3.49,acchichi:3.49};
+const TL={"yukari": "A2701/A270101/27001885", "izumo": "A2701/A270101/27101583", "ajikuraya": "A2701/A270205/27103780", "ryotaro": "A2701/A270106/27142658", "kome710": "A2701/A270104/27147639", "shuhari": "A2701/A270104/27017751", "daruma": "A2701/A270202/27121895", "ginpei": "A2701/A270202/27001291", "imai": "A2701/A270202/27001289", "harijyu": "A2701/A270202/27001250", "kani": "A2701/A270202/27001516", "ajinoya": "A2701/A270202/27001439", "mizuno": "A2701/A270202/27001278", "hokkyokusei": "A2701/A270202/27001274", "tomita": "A2701/A270202/27096938", "sasisu": "A2701/A270202/27130472", "isaribi": "A2701/A270101/27006857", "pal": "A2701/A270201/27123016", "motolucua": "A2701/A270101/27100613", "takara": "A2701/A270202/27006636", "wanaka": "A2701/A270202/27002320", "toyotei": "A2701/A270101/27068729", "acchichi": "A2701/A270202/27051667", "tsurutontan": "A2701/A270202/27000374", "meoto": "A2701/A270202/27015375", "kitan": "A2701/A270202/27128100", "deserted": "A2701/A270102/27077402", "gotengo": "A2701/A270202/27151062", "kanihigashi": "A2701/A270202/27017281", "sashisuw": "A2701/A270101/27121470"};
+// food pictures, drawn on a 320 x 200 field
+const bowl=(c,rim,soup,top)=>'<path d="M62 84q4 84 74 92h48q70-8 74-92z" fill="'+c+'"/><path d="M160 176h24q70-8 74-92h-34q-6 76-64 92z" fill="#000" opacity=".16"/><ellipse cx="160" cy="84" rx="99" ry="40" fill="'+rim+'"/><ellipse cx="160" cy="86" rx="87" ry="32" fill="'+soup+'"/>'+top;
+const noo=c=>'<g fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"><path d="M92 92q40-26 84-8t52-6M100 102q46-22 78-6t44-2M116 76q40-10 74 4"/></g>';
+const plate=t=>'<ellipse cx="160" cy="142" rx="128" ry="38" fill="#000" opacity=".16"/><ellipse cx="160" cy="130" rx="128" ry="42" fill="#fff"/><ellipse cx="160" cy="128" rx="98" ry="29" fill="#e6e9e8"/>'+t;
+const egg='<ellipse cx="196" cy="78" rx="19" ry="12" fill="#fffaf0"/><ellipse cx="196" cy="77" rx="9" ry="6.5" fill="#f3952b"/>';
+const G={
+udon:bowl('#1e2a38','#33465c','#d99a3d',noo('#fff6e2')+'<path d="M112 62l56-12 20 28-58 14z" fill="#c87a25"/><path d="M112 62l56-12 4 6-57 12z" fill="#e8a548"/><g fill="#4c9b43"><circle cx="206" cy="82" r="5"/><circle cx="218" cy="90" r="5"/><circle cx="208" cy="96" r="4"/></g>'),
+ramen:bowl('#c92a1e','#f5f0e4','#c98635',noo('#ffe9ac')+'<ellipse cx="128" cy="74" rx="28" ry="15" fill="#a85636"/><ellipse cx="126" cy="73" rx="17" ry="8" fill="#e7a98d"/><path d="M152 52l30-6 6 30-30 5z" fill="#1c3a2b"/>'+egg),
+soba:'<ellipse cx="146" cy="158" rx="122" ry="18" fill="#000" opacity=".16"/><path d="M36 96h200l-10 52H46z" fill="#7a2a1e"/><path d="M28 84h216v18H28z" fill="#a33b29"/><g fill="none" stroke="#8d7a63" stroke-width="7" stroke-linecap="round"><path d="M54 78q30-34 66-10t68-10 34 18M62 66q40-28 72-6t74-4M88 52q34-16 78 0"/></g><path d="M104 46l12 12M128 42l8 14M152 46l12 10" stroke="#1d2b22" stroke-width="5"/><path d="M250 110h50l-6 44h-38z" fill="#24445c"/><ellipse cx="275" cy="110" rx="25" ry="8" fill="#3c2115"/>',
+zen:bowl('#7c1f1a','#a83a2e','#4b1a18','<ellipse cx="140" cy="84" rx="26" ry="14" fill="#fffaf0"/><ellipse cx="186" cy="88" rx="24" ry="13" fill="#f4ecdc"/><g fill="#7a332b"><circle cx="118" cy="98" r="6"/><circle cx="164" cy="104" r="6"/><circle cx="210" cy="74" r="6"/></g>'),
+katsu:plate('<path d="M70 124q-4-34 28-42h110q30 4 30 42-40 22-84 20t-84-20z" fill="#a9581d"/>'+[78,110,142,174,206].map(x=>'<path d="M'+x+' 84q14-8 26 0l-2 46q-12 6-26 0z" fill="#d98a33"/><path d="M'+(x+5)+' 90q8-5 16 0l-2 34q-7 4-16 0z" fill="#c43a45"/><path d="M'+(x+8)+' 98q5 8 2 18" stroke="#f2a9a4" stroke-width="3" fill="none"/>').join('')+'<path d="M226 92q28-34 48 4-4 32-30 30z" fill="#8cc152"/>'),
+plate:plate('<ellipse cx="146" cy="112" rx="62" ry="28" fill="#5e2b16"/><ellipse cx="146" cy="100" rx="62" ry="28" fill="#8a4523"/><path d="M90 96q20-26 56-24t56 22q-14 22-28 12-10 16-24 2-20 14-34 0-16 6-26-12z" fill="#47190c"/><path d="M214 126q-8-30 12-34t20 32z" fill="#e7a63a"/><circle cx="238" cy="118" r="13" fill="#d8392b"/>'),
+ome:plate('<path d="M62 118q20-52 98-52t98 52q-24 26-98 26t-98-26z" fill="#f5bf2c"/><path d="M84 102q30-24 76-24" stroke="#fde08a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M124 76q40 8 76 0 24 22 12 46-44 20-90 4-16-26 2-50z" fill="#cc2f1f"/>'),
+eel:'<path d="M44 78h232v82H44z" fill="#6e1418"/><path d="M44 130h232v30H44z" fill="#4d0c10"/><path d="M34 66h252v74H34z" fill="#1b1b1d"/><path d="M46 74h228v58H46z" fill="#fff8ea"/>'+[54,126,198].map(x=>'<path d="M'+x+' 78h66v48h-66z" fill="#9a4a18"/><path d="M'+x+' 78h66v10h-66z" fill="#c9742c"/><path d="M'+(x+4)+' 98h58M'+(x+4)+' 110h58" stroke="#5f290b" stroke-width="4"/>').join(''),
+set:'<path d="M26 148h268l-14 20H40z" fill="#5e2b1a"/><path d="M26 138h268v12H26z" fill="#8b4528"/><path d="M50 92h86q-2 44-32 46H82q-30-2-32-46z" fill="#24445c"/><path d="M52 92q8-34 42-34t42 34z" fill="#fffaf0"/><ellipse cx="94" cy="68" rx="20" ry="9" fill="#a6672c"/><path d="M78 66q16-8 32 2" stroke="#e7c27c" stroke-width="3" fill="none"/><path d="M152 106h56q-2 30-20 32h-16q-18-2-20-32z" fill="#a8261c"/><ellipse cx="180" cy="106" rx="28" ry="9" fill="#d3a04c"/><path d="M222 112h56q-4 26-16 26h-24q-12 0-16-26z" fill="#eef0ef"/><ellipse cx="250" cy="110" rx="26" ry="10" fill="#d0464a"/>',
+skew:plate([0,1,2,3].map(i=>'<g transform="translate('+(i*16-10)+' '+(i*17-32)+')"><path d="M50 104h206" stroke="#d9b27a" stroke-width="5" stroke-linecap="round"/>'+[0,1,2].map(j=>'<rect x="'+(84+j*44)+'" y="92" width="42" height="24" rx="11" fill="'+['#d48a2e','#c2741f','#dd9a3e'][j]+'"/><path d="M'+(92+j*44)+' 99h20" stroke="#f4c47a" stroke-width="4" stroke-linecap="round"/>').join('')+'</g>').join('')),
+yaki:'<ellipse cx="160" cy="166" rx="120" ry="16" fill="#000" opacity=".16"/><path d="M40 96h240q-10 66-60 70H100q-50-4-60-70z" fill="#3a3a3e"/><ellipse cx="160" cy="96" rx="122" ry="42" fill="#212124"/><ellipse cx="160" cy="98" rx="106" ry="33" fill="#e2491f"/><path d="M66 82h188M56 98h208M66 114h188M110 68v60M160 64v68M210 68v60" stroke="#66666c" stroke-width="5"/><path d="M84 86q22-22 54-8 8 18-10 24-30 8-44-16z" fill="#c9404a"/><path d="M96 84q18-8 32 0M102 94q12-4 20 0" stroke="#ffd6d0" stroke-width="4" fill="none"/><path d="M168 104q24-22 58-6 2 20-18 22-32 4-40-16z" fill="#a83238"/><path d="M182 104q16-8 32 0" stroke="#ffd6d0" stroke-width="4" fill="none"/><path d="M158 70h34v14h-34z" fill="#5fa04b"/>',
+fish:plate('<path d="M52 118q50-54 130-34 30 8 44 24l36-24q6 28 0 54l-36-16q-70 44-140 18-24-8-34-22z" fill="#e2574c"/><path d="M62 124q40 24 100 16 40-6 62-20-70 44-138 20-16-6-24-16z" fill="#f6c0b3"/><circle cx="84" cy="110" r="6" fill="#fff"/><circle cx="84" cy="110" r="3" fill="#111"/><path d="M110 92q12 18 2 40M140 92q10 14 0 26M166 94q10 12 0 24" stroke="#b9372e" stroke-width="4" fill="none"/>'),
+parfait:'<ellipse cx="160" cy="184" rx="56" ry="9" fill="#000" opacity=".16"/><path d="M118 70h84l-22 92h-40z" fill="#fff"/><path d="M122 86h76l-6 24h-64z" fill="#f48aa5"/><path d="M128 110h64l-6 26h-52z" fill="#fff3d6"/><path d="M134 136h52l-6 26h-40z" fill="#d2335a"/><path d="M128 162h64v14h-64z" fill="#dfe7ea"/><circle cx="142" cy="56" r="24" fill="#fff6e4"/><circle cx="178" cy="58" r="23" fill="#f7a9bd"/><path d="M158 42q2-30 18-22t-2 34z" fill="#dd2640"/><path d="M196 46l26-40 8 5-20 44z" fill="#b87434"/>',
+crab:plate('<g fill="none" stroke="#d93a22" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M104 112L70 84 40 104M104 126l-46-4-24 24M216 112l34-28 30 20M216 126l46-4 24 24M118 96L96 58M202 96l22-38"/></g><path d="M76 58q-10-34 24-34-10 12 4 18 10-10 10-16 18 24-8 40-18 8-30-8zM244 58q10-34-24-34 10 12-4 18-10-10-10-16-18 24 8 40 18 8 30-8z" fill="#ef5433"/><ellipse cx="160" cy="112" rx="64" ry="36" fill="#ef5433"/><path d="M112 104q20-20 48-20" stroke="#ff9a78" stroke-width="7" stroke-linecap="round" fill="none"/>'),
+tako:'<path d="M40 112h240l-26 54H66z" fill="#b8824a"/><path d="M34 100h252v14H34z" fill="#d9a567"/>'+[78,132,186,240].map((x,i)=>'<circle cx="'+x+'" cy="86" r="30" fill="#d78b31"/><path d="M'+(x-27)+' 78q4-24 27-24t27 24q-6 12-14 2-8 12-16 0-12 12-24-2z" fill="#6c2b12"/><path d="M'+(x-16)+' 66l10 10 8-14 8 14 8-10" stroke="#fff6d8" stroke-width="3.500" fill="none" stroke-linejoin="round"/><path d="M'+(x-6)+' 58l6-4M'+(x+8)+' 70l6 2" stroke="#3f9a4a" stroke-width="4" stroke-linecap="round"/>').join(''),
+onigiri:[[108,0],[200,10]].map(([x,y])=>'<path d="M'+x+' '+(44+y)+'q10-10 20 0l42 78q6 16-12 20h-80q-18-4-12-20z" fill="#fffdf6"/><path d="M'+(x-12)+' '+(104+y)+'h44v38h-44z" fill="#1e3128"/><circle cx="'+(x+10)+'" cy="'+(78+y)+'" r="8" fill="#e2564a"/>').join('')+'<ellipse cx="164" cy="166" rx="120" ry="9" fill="#000" opacity=".16"/>',
+dim:'<ellipse cx="160" cy="160" rx="116" ry="18" fill="#000" opacity=".16"/><path d="M52 96h216v46q-108 40-216 0z" fill="#c89452"/><path d="M52 120q108 40 216 0" stroke="#8f6230" stroke-width="5" fill="none"/><ellipse cx="160" cy="96" rx="108" ry="36" fill="#e0b273"/><ellipse cx="160" cy="98" rx="94" ry="28" fill="#f3dcb4"/>'+[106,160,214].map(x=>'<path d="M'+(x-28)+' 96q2-34 28-36 26 2 28 36-28 18-56 0z" fill="#fffaf0"/><path d="M'+x+' 62q-8 10-14 24M'+x+' 62v26M'+x+' 62q8 10 14 24" stroke="#d8cdb8" stroke-width="3" fill="none"/>').join(''),
+buf:'<ellipse cx="160" cy="156" rx="126" ry="16" fill="#000" opacity=".16"/><path d="M58 128q4-82 102-84 98 2 102 84z" fill="#dfe5e8"/><path d="M160 44q98 2 102 84h-50q-4-60-52-84z" fill="#b3bdc3"/><path d="M84 112q8-38 44-48" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="160" cy="38" r="9" fill="#c49a35"/><path d="M38 128h244v14H38z" fill="#c49a35"/>',
+oko:'<g transform="translate(20 -14) scale(1.4)"><ellipse cx="100" cy="98" rx="88" ry="50" fill="#2a2a2e"/><ellipse cx="100" cy="92" rx="88" ry="50" fill="#45454b"/><ellipse cx="100" cy="88" rx="68" ry="38" fill="#b86f22"/><ellipse cx="100" cy="78" rx="68" ry="38" fill="#eeb24e"/><path d="M40 74c4-22 34-30 62-30s56 10 58 32-26 30-60 30-64-8-60-32z" fill="#7a2c12"/><path d="M50 84l16-28 10 42 16-50 12 54 16-54 10 46 14-30" fill="none" stroke="#fff6d8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#3f9a4a"><circle cx="70" cy="66" r="4"/><circle cx="116" cy="74" r="4"/><circle cx="136" cy="62" r="4"/><circle cx="88" cy="88" r="4"/></g><path d="M78 60q12-9 22 2M108 90q12-10 20-1" stroke="#f0b7a0" stroke-width="7" stroke-linecap="round" fill="none"/></g>',
+sushi:'<g transform="translate(20 -34) scale(1.4)"><path d="M22 118h156l-10 18H32z" fill="#8a5427"/><path d="M14 104h172v16H14z" fill="#c98a4b"/>'+[[28,'#e8434f','#ffb3b0'],[108,'#ff8a4a','#ffd2ae']].map(([x,a,b])=>'<g transform="translate('+x+')"><path d="M4 80q0-16 16-16h32q14 0 14 16v10q0 14-14 14H18q-14 0-14-14z" fill="#fffaf0"/><path d="M-4 80q2-26 30-28 32-2 46 18 6 9-2 12-34-10-74-2z" fill="'+a+'"/><path d="M12 61l10 14M30 53l12 18M48 56l10 14" stroke="'+b+'" stroke-width="4" stroke-linecap="round"/></g>').join('')+'</g>',
+suki:'<g transform="translate(20 -8) scale(1.4)"><path d="M30 54C40 6 160 6 170 54" fill="none" stroke="#1f1f23" stroke-width="7"/><path d="M14 76h172q-4 62-60 62H74q-56 0-60-62z" fill="#1f1f23"/><ellipse cx="100" cy="76" rx="86" ry="30" fill="#34343a"/><ellipse cx="100" cy="78" rx="76" ry="24" fill="#6d3413"/><path d="M34 74q14-22 42-12 10 14-4 24-26 8-38-12z" fill="#d2545a"/><path d="M42 72q14-8 28 0M46 82q12-4 22 0" stroke="#ffd9d2" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M84 62h26v17H84z" fill="#fff8ea"/><path d="M84 79h26v7H84z" fill="#dccfb4"/><ellipse cx="136" cy="68" rx="18" ry="10" fill="#9b5c32"/><path d="M128 68h16M136 63v10" stroke="#f3dcc0" stroke-width="3"/><path d="M114 92l42-10M108 84l30 12" stroke="#5aa84d" stroke-width="7" stroke-linecap="round"/></g>'};
+G.nigiri=G.sushi.replace('#ff8a4a','#a83238').replace('#e8434f','#c9404a');
+const BG={udon:'#e9b62f',ramen:'#2f7f8c',soba:'#dbe3d4',zen:'#f0c8c9',katsu:'#1d5f8a',plate:'#e8a53a',ome:'#2c6b57',eel:'#e6c14a',set:'#d8e2e6',skew:'#c8301f',yaki:'#d9d4c8',fish:'#2b6f93',parfait:'#9fcfc4',crab:'#21586f',tako:'#c9382a',onigiri:'#3c7f9d',dim:'#b93027',buf:'#35566b',oko:'#f4b81f',sushi:'#1a5f88',suki:'#d9dfdc',nigiri:'#dcb04a'};
+const pic=f=>'<svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 0h320v200H0z" fill="'+BG[f]+'"/>'+G[f]+'</svg>';
+// each restaurant: picture, one plain line, and what a video said. T: its subtitles were read, D: only its description
+const EAT={
+motolucua:['katsu','Beef cutlet you finish on a hot stone.',[['대추남','6PwX-47P3k0','tasty, but a 1 to 2 hour line']]],
+yukari:['oko','Osaka’s savory cabbage pancake, hot off the grill.',[['귤티','rQwvWpK7XLc','SS tier for this chain'],['할명수','SbJqR-S25vs',0]]],
+sashisuw:['sushi','Lively sushi bar with fatty tuna piled high.',[['민경장군','NL45YJBwDj8','“너무 맛있어” at the Namba shop'],['할명수','SbJqR-S25vs','lists the Namba shop']]],
+deserted:['ramen','Rich ramen in a stylish room, busy despite the name.',[['정준하','J1jUm4x2EmU','the first place they think of in Osaka, with a line at the door']]],
+toyotei:['plate','Hamburg steak in foil and a whole cold tomato.',[['어디가율','oylkuM70Ek4','waited an hour, rich sauce']]],
+izumo:['eel','Huge eel rice bowls.',[['민경장군','NL45YJBwDj8','enormous. Leftover rice becomes rice balls']]],
+kome710:['set','Rice sets with natto, seafood or pork.',[['おとらべる','F8VrIwCCpfg','“全部美味しい”, all of it was good']]],
+shuhari:['soba','Handmade soba, a short walk from the castle.',[['お散歩グルメ','2iTfjXMMU4M',0]]],
+ajikuraya:['oko','The okonomiyaki a Korean food show picked as Osaka’s best.',[['또간집','ER8NwhJ6yH4','chosen as the best in Osaka'],['민경장군','NL45YJBwDj8','went there too']]],
+imai:['udon','Gentle kitsune udon in clear broth, a Dotonbori classic.',[['気ままにグルメ道','6kg_ygse1EI',0]]],
+tsurutontan:['udon','Udon in giant bowls by the river.',[['오키도키오사카','3kip_OSMHRY','great udon, always a line']]],
+harijyu:['suki','Wagyu sukiyaki in upstairs tatami rooms.',[['정육왕','DXZTnImju-8','worth the visit, a little rich'],['민경장군','NL45YJBwDj8','soft beef, treat meal']]],
+mizuno:['oko','Yam-batter okonomiyaki, grilled in front of you.',[['셀프왕','wlF38KKyd4A','good, but skip it if over 10 are waiting']]],
+sasisu:['sushi','Lively sushi bar with fatty tuna piled high.',[['민경장군','NL45YJBwDj8','“너무 맛있어”'],['할명수','SbJqR-S25vs',0]]],
+ryotaro:['yaki','Backstreet yakiniku with big portions.',[['역맛살','1WAK1jKmWT4','about 1.5 times the usual portion, good value']]],
+daruma:['skew','Fried skewers. No double dipping!',[['플위키','b36RuwJP7oA','goes back on every trip']]],
+ginpei:['fish','Fresh fish and sea bream rice from the pot.',[['NMB48','Kt8ADGTIoKE',0]]],
+isaribi:['skew','Seafood grilled over charcoal and passed on long paddles.',[['추성훈','XUZh3Yj5-gs','great value (the video has a whisky ad)']]],
+takara:['yaki','Old-school yakiniku, just 12 seats.'],kasumi:['ramen','A quick bowl near the hotel.'],waon:['fish','Quiet izakaya near the hotel.'],
+lokal:['buf','The New Year buffet in the hotel.'],lashang:['dim','Chinese lunch, a short walk from the hotel.'],
+hokkyokusei:['ome','The shop known for omurice.'],tomita:['katsu','Gyukatsu so tender you barely sear it.',[['귤티','rQwvWpK7XLc','SSS tier'],['할명수','SbJqR-S25vs','liked it']]],
+ajinoya:['oko','Fluffy okonomiyaki, full of cabbage.'],gotengo:['suki','Wagyu sukiyaki at table seats.'],kitan:['yaki','Yakiniku in private rooms.'],pal:['parfait','Parfaits for after dinner.'],meoto:['zen','Sweet red bean soup, served in two bowls.'],
+kanihigashi:['crab','Crab course lunch for everyone.'],kani:['crab','The shop with the big moving crab.'],wanaka:['tako','Crisp outside, soft inside.'],acchichi:['tako','Takoyaki by the river, open late.'],gorichanz:['onigiri','Big rice balls made to order.']};
+
+const meal=(d,id)=>{const c=MEAL[d+':'+id],x=state.meal[d+':'+id];return c&&c.includes(x)?x:id};
+const key=(r,d,k)=>r+'-'+d+'-'+k;
+const gmap=id=>{const p=P[id];return p[2]==null?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[0]+' Osaka'):'https://www.google.com/maps/search/?api=1&query='+p[2]+','+p[3]};
+const gdir=l=>{const a=P[l.from],b=P[l.to];const dst=b[2]==null?encodeURIComponent(b[0]+' Osaka'):b[2]+','+b[3];return 'https://www.google.com/maps/dir/?api=1&origin='+a[2]+','+a[3]+'&destination='+dst+'&travelmode='+MODE[l.mode][2]};
+const dtxt=d=>d==null?'':(ko()?'약 ':'about ')+(d<1000?Math.max(100,Math.round(d/100)*100)+(ko()?'m':' m'):(d/1000).toFixed(d<10000?1:0)+(ko()?'km':' km'));
+
+function plan(r,D){
+ let prev=D.start,n=0,lock=false;const num={},slots=[],legs=[],places=new Set(D.start?[D.start]:[]);
+ for(const S of D.slots){
+  const opts=S[r];if(!opts)continue;
+  if(lock){slots.push({S,opts,locked:true,items:[]});lock=false;continue}
+  let i=state.sel[key(r,D.id,S.k)]|0;if(i<0||i>=opts.length)i=0;
+  const o=opts[i],items=[];
+  for(const id0 of o.p){const id=meal(D.id,id0);
+   let leg=null;
+   if(prev&&prev!==id){leg={from:prev,to:id,mode:mode(r,prev,id,o),d:dist(prev,id)};legs.push(leg)}
+   if(!(id in num)&&id!=='hotel'&&id!=='kix')num[id]=++n;
+   items.push({id,leg,num:num[id]});places.add(id);prev=id}
+  slots.push({S,opts,i,o,items});if(o.full)lock=true}
+ if(D.end&&prev&&prev!==D.end){const leg={from:prev,to:D.end,mode:mode(r,prev,D.end),d:dist(prev,D.end)};legs.push(leg);slots.push({end:true,items:[{id:D.end,leg}]})}
+ return {slots,legs,num,places}}
+
+function meetsOf(D){
+ const a=plan('kids',D),b=plan('gma',D),out=[];
+ for(const sa of a.slots){if(sa.end||sa.locked)continue;const sb=b.slots.find(x=>!x.end&&x.S&&x.S.k===sa.S.k);if(!sb||sb.locked)continue;
+  const ib=new Set(sb.items.map(x=>x.id));
+  for(const x of sa.items)if(ib.has(x.id)&&x.id!=='hotel'&&x.id!=='kix'&&!out.some(m=>m.id===x.id&&m.k===sa.S.k))out.push({id:x.id,k:sa.S.k,h:sa.S.h})}
+ return out}
+
+function pinHTML(r,id,num,shared){
+ if(id==='hotel')return '<span class="pin home">H</span>';
+ if(id==='kix')return '<span class="pin home">'+PLANE+'</span>';
+ if(shared)return '<span class="pin meet">'+(num||'')+'</span>';
+ return '<span class="pin '+r+'">'+(num||'')+'</span>'}
+const EM={g:'✅',w:'⚠️',b:'📞',o:'🕒',q:'🚶',m:'💴'};
+const bul=(e,t)=>'<li><span aria-hidden="true">'+e+'</span><span>'+t+'</span></li>';
+const emo=([k,t])=>EM[k]||(/¥/.test(t)?'💴':/\d (AM|PM)|hours|open|closed|lunch|order/i.test(t)?'🕒':'💡');
+const vids=id=>((EAT[id]||[])[2]||[]).map(([c,v,q])=>bul('📺','<a href="https://www.youtube.com/watch?v='+v+'" target="_blank" rel="noopener">'+c+'</a>: '+T(q||'lists it'))).join('');
+const tagsHTML=(id,v)=>'<ul class="tags">'+(TB[id]?bul('⭐',(TL[id]?'<a href="https://tabelog.com/osaka/'+TL[id]+'/" target="_blank" rel="noopener">'+(ko()?'타베로그 ':'Tabelog ')+TB[id].toFixed(2)+'</a>':(ko()?'타베로그 ':'Tabelog ')+TB[id].toFixed(2))):'')+(v?vids(id):'')+P[id][5].filter(t=>day==='jan4'||!/^Jan 4/.test(t[1])).map(t=>bul(emo(t),T(t[1]))).join('')+(v&&day!=='jan4'&&P[id][5].some(t=>/^Jan 4/.test(t[1]))?bul('🕒',ko()?'1/'+day[3]+' 영업시간은 아직 확인 전':'Jan '+day[3]+' hours not checked yet'):'')+'</ul>';
+const SE=[[/takoyaki/i,'🐙'],[/lunch|dinner|breakfast|omurice|udon|sushi|sukiyaki|hamburg/i,'🍽️'],[/cheesecake|dango|dessert/i,'🍰'],[/nintendo|universal/i,'🎮'],[/^fly|flight/i,'✈️'],[/castle/i,'🏯'],[/spa world/i,'♨️'],[/aquarium/i,'🐟'],[/sunset/i,'🌇'],[/cruise/i,'⛴️'],[/wheelchair|elevator/i,'♿'],[/taxi/i,'🚕'],[/train|subway/i,'🚆'],[/arcade|market|shops/i,'🛍️'],[/rest|slow|room/i,'🛏️'],[/glico/i,'🌃']];
+const steps=t=>'<ul class="steps">'+t.replace(/\.$/,'').split(/\. (?=[A-Z0-9])/).map(x=>bul((SE.find(([r])=>r.test(x))||[0,'·'])[1],T(x))).join('')+'</ul>';
+// a meal with choices shows once, as a row of cards to swipe
+const shown=new Set();
+function railHTML(id0){const k=day+':'+id0,c=MEAL[k],cur=meal(day,id0);
+ if(shown.has(k))return '<p class="same">🍽️ '+T('Same restaurant choice as above')+'</p>';shown.add(k);
+ return '<div class="pickh"><div><h3>'+(ko()?'식당 '+c.length+'곳 중 고르기':'Pick one of '+c.length+' places')+'</h3><p>'+T('Swipe sideways to see them all.')+'</p></div><div class="arr"><button data-rail="-1" data-for="rail-'+id0+'" aria-label="'+T('Previous restaurants')+'">←</button><button data-rail="1" data-for="rail-'+id0+'" aria-label="'+T('More restaurants')+'">→</button></div></div><div class="rail" id="rail-'+id0+'" tabindex="0" role="group" aria-label="'+T('Restaurant choices')+'">'+c.map(x=>{const p=P[x],e=EAT[x],on=x===cur;
+  return '<article class="opt'+(on?' pick':'')+'"><div class="ph">'+pic(e[0])+'</div><h4>'+N(x)+'</h4>'+jn(x)+'<p class="d">'+T(e[1])+'</p>'+tagsHTML(x,1)+'<div class="go"><button data-meal="'+k+'" data-to="'+x+'" aria-pressed="'+on+'">'+T(on?'Your pick ✓':'Choose')+'</button><a class="gm" href="'+gmap(x)+'" target="_blank" rel="noopener" aria-label="'+N(x)+(ko()?' 구글 지도':' in Google Maps')+'">'+T('Map')+'</a></div></article>'}).join('')+'</div>'}
+function itemsHTML(r,items,shared,o){
+ return items.map((x,i)=>{
+  const p=P[x.id],id0=o.p[i],m=MEAL[day+':'+id0];let h='';
+  if(x.leg){const m=MODE[x.leg.mode];h+='<div class="leg '+x.leg.mode+'"><span>'+T(m[0])+(x.leg.d!=null?', '+dtxt(x.leg.d):'')+'</span>'+(P[x.leg.from][2]!=null?'<a href="'+gdir(x.leg)+'" target="_blank" rel="noopener">'+T('Directions')+'</a>':'')+'</div>'}
+  return h+'<div class="stop'+(active===x.id?' on':'')+'" data-id="'+x.id+'" tabindex="0">'+pinHTML(r,x.id,x.num,shared.has(x.id))+'<div class="nm"><b>'+N(x.id)+'</b>'+jn(x.id)+(m?'':tagsHTML(x.id,1))+'</div><a class="gm" href="'+gmap(x.id)+'" target="_blank" rel="noopener" aria-label="'+N(x.id)+(ko()?' 구글 지도':' in Google Maps')+'">'+T('Map')+'</a></div>'+(m?railHTML(id0):'')}).join('')}
+// cover picture for each day, 1200 x 480
+const CAS='<g transform="translate(338 0) scale(1.75)"><path d="M52 250l18-60h160l18 60z" fill="#8d8f8c"/><path d="M84 190h132v-34H84z" fill="#fbfbf8"/><path d="M62 162q16-4 26-22h124q10 18 26 22z" fill="#2e7466"/><path d="M98 140h104v-30H98z" fill="#fbfbf8"/><path d="M78 116q16-4 24-20h96q8 16 24 20z" fill="#2e7466"/><path d="M116 96h68V72h-68z" fill="#fbfbf8"/><path d="M96 78q20-6 32-28h44q12 22 32 28z" fill="#2e7466"/><path d="M128 162l22-26 22 26zM132 116l18-22 18 22z" fill="#2e7466"/><g fill="#1d5348" opacity=".55"><path d="M150 50h22q12 22 32 28h-54zM150 96h48q8 16 24 20h-72zM150 140h62q10 18 26 22h-88z"/></g><path d="M150 190h80l18 60h-98z" fill="#5c5f5e" opacity=".5"/><g fill="#d9a62e"><path d="M146 158l4-8 4 8zM124 50l-5-9 10 4zM176 50l5-9-10 4zM98 168h12v12H98zM122 168h12v12h-12zM166 168h12v12h-12zM190 168h12v12h-12zM110 122h10v10h-10zM180 122h10v10h-10zM128 80h10v10h-10zM162 80h10v10h-10z"/></g></g>';
+const sky=(a,b)=>'<defs><linearGradient id="csk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><path d="M0 0h1200v480H0z" fill="url(#csk)"/>';
+const win=(x,y,c,r,g,q)=>{let o='';for(let i=0;i<c;i++)for(let j=0;j<r;j++)if((i*7+j*5+x)%4)o+='M'+(x+i*g)+' '+(y+j*q)+'h'+g*.5+'v'+q*.45+'h-'+g*.5+'z';return o};
+const CV={
+jan3:['Arrival night',()=>sky('#1b4f63','#e98b62')+'<circle cx="520" cy="118" r="44" fill="#fff0cf"/><path d="M0 300h110v-60h90v90h70v-120h100v150h60v-80h110v60h80v-130h90v110h90v-70h120v90h90v-120h110v80h80v200H0z" fill="#3a5f6b"/><path d="M0 350h170v-50h110v70h130v-90h90v60h150v-50h100v80h160v-60h120v40h170v130H0z" fill="#16323d"/><path d="'+win(20,370,62,2,19,26)+win(300,222,3,4,20,26)+win(660,160,4,5,20,30)+'" fill="#ffcb5b"/><path d="M0 430h1200v50H0z" fill="#0f232b"/><path d="M60 444h160v5H60zM320 456h240v5H320zM700 444h200v5H700zM980 460h150v5H980z" fill="#ffcb5b" opacity=".7"/><g transform="translate(430 130) rotate(8) scale(1.5)"><path d="M6 46q-4-14 14-14h130q40 0 52 16-12 14-52 14H40q-26 0-34-16z" fill="#fff"/><path d="M14 34L2 4h16l24 28zM84 48l-34 46h20l58-46z" fill="#c9dde4"/><path d="M84 48l-34 46h20l58-46z" fill="#9fbecb"/><path d="M52 42h100" stroke="#2c6f87" stroke-width="5" stroke-dasharray="6 7"/></g>'],
+jan4:['Castle and Umeda',()=>sky('#1877b8','#9fd3ea')+'<path d="M0 360q240-130 520-40t680-50v210H0z" fill="#5d9ac0"/>'+CAS+'<path d="M0 420q330-50 660-10t540-20v90H0z" fill="#23563a"/><path d="M0 452q420-30 1200 4v24H0z" fill="#173c28"/>'],
+jan5:['Hot springs and a sunset',()=>sky('#d8452b','#ffc65a')+'<circle cx="598" cy="290" r="92" fill="#fff0b8"/><path d="M0 352h120v-56h100v84h90v-50h120v60h340v-70h120v40h110v-60h100v70h100v110H0z" fill="#a8402e"/><path d="M462 96h92v384h-92zM646 96h92v384h-92z" fill="#35505e"/><path d="M510 96h44v384h-44zM694 96h44v384h-44z" fill="#22363f"/><path d="M440 66h320v44H440z" fill="#4b6f80"/><path d="M440 96h320v14H440z" fill="#22363f"/><path d="'+win(472,128,4,11,20,28)+win(656,128,4,11,20,28)+'" fill="#ffd78a"/><path d="M554 220l92-60M554 240l92-60" stroke="#22363f" stroke-width="7"/><path d="M0 430q300-30 620-6t580-10v66H0z" fill="#4e1a1d"/>'],
+jan6:['Crab, then home',()=>'<path d="M0 0h1200v480H0z" fill="#21586f"/><path d="M0 0h1200v130q-300 60-600 0T0 130z" fill="#2c718d"/><g transform="translate(296 42) scale(1.9)">'+G.crab+'</g>']};
+function cover(D){$('cover').innerHTML='<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+CV[D.id][1]()+'</svg><div class="v" lang="ja" aria-hidden="true">大阪</div><div class="wrap hd"><div class="num" aria-hidden="true">'+D.id[3]+'</div><div><h1>'+T(CV[D.id][0])+'</h1><p>'+(ko()?'2027년 '+D.ko:D.en+', 2027')+'<br>'+T('Osaka family trip')+'</p></div></div>'}
+function cardHTML(r,ps,both,shared){
+ const lab=both?'<div class="rt">'+T(RT[r][0])+'</div>':'';
+ if(ps.locked)return '<div class="rc '+r+'">'+lab+'<h3>'+T('At Universal Studios all day (picked for the morning).')+'</h3></div>';
+ const chips=ps.opts.length>1?'<div class="chips"><span class="lab">'+T('Other plans for this half day')+'</span>'+ps.opts.map((x,j)=>'<button class="chip" data-r="'+r+'" data-k="'+ps.S.k+'" data-i="'+j+'" aria-pressed="'+(j===ps.i)+'">'+T(x.s)+(j===0?'<small>'+T('main')+'</small>':'')+(x.r?'<em>'+T('rain')+'</em>':'')+'</button>').join('')+'</div>':'';
+ return '<div class="rc '+r+'">'+lab+steps(ps.o.t)+itemsHTML(r,ps.items,shared,ps.o)+chips+'</div>'}
+
+function render(){
+ const D=DAY[day],both=state.view==='both',rs=both?['kids','gma']:[state.view];
+ document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-selected',b.dataset.d===day));
+ document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===state.view));
+ const pls=Object.fromEntries(rs.map(r=>[r,plan(r,D)]));
+ const ms=meetsOf(D),shared=new Set(both?ms.map(m=>m.id):[]);
+ const rainOn=rs.every(r=>D.slots.every(S=>{const o=S[r];if(!o)return true;const ri=o.findIndex(x=>x.r);return ri<0||(state.sel[key(r,D.id,S.k)]|0)===ri}));
+ const rainSame=rs.every(r=>D.slots.every(S=>!S[r]||S[r].findIndex(x=>x.r)<=0));
+ cover(D);shown.clear();$('dh').innerHTML='<p class="lead">'+T(D.intro)+'</p>'+
+  (ms.length?'<div class="tog"><b>'+T('Together')+':</b> '+ms.map(m=>S4(m.id)+' ('+(ko()?SL[m.k][1]:SL[m.k][0].toLowerCase())+')').join(', ')+'</div>':'<div class="tog"><b>'+T('Together')+':</b> '+T('no meeting with these picks')+'</div>')+
+  '<div class="acts">'+(rainSame?'':'<button id="rain" class="'+(rainOn?'on':'')+'" aria-pressed="'+rainOn+'">'+T('Rainy day plan')+'</button>')+'<button id="reset">'+T('Back to main plan')+'</button></div>';
+ let h='';
+ for(const S of D.slots){
+  const m=ms.filter(x=>x.k===S.k);
+  h+='<article class="slot" data-k="'+S.k+'"><div class="sh"><span class="sl">'+T(SL[S.k][0])+'</span><span class="hint">'+T(S.h)+'</span></div>';
+  if(m.length)h+='<div class="meetbar">'+(ko()?'다 같이 · '+m.map(x=>N(x.id)).join(', '):'Everyone together at '+m.map(x=>N(x.id)).join(' and '))+'</div>';
+  for(const r of rs){const ps=pls[r].slots.find(x=>!x.end&&x.S===S);if(ps)h+=cardHTML(r,ps,both,shared)}
+  h+='</article>'}
+ for(const r of rs){const e=pls[r].slots.find(x=>x.end);if(e){const l=e.items[0].leg,m=MODE[l.mode];h+='<div class="endrow">'+(both?T(RT[r][0])+': ':'')+T('Back to the hotel')+' · '+T(m[0])+(l.d!=null?', '+dtxt(l.d):'')+(P[l.from][2]!=null?' · <a href="'+gdir(l)+'" target="_blank" rel="noopener">'+T('Directions')+'</a>':'')+'</div>'}}
+ const old=Object.fromEntries([...document.querySelectorAll('.rail')].map(x=>[x.id,x.scrollLeft]));
+ $('slots').innerHTML=h;for(const x of document.querySelectorAll('.rail')){const c=x.querySelector('.pick');x.scrollLeft=x.id in old?old[x.id]:c&&c!==x.firstElementChild?c.offsetLeft-20:0}
+ const i=DAYS.indexOf(D);
+ $('next').innerHTML=(i>0?'<button data-go="'+DAYS[i-1].id+'">← '+T(DAYS[i-1].tab)+'</button>':'<span></span>')+(i<DAYS.length-1?'<button data-go="'+DAYS[i+1].id+'">'+T(DAYS[i+1].tab)+' →</button>':'');
+ renderMeets();renderChecks();draw();persist();
+ window.claude?.hot?.snapshot?.(()=>({...state,day}))}
+
+function renderMeets(){
+ let h='';
+ for(const D of DAYS)for(const m of meetsOf(D)){const book=P[m.id][5].filter(t=>t[0]==='b').map(t=>T(t[1])).join(', ');
+  h+='<button class="meet" data-go="'+D.id+'" data-id="'+m.id+'"><b>'+DN(D)+' · '+T(m.h)+'</b><span>'+N(m.id)+'</span><small><span class="ko" lang="ja">'+JA[m.id]+'</span>'+(book?'<br>📞 '+book:'')+'</small></button>'}
+ $('meets').innerHTML=h||'<p class="fine">'+T('With these picks, the two groups don’t meet.')+'</p>'}
+function renderChecks(){
+ $('checks').innerHTML=CHECKS.map(([id,t])=>'<li><label><input type="checkbox" id="ck-'+id+'" data-c="'+id+'"'+(state.checks[id]?' checked':'')+'><span>'+TA(t)+'</span></label></li>').join('')}
+
+// map
+const svg=$('map'),LAT0=34.67,CL=Math.cos(LAT0*Math.PI/180),K=111320;
+const pr=(lat,lng)=>[(lng-135.5)*CL*K,-(lat-LAT0)*K];
+const prP=id=>pr(P[id][2],P[id][3]);
+const MID=[['Umeda',34.7024,135.4959],['Yodoyabashi',34.6923,135.5013],['Hommachi',34.6823,135.4999],['Shinsaibashi',34.6751,135.5006],['Namba',34.6664,135.5009],['Dobutsuen-mae',34.6503,135.5063],['Tennoji',34.6467,135.5135]];
+const AREA=[['Umeda',34.7000,135.4990],['Namba',34.6598,135.4975],['Higobashi',34.6925,135.4925],['Shinsaibashi',34.6760,135.4950],['Osaka Castle Park',34.6925,135.5265],['Tennoji',34.6440,135.5160],['Bay area',34.6610,135.4300],['Nakazakicho',34.7110,135.5065]];
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight;if(W<10||H<10)return;
+ const D=DAY[day],both=state.view==='both',rs=both?['kids','gma']:[state.view];
+ const pls=rs.map(r=>[r,plan(r,D)]);
+ const shared=new Set(both?meetsOf(D).map(m=>m.id):[]);
+ let pts=[];const add=id=>{if(id!=='kix'&&P[id][2]!=null)pts.push(prP(id))};
+ if(fit==='all')Object.keys(P).forEach(add);
+ else if(fit==='namba')pts=[pr(34.6745,135.4955),pr(34.6600,135.5085)];
+ else pls.forEach(([,pl])=>pl.places.forEach(add));
+ if(!pts.length)add('hotel');
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+ let w=Math.max((Math.max(...xs)-Math.min(...xs))*1.3+500,1300),h=Math.max((Math.max(...ys)-Math.min(...ys))*1.3+500,1300);
+ if(w/h>W/H)h=w*H/W;else w=h*W/H;
+ const vx=cx-w/2,vy=cy-h/2,s=w/W;
+ svg.setAttribute('viewBox',vx+' '+vy+' '+w+' '+h);
+ const poly=a=>a.map(([la,ln])=>pr(la,ln).join(',')).join(' ');
+ let g='<rect class="land" x="'+vx+'" y="'+vy+'" width="'+w+'" height="'+h+'"/>';
+ g+='<polygon class="park" points="'+poly([[34.6915,135.5195],[34.6915,135.5335],[34.6800,135.5335],[34.6800,135.5195]])+'"/>';
+ g+='<polyline class="river" stroke-width="'+6*s+'" points="'+poly([[34.6697,135.4960],[34.6692,135.4995],[34.6690,135.5030],[34.6686,135.5072]])+'"/>';
+ g+='<polyline class="metro" stroke-width="'+3*s+'" stroke-dasharray="'+8*s+' '+4*s+'" points="'+poly(MID.map(m=>[m[1],m[2]]))+'"/>';
+ for(const [n,la,ln] of MID){const [x,y]=pr(la,ln);g+='<circle cx="'+x+'" cy="'+y+'" r="'+3.5*s+'" class="mtxt"/>'}
+ const [mx,my]=pr(34.6835,135.4990);g+='<text class="mtxt" x="'+mx+'" y="'+my+'" font-size="'+11*s+'" text-anchor="end">'+T('Midosuji subway line')+'</text>';
+ const [rx,ry]=pr(34.6703,135.4962);g+='<text class="mtxt" x="'+rx+'" y="'+ry+'" font-size="'+11*s+'">'+T('Dotonbori River')+'</text>';
+ for(const [n,la,ln] of AREA){const [x,y]=pr(la,ln);g+='<text class="atxt" x="'+x+'" y="'+y+'" font-size="'+12.5*s+'" text-anchor="middle">'+T(n)+'</text>'}
+ // airport sits far to the south: pin it to the map edge
+ const edge=(from)=>{const a=prP(from),b=prP('kix'),mg=26*s;const bx0=vx+mg,bx1=vx+w-mg,by0=vy+mg,by1=vy+h-mg;let t=1;const dx=b[0]-a[0],dy=b[1]-a[1];
+  if(dx<0)t=Math.min(t,(bx0-a[0])/dx);if(dx>0)t=Math.min(t,(bx1-a[0])/dx);if(dy>0)t=Math.min(t,(by1-a[1])/dy);if(dy<0)t=Math.min(t,(by0-a[1])/dy);t=Math.max(t,0);return [a[0]+dx*t,a[1]+dy*t]};
+ const pos=id=>id==='kix'?null:prP(id);
+ let air=null;const marks=new Map();
+ pls.forEach(([r,pl],ri)=>{const off=both?(ri?3:-3)*s:0;
+  for(const l of pl.legs){if(l.d==null)continue;let a=pos(l.from),b=pos(l.to);
+   if(l.from==='kix'){a=edge(l.to);air=a}if(l.to==='kix'){b=edge(l.from);air=b}
+   const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ox=-dy/L*off,oy=dx/L*off;
+   const sw=(l.mode==='walk'?3.5:4.5)*s,da=l.mode==='walk'?' stroke-dasharray="'+0.1*s+' '+7*s+'"':l.mode==='train'?' stroke-dasharray="'+12*s+' '+6*s+'"':'';
+   g+='<line class="lg '+r+'" x1="'+(a[0]+ox)+'" y1="'+(a[1]+oy)+'" x2="'+(b[0]+ox)+'" y2="'+(b[1]+oy)+'" stroke-width="'+sw+'"'+da+' stroke-opacity=".9"/>'}
+  for(const id of pl.places){if(id==='kix'||P[id][2]==null)continue;
+   if(id==='hotel'){marks.set('hotel',{id,cls:'home',t:'H'});continue}
+   const sh=shared.has(id);const k=sh?id:r+id;
+   if(sh&&marks.has(id))continue;
+   if(!sh&&both&&marks.has(id))continue;
+   marks.set(k,{id,cls:sh?'meet':r,t:sh?'':String(pl.num[id]||''),r})}
+  if(D.slots.some(S=>S[r]&&S[r].some(o=>o.p.includes('kix')))&&!air){air=edge('hotel')}
+ });
+ if(pls.some(([,pl])=>pl.places.has('kix'))&&!air)air=edge('hotel');
+ // in the whole-trip view, show every other trip place as a small grey dot
+ if(fit==='all')for(const id in P){if(id==='kix'||P[id][2]==null||[...marks.values()].some(m=>m.id===id))continue;const [x,y]=prP(id);g+='<circle class="mtxt" cx="'+x+'" cy="'+y+'" r="'+5*s+'" opacity=".6"><title>'+N(id)+'</title></circle>'}
+ // markers and labels
+ const R=13*s,placed=[];let mk='',lb='';
+ const hits=(b)=>placed.some(p=>!(b[2]<p[0]||b[0]>p[2]||b[3]<p[1]||b[1]>p[3]));
+ const ms=[...marks.values()].map(m=>({...m,xy:prP(m.id)}));
+ for(const m of ms)placed.push([m.xy[0]-R,m.xy[1]-R,m.xy[0]+R,m.xy[1]+R]);
+ for(const m of ms){const [x,y]=m.xy,on=active===m.id?' on':'';
+  const shape=m.cls==='home'?'<rect class="b" x="'+(x-R)+'" y="'+(y-R)+'" width="'+2*R+'" height="'+2*R+'" rx="'+4*s+'" stroke-width="'+2*s+'"/>':'<circle class="b" cx="'+x+'" cy="'+y+'" r="'+R+'" stroke-width="'+2*s+'"/>';
+  mk+='<g class="mk '+m.cls+on+'" data-id="'+m.id+'" tabindex="0" role="button" aria-label="'+N(m.id)+'"><circle class="ring" cx="'+x+'" cy="'+y+'" r="'+(R+5*s)+'" stroke-width="'+3*s+'"/>'+shape+(m.cls==='meet'?'<circle cx="'+x+'" cy="'+y+'" r="'+4*s+'" fill="#fff"/>':'<text x="'+x+'" y="'+y+'" font-size="'+14*s+'">'+m.t+'</text>')+'</g>';
+  const txt=(m.cls==='meet'?T('Together')+': ':'')+S4(m.id),tw=txt.length*(ko()?11:7)*s,th=14*s;
+  const cand=[[x+R+5*s,y-th/2,'start'],[x-R-5*s-tw,y-th/2,'start'],[x-tw/2,y-R-4*s-th,'start'],[x-tw/2,y+R+4*s,'start']];
+  for(const [lx,ly] of cand){const b=[lx,ly,lx+tw,ly+th];if(!hits(b)){placed.push(b);lb+='<text class="lbl" x="'+lx+'" y="'+(ly+th*0.8)+'" font-size="'+13*s+'" stroke-width="'+3.5*s+'">'+txt+'</text>';break}}}
+ if(air){const [x,y]=air,km=Math.round(dist('hotel','kix')/1000);
+  mk+='<g class="mk home'+(active==='kix'?' on':'')+'" data-id="kix" role="button" aria-label="'+N('kix')+'"><circle class="ring" cx="'+x+'" cy="'+y+'" r="'+(R+5*s)+'" stroke-width="'+3*s+'"/><circle class="b" cx="'+x+'" cy="'+y+'" r="'+R+'" stroke-width="'+2*s+'"/><g transform="translate('+(x-9*s)+','+(y-9*s)+') scale('+0.75*s+')"><path fill="var(--bg)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></g></g>';
+  const t=ko()?'간사이 공항, 약 '+km+'km ↓':'Kansai Airport, about '+km+' km ↓',tw=t.length*(ko()?10:7)*s;let lx=Math.min(x+R+5*s,vx+w-tw-6*s);let ly=y-R-8*s;
+  lb+='<text class="lbl" x="'+lx+'" y="'+ly+'" font-size="'+13*s+'" stroke-width="'+3.5*s+'">'+t+'</text>'}
+ svg.innerHTML=g+mk+lb}
+
+function renderTools(){
+ $('tools').innerHTML=[['day','This day'],['namba','Namba close-up'],['all','Whole trip']].map(([k,t])=>'<button data-fit="'+k+'" aria-pressed="'+(fit===k)+'">'+T(t)+'</button>').join('');
+ $('legend').innerHTML=
+  '<span><svg width="26" height="10"><line x1="2" y1="5" x2="24" y2="5" stroke="var(--kid)" stroke-width="4" stroke-linecap="round"/></svg>'+T('Kids')+'</span>'+
+  '<span><svg width="26" height="10"><line x1="2" y1="5" x2="24" y2="5" stroke="var(--gma)" stroke-width="4" stroke-linecap="round"/></svg>'+T('Grandma')+'</span>'+
+  '<span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="var(--meet)"/></svg>'+T('Together')+'</span>'+
+  '<span><svg width="26" height="10"><line x1="2" y1="5" x2="24" y2="5" stroke="var(--ink)" stroke-width="3" stroke-dasharray=".1 6" stroke-linecap="round"/></svg>'+T('Walk')+'</span>'+
+  '<span><svg width="26" height="10"><line x1="2" y1="5" x2="24" y2="5" stroke="var(--ink)" stroke-width="3"/></svg>'+T('Taxi')+'</span>'+
+  '<span><svg width="26" height="10"><line x1="2" y1="5" x2="24" y2="5" stroke="var(--ink)" stroke-width="3" stroke-dasharray="8 4"/></svg>'+T('Train')+'</span>'+
+  '<span style="width:100%">'+T('Simplified map drawn from each place’s coordinates. Tap a pin to find it in the plan, or tap Map for Google Maps.')+'</span>'}
+
+function setActive(id,from){
+ active=active===id&&from==='map'?null:id;
+ document.querySelectorAll('.stop').forEach(e=>e.classList.toggle('on',e.dataset.id===active));
+ draw();
+ if(from==='map'&&active){const el=document.querySelector('.stop[data-id="'+active+'"]');if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}
+ }
+function go(d){if(!DAY[d])return;day=d;active=null;if(location.hash!=='#'+d)history.replaceState(null,'','#'+d);render()}
+
+function jst(){const o={};for(const x of new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()))o[x.type]=x.value;return o}
+function nowBar(){
+ const o=jst(),ds=o.year+'-'+o.month+'-'+o.day,hh=+o.hour;let html;
+ if(DATE[ds]){const D=DAY[DATE[ds]],th={travel:0,morning:0,lunch:11,afternoon:12,evening:17,depart:15};let cur=D.slots[0];for(const S of D.slots)if(hh>=th[S.k])cur=S;
+  html='<b>'+T('Now in Osaka')+' '+o.hour+':'+o.minute+'</b><span>'+DN(D)+' · '+T(SL[cur.k][0])+'</span><button data-go="'+D.id+'" data-slot="'+cur.k+'">'+T('Jump to now')+'</button>'}
+ else if(ds<'2027-01-03'){const n=Math.round((Date.parse('2027-01-03')-Date.parse(ds))/864e5);html='<b>'+(ko()?'출발까지 '+n+'일':'Trip starts in '+n+' day'+(n===1?'':'s'))+'</b><span>'+T('Hotel booked. See Before you go below for the rest.')+'</span>'}
+ else html='<b>'+T('Trip complete')+'</b><span>'+T('Jan 3 to 6, 2027')+'</span>';
+ $('now').innerHTML='<div class="wrap">'+html+'</div>';
+ return DATE[ds]}
+
+function setLang(l){lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+ document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+ $('days').innerHTML=DAYS.map(D=>'<button role="tab" data-d="'+D.id+'"><b>'+T(D.tab)+'</b><span>'+T(D.sub)+'</span></button>').join('');
+ $('views').innerHTML=[['kids','Kids','var(--kid)'],['gma','Grandma','var(--gma)'],['both','Both','var(--meet)']].map(([v,a,c])=>'<button data-v="'+v+'"><span class="dot" style="background:'+c+'"></span>'+T(a)+'</button>').join('');
+ renderTools()}
+
+function start(d){
+ d=fresh(d||{});if(!state.lang&&d.lang)state.lang=d.lang;if(d.sel)Object.assign(state,{view:d.view||state.view,sel:d.sel,meal:d.meal||state.meal,checks:d.checks||state.checks});
+ setLang(['ko','en'].includes(state.lang)?state.lang:/^ko/i.test(navigator.language||'')?'ko':'en');
+ const today=nowBar(),hd=location.hash.slice(1);
+ day=DAY[hd]?hd:DAY[d.day]?d.day:today||'jan3';
+ render();setInterval(nowBar,60000);
+ new ResizeObserver(draw).observe(svg)}
+
+document.querySelectorAll('.crave .ph').forEach(x=>x.innerHTML=pic(x.dataset.f));
+document.addEventListener('click',e=>{
+ const rb=e.target.closest('[data-rail]');if(rb){$(rb.dataset.for).scrollBy({left:rb.dataset.rail*306,behavior:'smooth'});return}
+ const t=e.target.closest('button,[data-id],a');if(!t||t.tagName==='A')return;
+ if(t.dataset.lang){state.lang=t.dataset.lang;setLang(state.lang);nowBar();render();return}
+ if(t.dataset.d){go(t.dataset.d);return}
+ if(t.dataset.v){state.view=t.dataset.v;active=null;render();return}
+ if(t.dataset.fit){fit=t.dataset.fit;renderTools();draw();return}
+ if(t.dataset.go){go(t.dataset.go);if(t.dataset.id)setActive(t.dataset.id,'list');const s=t.dataset.slot;const el=s?document.querySelector('.slot[data-k="'+s+'"]'):$('cover');if(el)el.scrollIntoView({block:'start'});return}
+ if(t.dataset.meal){state.meal[t.dataset.meal]=t.dataset.to;active=null;render();return}
+ if(t.classList.contains('chip')&&t.dataset.r){state.sel[key(t.dataset.r,day,t.dataset.k)]=+t.dataset.i;active=null;render();return}
+ if(t.id==='rain'){const D=DAY[day],on=t.getAttribute('aria-pressed')==='true';for(const r of ['kids','gma'])for(const S of D.slots){const o=S[r];if(!o)continue;const ri=o.findIndex(x=>x.r);if(ri>=0)state.sel[key(r,day,S.k)]=on?0:ri}render();return}
+ if(t.id==='reset'){for(const r of ['kids','gma'])for(const S of DAY[day].slots)delete state.sel[key(r,day,S.k)];for(const k in state.meal)if(k.startsWith(day+':'))delete state.meal[k];render();return}
+ if(t.dataset.id){setActive(t.dataset.id,t.closest('svg')?'map':'list')}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.id&&!e.target.matches('button')){e.preventDefault();setActive(e.target.dataset.id,e.target.closest('svg')?'map':'list')}
+ if(e.target.closest&&e.target.closest('#days')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const i=DAYS.findIndex(D=>D.id===day)+(e.key==='ArrowRight'?1:-1);if(DAYS[i]){go(DAYS[i].id);document.querySelector('#days button[data-d="'+DAYS[i].id+'"]').focus()}}});
+document.addEventListener('change',e=>{if(e.target.dataset.c){state.checks[e.target.dataset.c]=e.target.checked;persist();window.claude?.hot?.snapshot?.(()=>({...state,day}))}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(DAY[h]&&h!==day)go(h)});
+addEventListener('claude:export',e=>{const rows=[];for(const D of DAYS)for(const S of D.slots)for(const r of ['kids','gma'])(S[r]||[]).forEach((o,j)=>rows.push({Day:D.en,'Half day':SL[S.k][0],Route:RT[r][0],Option:j===0?'Main plan':'Option '+(j+1)+(o.r?' (rain)':''),Picked:(state.sel[key(r,D.id,S.k)]|0)===j?'yes':'',Plan:o.t,Places:o.p.map(id=>P[id][0]).join('; ')}));e.detail.setRows('#slots',rows)});
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
