@@ -518,7 +518,7 @@ function draw(){const k=st.l=='ko',R=REG[st.r];document.documentElement.lang=st.
  $('flt').innerHTML=Object.entries(T.tag).map(([i,x])=>'<button data-f="'+i+'" aria-pressed="'+st.f.includes(i)+'">'+x[0]+' '+t(x[1],x[2])+'</button>').join('');
  $('jump').innerHTML=Object.entries(T.cat).map(([i,x])=>'<a href="#'+i+'">'+tt(x)+'</a>').join('');
  $('fine').innerHTML=t('Checked on January 2, 2027. New Year hours can change, so call or open the map link before a long walk. Stars are Tabelog scores out of 5. On Tabelog, 3.5 and up is already very good. Comments beside 📺 come from the video’s subtitles.','2027년 1월 2일에 확인했어요. 새해 영업시간은 바뀔 수 있으니 멀리 걷기 전에 전화하거나 지도를 열어 보세요. 별점은 5점 만점 타베로그 점수이고, 3.5가 넘으면 아주 좋은 편이에요. 📺 옆의 말은 영상 자막에서 옮겼어요.');
- if(GUIDE){document.body.classList.add('g');$('nav').hidden=false;const h='../?lang='+st.l+'#jan'+(st.d+3);$('nav').innerHTML='<a href="'+h+'">'+t('Plan','일정')+'</a><a href="'+h+'/food">'+t('Food map','맛집 지도')+'</a><a aria-current="page" href="#'+st.r+'">'+t('By area','동네별')+'</a><a href="'+h+'/prep">'+t('To do','준비')+'</a>'}
+ if(GUIDE&&self===top){document.body.classList.add('g');$('nav').hidden=false;const h='../?lang='+st.l+'#jan'+(st.d+3);$('nav').innerHTML='<a href="'+h+'">'+t('Plan','일정')+'</a><a href="'+h+'/food">'+t('Food map','맛집 지도')+'</a><a aria-current="page" href="#'+st.r+'">'+t('By area','동네별')+'</a><a href="'+h+'/prep">'+t('To do','준비')+'</a>'}
  list();try{localStorage.setItem('osaka-regions',JSON.stringify({l:st.l,r:st.r}))}catch(e){}}
 function region(r){st.r=r;draw();if($('bar').getBoundingClientRect().top<=0)scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
