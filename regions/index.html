@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Osaka by region</title>
+<meta name="claude:search" content="A pocket list of Osaka by region: Kita, Minami, Tennoji, plus the castle and hotel area. Each has sights, food and desserts with Tabelog scores, what YouTubers said, hours for January 3 to 6, and how to get in. Pick a day, a time and filters. Korean and English, in a Japanese magazine look.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f3f3f1);--mute:light-dark(#5a5a5a,#b4b4b0);--line:light-dark(#d9d9d9,#3a3a3a);--soft:light-dark(#f3f3f2,#1f1f1f);--red:light-dark(#c9330f,#ff805a);--ok:light-dark(#0b6b57,#5fd0b4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Noto Sans KR",system-ui,-apple-system,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,.nm,#tabs button,#cover b{font-family:"Shippori Mincho","Nanum Myeongjo",serif;font-weight:700}
+button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:0;border-radius:0}a{color:inherit;text-underline-offset:3px}ul,ol{list-style:none;margin:0;padding:0}
+:focus-visible{outline:3px solid #1d6fd0;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+#bar{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--ink)}#bar .wrap{display:flex;padding:0 0 0 12px}
+#tabs{display:flex;flex:1;overflow-x:auto;scrollbar-width:none}#tabs button{flex:1 0 auto;min-height:54px;padding:4px 9px 0;font-size:18px;color:var(--mute);border-bottom:4px solid transparent;white-space:nowrap}#tabs [aria-selected=true]{color:var(--ink);border-color:var(--red)}
+#lang{display:flex;flex:none;border-left:1px solid var(--ink)}#lang button{padding:0 9px;font-size:14px}#lang [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+#cover{position:relative}#cover>svg{display:block;width:100%;height:clamp(210px,36vw,440px)}#cover b{position:absolute;right:max(18px,calc(50vw - 602px));top:16px;writing-mode:vertical-rl;color:#fff;font-size:clamp(46px,8vw,96px);font-weight:800;line-height:1}
+.intro{display:grid;gap:22px;padding-top:22px;padding-bottom:26px}h1{margin:0;font-size:clamp(44px,8vw,76px);line-height:1}.sub{margin:8px 0 0;color:var(--mute);font-size:15.5px}.lead{margin:12px 0 0;max-width:62ch}
+#go{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}#go h3{margin:0;font-size:20px;line-height:1.3;border-top:1px solid var(--ink);padding-top:10px}#go li{display:grid;border-left:2px solid var(--red);margin-left:4px}#go li button{position:relative;text-align:left;min-height:44px;padding:8px 0 8px 16px;font-size:15px;line-height:1.35;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}#go li button::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--red)}
+@media(min-width:900px){.intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.ctl{background:var(--soft);padding:14px 0}.ctl .wrap{display:grid;gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button,#time{min-height:44px;border:1px solid var(--ink);padding:0 11px;font-size:15px;background:var(--bg)}.row [aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+#days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px;gap:0;width:100%}#days button{border-right-width:0;padding:0 2px}#days button:last-child{border-right-width:1px}#days small{font-size:13px;opacity:.8}
+#time{max-width:100%}#jump{display:flex;gap:20px;font-weight:700}#jump a{padding:10px 0}
+h2{font-size:clamp(32px,5vw,44px);line-height:1.1;margin:0;padding:34px 0 12px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline}h2 span{font-size:18px;color:var(--mute)}
+.gr{display:grid;column-gap:36px}@media(min-width:800px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1180px){.gr{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pl{border-bottom:1px solid var(--line)}.top{display:grid;grid-template-columns:108px minmax(0,1fr) 16px;gap:14px;width:100%;text-align:left;padding:16px 0;align-items:start}
+.ph{display:block;aspect-ratio:1;overflow:hidden}.ph svg{display:block;height:100%;width:160%;margin-left:-30%}
+.tx>span{display:block}.nm{font-size:20.5px;line-height:1.25}.local{color:var(--mute);font-size:13.5px;line-height:1.4}.d{font-size:15.5px;line-height:1.45;margin:5px 0}.tx .ln{display:flex;flex-wrap:wrap;gap:0 12px;font-size:14px;color:var(--mute)}.ln b{color:var(--ink)}
+.hr{font-size:14px;font-weight:500;line-height:1.4;margin-top:2px}.hr.c,.hr.l{color:var(--ok)}.hr.x{color:var(--red);font-weight:700}.hr.u{color:var(--ink)}
+.closed .ph,.shut .ph{opacity:.45;filter:grayscale(.8)}
+.ar{width:10px;height:10px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:6px 0 0 2px}[aria-expanded=true] .ar{transform:rotate(225deg);margin-top:12px}
+.more{display:none;padding:0 0 18px}.top[aria-expanded=true]+.more{display:block}.more li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}.more small{display:block;color:var(--mute);font-size:13.5px}
+.wk>span{display:block}.wk b{display:inline-block;min-width:4.4em;font-weight:500}.wk .on{font-weight:700}.wk .on b{font-weight:700}.wk .no{color:var(--mute)}
+.btn{display:flex;min-height:46px;align-items:center;justify-content:center;border:1px solid var(--ink);margin-top:10px;text-decoration:none;font-weight:700;font-size:15px}
+@media(max-width:600px){#tabs button{font-size:16.5px;padding:4px 7px 0}h1{font-size:42px}}@media(min-width:900px){.ctl .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}#days{width:440px}}
+.none{color:var(--mute)}#fine{font-size:14px;color:var(--mute);margin:34px 0 0;padding:16px 0 40px;border-top:1px solid var(--ink);max-width:80ch}
+/* the guide's own menu, shown when this page sits next to the guide */
+body.g{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#nav{position:fixed;inset:auto 0 0;z-index:30;background:var(--bg);border-top:1px solid var(--ink);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}#nav[hidden]{display:none}#nav a{flex:1;max-width:190px;height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;color:var(--mute);border-top:4px solid transparent;margin-top:-1px;white-space:nowrap}#nav [aria-current]{color:var(--ink);font-weight:700;border-color:var(--red)}
+</style></head><body>
+<div id="bar"><div class="wrap"><nav id="tabs" role="tablist"></nav><div id="lang"></div></div></div>
+<header id="cover"></header>
+<div class="wrap intro"><div id="hd"></div><div id="go"></div></div>
+<div class="ctl"><div class="wrap"><div class="row" id="days"></div><div class="row"><label><span id="tl" hidden></span><select id="time" aria-labelledby="tl"></select></label></div><div class="row" id="flt"></div><nav id="jump"></nav></div></div>
+<main class="wrap"><div id="list"></div><p id="fine"></p></main>
+<nav id="nav" hidden></nav>
+<script>
+{
+// food pictures, drawn on a 320 x 200 field. Keys are the "pic" values in trip.json
+const bowl=(c,rim,soup,top)=>'<path d="M62 84q4 84 74 92h48q70-8 74-92z" fill="'+c+'"/><path d="M160 176h24q70-8 74-92h-34q-6 76-64 92z" fill="#000" opacity=".16"/><ellipse cx="160" cy="84" rx="99" ry="40" fill="'+rim+'"/><ellipse cx="160" cy="86" rx="87" ry="32" fill="'+soup+'"/>'+top;
+const noo=c=>'<g fill="none" stroke="'+c+'" stroke-width="5" stroke-linecap="round"><path d="M92 92q40-26 84-8t52-6M100 102q46-22 78-6t44-2M116 76q40-10 74 4"/></g>';
+const plate=t=>'<ellipse cx="160" cy="142" rx="128" ry="38" fill="#000" opacity=".16"/><ellipse cx="160" cy="130" rx="128" ry="42" fill="#fff"/><ellipse cx="160" cy="128" rx="98" ry="29" fill="#e6e9e8"/>'+t;
+const egg='<ellipse cx="196" cy="78" rx="19" ry="12" fill="#fffaf0"/><ellipse cx="196" cy="77" rx="9" ry="6.5" fill="#f3952b"/>';
+const G={
+udon:bowl('#1e2a38','#33465c','#d99a3d',noo('#fff6e2')+'<path d="M112 62l56-12 20 28-58 14z" fill="#c87a25"/><path d="M112 62l56-12 4 6-57 12z" fill="#e8a548"/><g fill="#4c9b43"><circle cx="206" cy="82" r="5"/><circle cx="218" cy="90" r="5"/><circle cx="208" cy="96" r="4"/></g>'),
+ramen:bowl('#c92a1e','#f5f0e4','#c98635',noo('#ffe9ac')+'<ellipse cx="128" cy="74" rx="28" ry="15" fill="#a85636"/><ellipse cx="126" cy="73" rx="17" ry="8" fill="#e7a98d"/><path d="M152 52l30-6 6 30-30 5z" fill="#1c3a2b"/>'+egg),
+soba:'<ellipse cx="146" cy="158" rx="122" ry="18" fill="#000" opacity=".16"/><path d="M36 96h200l-10 52H46z" fill="#7a2a1e"/><path d="M28 84h216v18H28z" fill="#a33b29"/><g fill="none" stroke="#8d7a63" stroke-width="7" stroke-linecap="round"><path d="M54 78q30-34 66-10t68-10 34 18M62 66q40-28 72-6t74-4M88 52q34-16 78 0"/></g><path d="M104 46l12 12M128 42l8 14M152 46l12 10" stroke="#1d2b22" stroke-width="5"/><path d="M250 110h50l-6 44h-38z" fill="#24445c"/><ellipse cx="275" cy="110" rx="25" ry="8" fill="#3c2115"/>',
+zen:bowl('#7c1f1a','#a83a2e','#4b1a18','<ellipse cx="140" cy="84" rx="26" ry="14" fill="#fffaf0"/><ellipse cx="186" cy="88" rx="24" ry="13" fill="#f4ecdc"/><g fill="#7a332b"><circle cx="118" cy="98" r="6"/><circle cx="164" cy="104" r="6"/><circle cx="210" cy="74" r="6"/></g>'),
+katsu:plate('<path d="M70 124q-4-34 28-42h110q30 4 30 42-40 22-84 20t-84-20z" fill="#a9581d"/>'+[78,110,142,174,206].map(x=>'<path d="M'+x+' 84q14-8 26 0l-2 46q-12 6-26 0z" fill="#d98a33"/><path d="M'+(x+5)+' 90q8-5 16 0l-2 34q-7 4-16 0z" fill="#c43a45"/><path d="M'+(x+8)+' 98q5 8 2 18" stroke="#f2a9a4" stroke-width="3" fill="none"/>').join('')+'<path d="M226 92q28-34 48 4-4 32-30 30z" fill="#8cc152"/>'),
+plate:plate('<ellipse cx="146" cy="112" rx="62" ry="28" fill="#5e2b16"/><ellipse cx="146" cy="100" rx="62" ry="28" fill="#8a4523"/><path d="M90 96q20-26 56-24t56 22q-14 22-28 12-10 16-24 2-20 14-34 0-16 6-26-12z" fill="#47190c"/><path d="M214 126q-8-30 12-34t20 32z" fill="#e7a63a"/><circle cx="238" cy="118" r="13" fill="#d8392b"/>'),
+ome:plate('<path d="M62 118q20-52 98-52t98 52q-24 26-98 26t-98-26z" fill="#f5bf2c"/><path d="M84 102q30-24 76-24" stroke="#fde08a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M124 76q40 8 76 0 24 22 12 46-44 20-90 4-16-26 2-50z" fill="#cc2f1f"/>'),
+eel:'<path d="M44 78h232v82H44z" fill="#6e1418"/><path d="M44 130h232v30H44z" fill="#4d0c10"/><path d="M34 66h252v74H34z" fill="#1b1b1d"/><path d="M46 74h228v58H46z" fill="#fff8ea"/>'+[54,126,198].map(x=>'<path d="M'+x+' 78h66v48h-66z" fill="#9a4a18"/><path d="M'+x+' 78h66v10h-66z" fill="#c9742c"/><path d="M'+(x+4)+' 98h58M'+(x+4)+' 110h58" stroke="#5f290b" stroke-width="4"/>').join(''),
+set:'<path d="M26 148h268l-14 20H40z" fill="#5e2b1a"/><path d="M26 138h268v12H26z" fill="#8b4528"/><path d="M50 92h86q-2 44-32 46H82q-30-2-32-46z" fill="#24445c"/><path d="M52 92q8-34 42-34t42 34z" fill="#fffaf0"/><ellipse cx="94" cy="68" rx="20" ry="9" fill="#a6672c"/><path d="M78 66q16-8 32 2" stroke="#e7c27c" stroke-width="3" fill="none"/><path d="M152 106h56q-2 30-20 32h-16q-18-2-20-32z" fill="#a8261c"/><ellipse cx="180" cy="106" rx="28" ry="9" fill="#d3a04c"/><path d="M222 112h56q-4 26-16 26h-24q-12 0-16-26z" fill="#eef0ef"/><ellipse cx="250" cy="110" rx="26" ry="10" fill="#d0464a"/>',
+skew:plate([0,1,2,3].map(i=>'<g transform="translate('+(i*16-10)+' '+(i*17-32)+')"><path d="M50 104h206" stroke="#d9b27a" stroke-width="5" stroke-linecap="round"/>'+[0,1,2].map(j=>'<rect x="'+(84+j*44)+'" y="92" width="42" height="24" rx="11" fill="'+['#d48a2e','#c2741f','#dd9a3e'][j]+'"/><path d="M'+(92+j*44)+' 99h20" stroke="#f4c47a" stroke-width="4" stroke-linecap="round"/>').join('')+'</g>').join('')),
+yaki:'<ellipse cx="160" cy="166" rx="120" ry="16" fill="#000" opacity=".16"/><path d="M40 96h240q-10 66-60 70H100q-50-4-60-70z" fill="#3a3a3e"/><ellipse cx="160" cy="96" rx="122" ry="42" fill="#212124"/><ellipse cx="160" cy="98" rx="106" ry="33" fill="#e2491f"/><path d="M66 82h188M56 98h208M66 114h188M110 68v60M160 64v68M210 68v60" stroke="#66666c" stroke-width="5"/><path d="M84 86q22-22 54-8 8 18-10 24-30 8-44-16z" fill="#c9404a"/><path d="M96 84q18-8 32 0M102 94q12-4 20 0" stroke="#ffd6d0" stroke-width="4" fill="none"/><path d="M168 104q24-22 58-6 2 20-18 22-32 4-40-16z" fill="#a83238"/><path d="M182 104q16-8 32 0" stroke="#ffd6d0" stroke-width="4" fill="none"/><path d="M158 70h34v14h-34z" fill="#5fa04b"/>',
+fish:plate('<path d="M52 118q50-54 130-34 30 8 44 24l36-24q6 28 0 54l-36-16q-70 44-140 18-24-8-34-22z" fill="#e2574c"/><path d="M62 124q40 24 100 16 40-6 62-20-70 44-138 20-16-6-24-16z" fill="#f6c0b3"/><circle cx="84" cy="110" r="6" fill="#fff"/><circle cx="84" cy="110" r="3" fill="#111"/><path d="M110 92q12 18 2 40M140 92q10 14 0 26M166 94q10 12 0 24" stroke="#b9372e" stroke-width="4" fill="none"/>'),
+parfait:'<ellipse cx="160" cy="184" rx="56" ry="9" fill="#000" opacity=".16"/><path d="M118 70h84l-22 92h-40z" fill="#fff"/><path d="M122 86h76l-6 24h-64z" fill="#f48aa5"/><path d="M128 110h64l-6 26h-52z" fill="#fff3d6"/><path d="M134 136h52l-6 26h-40z" fill="#d2335a"/><path d="M128 162h64v14h-64z" fill="#dfe7ea"/><circle cx="142" cy="56" r="24" fill="#fff6e4"/><circle cx="178" cy="58" r="23" fill="#f7a9bd"/><path d="M158 42q2-30 18-22t-2 34z" fill="#dd2640"/><path d="M196 46l26-40 8 5-20 44z" fill="#b87434"/>',
+crab:plate('<g fill="none" stroke="#d93a22" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M104 112L70 84 40 104M104 126l-46-4-24 24M216 112l34-28 30 20M216 126l46-4 24 24M118 96L96 58M202 96l22-38"/></g><path d="M76 58q-10-34 24-34-10 12 4 18 10-10 10-16 18 24-8 40-18 8-30-8zM244 58q10-34-24-34 10 12-4 18-10-10-10-16-18 24 8 40 18 8 30-8z" fill="#ef5433"/><ellipse cx="160" cy="112" rx="64" ry="36" fill="#ef5433"/><path d="M112 104q20-20 48-20" stroke="#ff9a78" stroke-width="7" stroke-linecap="round" fill="none"/>'),
+tako:'<path d="M40 112h240l-26 54H66z" fill="#b8824a"/><path d="M34 100h252v14H34z" fill="#d9a567"/>'+[78,132,186,240].map((x,i)=>'<circle cx="'+x+'" cy="86" r="30" fill="#d78b31"/><path d="M'+(x-27)+' 78q4-24 27-24t27 24q-6 12-14 2-8 12-16 0-12 12-24-2z" fill="#6c2b12"/><path d="M'+(x-16)+' 66l10 10 8-14 8 14 8-10" stroke="#fff6d8" stroke-width="3.500" fill="none" stroke-linejoin="round"/><path d="M'+(x-6)+' 58l6-4M'+(x+8)+' 70l6 2" stroke="#3f9a4a" stroke-width="4" stroke-linecap="round"/>').join(''),
+onigiri:[[108,0],[200,10]].map(([x,y])=>'<path d="M'+x+' '+(44+y)+'q10-10 20 0l42 78q6 16-12 20h-80q-18-4-12-20z" fill="#fffdf6"/><path d="M'+(x-12)+' '+(104+y)+'h44v38h-44z" fill="#1e3128"/><circle cx="'+(x+10)+'" cy="'+(78+y)+'" r="8" fill="#e2564a"/>').join('')+'<ellipse cx="164" cy="166" rx="120" ry="9" fill="#000" opacity=".16"/>',
+dim:'<ellipse cx="160" cy="160" rx="116" ry="18" fill="#000" opacity=".16"/><path d="M52 96h216v46q-108 40-216 0z" fill="#c89452"/><path d="M52 120q108 40 216 0" stroke="#8f6230" stroke-width="5" fill="none"/><ellipse cx="160" cy="96" rx="108" ry="36" fill="#e0b273"/><ellipse cx="160" cy="98" rx="94" ry="28" fill="#f3dcb4"/>'+[106,160,214].map(x=>'<path d="M'+(x-28)+' 96q2-34 28-36 26 2 28 36-28 18-56 0z" fill="#fffaf0"/><path d="M'+x+' 62q-8 10-14 24M'+x+' 62v26M'+x+' 62q8 10 14 24" stroke="#d8cdb8" stroke-width="3" fill="none"/>').join(''),
+buf:'<ellipse cx="160" cy="156" rx="126" ry="16" fill="#000" opacity=".16"/><path d="M58 128q4-82 102-84 98 2 102 84z" fill="#dfe5e8"/><path d="M160 44q98 2 102 84h-50q-4-60-52-84z" fill="#b3bdc3"/><path d="M84 112q8-38 44-48" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="160" cy="38" r="9" fill="#c49a35"/><path d="M38 128h244v14H38z" fill="#c49a35"/>',
+oko:'<g transform="translate(20 -14) scale(1.4)"><ellipse cx="100" cy="98" rx="88" ry="50" fill="#2a2a2e"/><ellipse cx="100" cy="92" rx="88" ry="50" fill="#45454b"/><ellipse cx="100" cy="88" rx="68" ry="38" fill="#b86f22"/><ellipse cx="100" cy="78" rx="68" ry="38" fill="#eeb24e"/><path d="M40 74c4-22 34-30 62-30s56 10 58 32-26 30-60 30-64-8-60-32z" fill="#7a2c12"/><path d="M50 84l16-28 10 42 16-50 12 54 16-54 10 46 14-30" fill="none" stroke="#fff6d8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g fill="#3f9a4a"><circle cx="70" cy="66" r="4"/><circle cx="116" cy="74" r="4"/><circle cx="136" cy="62" r="4"/><circle cx="88" cy="88" r="4"/></g><path d="M78 60q12-9 22 2M108 90q12-10 20-1" stroke="#f0b7a0" stroke-width="7" stroke-linecap="round" fill="none"/></g>',
+sushi:'<g transform="translate(20 -34) scale(1.4)"><path d="M22 118h156l-10 18H32z" fill="#8a5427"/><path d="M14 104h172v16H14z" fill="#c98a4b"/>'+[[28,'#e8434f','#ffb3b0'],[108,'#ff8a4a','#ffd2ae']].map(([x,a,b])=>'<g transform="translate('+x+')"><path d="M4 80q0-16 16-16h32q14 0 14 16v10q0 14-14 14H18q-14 0-14-14z" fill="#fffaf0"/><path d="M-4 80q2-26 30-28 32-2 46 18 6 9-2 12-34-10-74-2z" fill="'+a+'"/><path d="M12 61l10 14M30 53l12 18M48 56l10 14" stroke="'+b+'" stroke-width="4" stroke-linecap="round"/></g>').join('')+'</g>',
+suki:'<g transform="translate(20 -8) scale(1.4)"><path d="M30 54C40 6 160 6 170 54" fill="none" stroke="#1f1f23" stroke-width="7"/><path d="M14 76h172q-4 62-60 62H74q-56 0-60-62z" fill="#1f1f23"/><ellipse cx="100" cy="76" rx="86" ry="30" fill="#34343a"/><ellipse cx="100" cy="78" rx="76" ry="24" fill="#6d3413"/><path d="M34 74q14-22 42-12 10 14-4 24-26 8-38-12z" fill="#d2545a"/><path d="M42 72q14-8 28 0M46 82q12-4 22 0" stroke="#ffd9d2" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M84 62h26v17H84z" fill="#fff8ea"/><path d="M84 79h26v7H84z" fill="#dccfb4"/><ellipse cx="136" cy="68" rx="18" ry="10" fill="#9b5c32"/><path d="M128 68h16M136 63v10" stroke="#f3dcc0" stroke-width="3"/><path d="M114 92l42-10M108 84l30 12" stroke="#5aa84d" stroke-width="7" stroke-linecap="round"/></g>'};
+G.crepe=plate('<path d="M78 128q2-62 88-70 62 6 80 62-70 34-168 8z" fill="#eebf62"/><path d="M166 58q62 6 80 62-34 16-80 17z" fill="#dca343"/><path d="M166 58q-10 40 0 79" stroke="#b97d28" stroke-width="4" fill="none"/><path d="M96 112q14-30 46-38M190 78q26 10 36 34" stroke="#fbe3a6" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M134 84l30-8 8 24-30 8z" fill="#fff3bd"/><path d="M134 84l30-8 3 8-30 9z" fill="#fffbe4"/>');
+G.mille=plate([0,1,2,3,4].map(i=>'<path d="M88 '+(118-i*15)+'l118-10 22 14-128 12z" fill="'+(i%2?'#fff6e0':'#e9b85c')+'"/><path d="M88 '+(118-i*15)+'l12 16v12l-12-14z" fill="#c48a34"/><path d="M100 '+(134-i*15)+'l128-12v11l-128 13z" fill="'+(i%2?'#f6e7c4':'#d79b3e')+'"/>').join('')+'<path d="M88 58l118-10 22 14-128 12z" fill="#8a4516"/><path d="M110 60l80-7" stroke="#e0a05a" stroke-width="5" stroke-linecap="round"/>');
+G.cake=plate('<path d="M84 84l126-32 30 30-140 30z" fill="#fff8ea"/><path d="M100 112l140-30v44l-140 30z" fill="#fdf0d2"/><path d="M84 84l16 28v44l-16-26z" fill="#ecd7ac"/><path d="M100 124l140-30M100 138l140-30" stroke="#f0a24a" stroke-width="5"/><g><circle cx="140" cy="116" r="6" fill="#dd2f45"/><circle cx="180" cy="121" r="6" fill="#6ca53c"/><circle cx="212" cy="99" r="6" fill="#dd2f45"/></g><path d="M170 54q-4-26 18-26 20 4 12 24-14 12-30 2z" fill="#dd2640"/><path d="M180 30l10-10 8 10z" fill="#4c9b43"/>');
+G.cheese='<ellipse cx="160" cy="164" rx="112" ry="16" fill="#000" opacity=".16"/><path d="M62 88h196v54q-98 42-196 0z" fill="#f6d98c"/><path d="M62 120q98 42 196 0v22q-98 42-196 0z" fill="#edc566"/><ellipse cx="160" cy="88" rx="98" ry="38" fill="#b5651f"/><ellipse cx="160" cy="85" rx="92" ry="34" fill="#cf8234"/><path d="M92 76q26-18 60-18" stroke="#f0b36a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M134 86q26-18 52 0-26 18-52 0z" fill="none" stroke="#7a3a10" stroke-width="5"/>';
+G.daifuku='<path d="M42 138h236l-16 24H58z" fill="#7a3b22"/><path d="M34 126h252v14H34z" fill="#a0552f"/><path d="M50 126q-6-62 50-64 54 2 50 64z" fill="#fffdf8"/><path d="M66 90q10-16 28-18" stroke="#f0dfe0" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M168 126q-4-64 52-64 54 0 50 64z" fill="#fffdf8"/><path d="M180 126q-2-50 40-50 40 0 38 50z" fill="#6d2a33"/><path d="M194 126q-4-34 26-36 28 2 24 36z" fill="#e3283f"/><path d="M206 126q-2-20 14-22 14 2 12 22z" fill="#ff9fa4"/>';
+G.dango='<ellipse cx="160" cy="160" rx="124" ry="16" fill="#000" opacity=".16"/><path d="M40 138h240l-14 20H54z" fill="#dfe5e8"/>'+[0,1].map(i=>'<g transform="translate('+(i*14-6)+' '+(i*46-6)+')"><path d="M30 76h246" stroke="#d9b27a" stroke-width="6" stroke-linecap="round"/>'+[0,1,2,3].map(j=>'<rect x="'+(76+j*46)+'" y="56" width="43" height="40" rx="13" fill="#fff3d9"/><path d="M'+(76+j*46)+' 74q0-18 14-18h16q13 0 13 18-8 12-16 4-10 12-27-4z" fill="#a8541a"/><path d="M'+(86+j*46)+' 64h14" stroke="#f2b46a" stroke-width="4" stroke-linecap="round"/>').join('')+'</g>').join('');
+G.nigiri=G.sushi.replace('#ff8a4a','#a83238').replace('#e8434f','#c9404a');
+const BG={crepe:'#8f3b52',mille:'#33564a',cake:'#a9cbd8',cheese:'#b93a2c',daifuku:'#e9a9b4',dango:'#3f6b4f',udon:'#e9b62f',ramen:'#2f7f8c',soba:'#dbe3d4',zen:'#f0c8c9',katsu:'#1d5f8a',plate:'#e8a53a',ome:'#2c6b57',eel:'#e6c14a',set:'#d8e2e6',skew:'#c8301f',yaki:'#d9d4c8',fish:'#2b6f93',parfait:'#9fcfc4',crab:'#21586f',tako:'#c9382a',onigiri:'#3c7f9d',dim:'#b93027',buf:'#35566b',oko:'#f4b81f',sushi:'#1a5f88',suki:'#d9dfdc',nigiri:'#dcb04a'};
+const CAS='<g transform="translate(338 0) scale(1.75)"><path d="M52 250l18-60h160l18 60z" fill="#8d8f8c"/><path d="M84 190h132v-34H84z" fill="#fbfbf8"/><path d="M62 162q16-4 26-22h124q10 18 26 22z" fill="#2e7466"/><path d="M98 140h104v-30H98z" fill="#fbfbf8"/><path d="M78 116q16-4 24-20h96q8 16 24 20z" fill="#2e7466"/><path d="M116 96h68V72h-68z" fill="#fbfbf8"/><path d="M96 78q20-6 32-28h44q12 22 32 28z" fill="#2e7466"/><path d="M128 162l22-26 22 26zM132 116l18-22 18 22z" fill="#2e7466"/><g fill="#1d5348" opacity=".55"><path d="M150 50h22q12 22 32 28h-54zM150 96h48q8 16 24 20h-72zM150 140h62q10 18 26 22h-88z"/></g><path d="M150 190h80l18 60h-98z" fill="#5c5f5e" opacity=".5"/><g fill="#d9a62e"><path d="M146 158l4-8 4 8zM124 50l-5-9 10 4zM176 50l5-9-10 4zM98 168h12v12H98zM122 168h12v12h-12zM166 168h12v12h-12zM190 168h12v12h-12zM110 122h10v10h-10zM180 122h10v10h-10zM128 80h10v10h-10zM162 80h10v10h-10z"/></g></g>';
+const sky=(a,b)=>'<defs><linearGradient id="sk'+a.slice(1)+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><path d="M0 0h1200v480H0z" fill="url(#sk'+a.slice(1)+')"/>';
+const win=(x,y,c,r,g,q)=>{let o='';for(let i=0;i<c;i++)for(let j=0;j<r;j++)if((i*7+j*5+x)%4)o+='M'+(x+i*g)+' '+(y+j*q)+'h'+g*.5+'v'+q*.45+'h-'+g*.5+'z';return o};
+const roofs='<path d="M0 300h110v-60h90v90h70v-120h100v150h60v-80h110v60h80v-130h90v110h90v-70h120v90h90v-120h110v80h80v200H0z" fill="#3a5f6b"/><path d="M0 350h170v-50h110v70h130v-90h90v60h150v-50h100v80h160v-60h120v40h170v130H0z" fill="#16323d"/>';
+// scenes for day covers and for sights without a food picture, 1200 x 480
+const SC={
+castle:()=>sky('#1877b8','#9fd3ea')+'<path d="M0 360q240-130 520-40t680-50v210H0z" fill="#5d9ac0"/>'+CAS+'<path d="M0 420q330-50 660-10t540-20v90H0z" fill="#23563a"/>',
+city:()=>sky('#d8452b','#ffc65a')+'<circle cx="598" cy="250" r="92" fill="#fff0b8"/>'+roofs,
+night:()=>sky('#1b4f63','#e98b62')+'<circle cx="520" cy="118" r="44" fill="#fff0cf"/>'+roofs+'<path d="'+win(20,370,62,3,19,26)+win(300,222,3,4,20,26)+win(660,160,4,5,20,30)+'" fill="#ffcb5b"/>',
+temple:()=>sky('#f4b81f','#fbe6b0')+'<path d="M0 380q300-120 600-40t600-20v160H0z" fill="#3c7f5d"/><path d="M396 150q204 44 408 0v36q-204 30-408 0z" fill="#c8301f"/><path d="M420 214h360v26H420zM470 176h36v264h-36zM694 176h36v264h-36z" fill="#c8301f"/><path d="M582 184h36v34h-36z" fill="#8f1f14"/><path d="M0 440h1200v40H0z" fill="#245a41"/>',
+park:()=>sky('#9fcfc4','#e7f2ea')+'<path d="M0 340q300-80 600-10t600-20v170H0z" fill="#4f9a63"/><g fill="#23563a"><circle cx="420" cy="250" r="90"/><circle cx="760" cy="230" r="110"/><circle cx="600" cy="290" r="70"/></g><path d="M412 320h18v90h-18zM750 320h22v100h-22zM592 340h16v70h-16z" fill="#6e4426"/><path d="M0 410h1200v70H0z" fill="#3a7d4f"/>',
+sea:()=>sky('#21586f','#7fc4d8')+'<path d="M0 300q150-40 300 0t300 0 300 0 300 0v180H0z" fill="#1d6f94"/><path d="M0 360q150-40 300 0t300 0 300 0 300 0v120H0z" fill="#15506c"/><path d="M430 250q90-90 220-30 40 16 70 10l60-44v110l-60-36q-80 70-190 44-70-16-100-54z" fill="#e9f3f5"/><circle cx="494" cy="238" r="8" fill="#111"/>',
+shop:()=>sky('#b93127','#e46a4a')+'<path d="M390 130h420v300H390z" fill="#fff6e4"/><path d="M370 120h460l24 76H346z" fill="#1d4f93"/><path d="M420 120h60l-10 76h-72zM540 120h60v76h-64zM660 120h60l16 76h-72z" fill="#fff"/><path d="M430 236h150v110H430z" fill="#9fcfe0"/><path d="M640 236h120v194H640z" fill="#7a2c12"/><path d="M0 430h1200v50H0z" fill="#4e1a1d"/>',
+plane:()=>sky('#1877b8','#cfeaf5')+'<g transform="translate(330 120) scale(3.2)"><path d="M6 46q-4-14 14-14h130q40 0 52 16-12 14-52 14H40q-26 0-34-16z" fill="#fff"/><path d="M14 34L2 4h16l24 28zM84 48l-34 46h20l58-46z" fill="#9fbecb"/><path d="M52 42h100" stroke="#2c6f87" stroke-width="5" stroke-dasharray="6 7"/></g>',
+train:()=>sky('#e8a53a','#f9dfa8')+'<path d="M0 360h1200v120H0z" fill="#35505e"/><path d="M250 190h620q80 10 120 120v50H250z" fill="#fff"/><path d="M250 310h740v24H250z" fill="#1d4f93"/><path d="M290 226h90v56h-90zM410 226h90v56h-90zM530 226h90v56h-90zM650 226h90v56h-90zM780 226h80q30 10 50 56H780z" fill="#22363f"/>'};
+SC.hotel=SC.night;
+
+// extra pictures, 320 x 200
+const SHD='<ellipse cx="160" cy="170" rx="116" ry="14" fill="#000" opacity=".16"/>';
+const night=(t,c)=>'<path d="M0 0h320v200H0z" fill="'+(c||'#16324a')+'"/>'+t;
+const X={
+sky:night('<path d="M0 0h320v200H0z" fill="#2f8fc4"/><path d="M60 200V52h66v148zM194 200V52h66v148z" fill="#cfe3ec"/><path d="M126 52h10v148h-10zM184 52h10v148h-10z" fill="#8fb3c4"/><path d="M50 34h220v28H50z" fill="#eef5f7"/><path d="M50 62h220v8H50z" fill="#9dbccb"/><ellipse cx="160" cy="48" rx="26" ry="9" fill="#2f8fc4"/><path d="M118 70l40 54M202 70l-40 54" stroke="#d8452b" stroke-width="5"/><path d="M70 84h46M70 104h46M70 124h46M70 144h46M70 164h46M204 84h46M204 104h46M204 124h46M204 144h46M204 164h46" stroke="#5b94ae" stroke-width="7"/>'),
+game:'<path d="M0 0h320v200H0z" fill="#d8302a"/><path d="M56 70q0-24 24-24h160q24 0 24 24v60q0 34-28 34-18 0-30-24h-92q-12 24-30 24-28 0-28-34z" fill="#fff"/><path d="M92 78h18v16h16v18h-16v16H92v-16H76V94h16z" fill="#2b2b30"/><circle cx="214" cy="116" r="11" fill="#f4b81f"/><circle cx="238" cy="96" r="11" fill="#1d6fb0"/><path d="M142 104h14M164 104h14" stroke="#9a9a9a" stroke-width="7" stroke-linecap="round"/>',
+alley:'<path d="M0 0h320v200H0z" fill="#f0c56b"/><path d="M0 36l112 30v134H0zM320 30L204 64v136h116z" fill="#6b4630"/><path d="M0 20l124 40v12L0 44zM320 14L192 58v12l128-32z" fill="#33414a"/><path d="M112 200l34-76h28l30 76z" fill="#c9bda4"/><path d="M18 84h34v50H18zM66 92h26v42H66z" fill="#ffe7a6"/><path d="M35 84v50M18 108h34M79 92v42M66 112h26" stroke="#6b4630" stroke-width="4"/><path d="M226 92h64v108h-64z" fill="#2c6b57"/><path d="M236 104h44v40h-44z" fill="#cfeae0"/><path d="M222 78h72v18h-72z" fill="#c8301f"/><path d="M112 186h-16l4-26h20zM204 188h18l-4-22h-16z" fill="#a8502e"/><circle cx="106" cy="150" r="15" fill="#4f9a63"/><circle cx="212" cy="158" r="13" fill="#4f9a63"/>',
+wheel:night('<path d="M0 156h320v44H0z" fill="#3b2b4a"/><g stroke="#e0322a" fill="none" stroke-width="5"><circle cx="160" cy="92" r="72"/><path d="M160 20v144M88 92h144M109 41l102 102M211 41L109 143" stroke-width="3"/></g><path d="M160 92l-46 108h16l30-84 30 84h16z" fill="#f2f2f2"/>'+[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return '<circle cx="'+(160+72*Math.cos(a)).toFixed(0)+'" cy="'+(92+72*Math.sin(a)).toFixed(0)+'" r="12" fill="#ff5a44" stroke="#fff" stroke-width="3"/>'}).join(''),'#5a86ad'),
+arcade:'<path d="M0 0h320v200H0z" fill="#e9d7b4"/><path d="M0 0h320L196 74h-72z" fill="#cfe3ec"/><path d="M40 0l90 74M100 0l42 74M160 0v74M220 0l-42 74M280 0l-90 74" stroke="#7f9fb0" stroke-width="4"/><path d="M0 0l124 74v58L0 200zM320 0L196 74v58l124 68z" fill="#b93127"/><path d="M0 62l124 34v12L0 92zM320 62L196 96v12l124-16z" fill="#ffd56b"/><path d="M14 104l40-2v64l-40 20zM70 104l36-2v36l-36 20zM306 104l-40-2v64l40 20zM250 104l-36-2v36l36 20z" fill="#fff2cf"/><path d="M0 200l124-68h72l124 68z" fill="#b8a88a"/><g fill="#2b2b30"><circle cx="146" cy="126" r="6"/><path d="M138 134h16v26h-16z"/><circle cx="176" cy="130" r="7"/><path d="M167 139h18v30h-18z"/></g>',
+play:'<path d="M0 0h320v200H0z" fill="#7fc4d8"/><path d="M50 160h60v-60H50zM118 160h60v-60h-60z" fill="#f4b81f"/><path d="M84 92h60V32H84z" fill="#d8302a"/><path d="M66 146l14-32 14 32z" fill="#fff"/><circle cx="148" cy="130" r="16" fill="#fff"/><path d="M100 48h28v28h-28z" fill="#fff"/><circle cx="234" cy="128" r="34" fill="#2c6b57"/><path d="M202 118q32 18 64 0M234 94v68" stroke="#fff" stroke-width="5" fill="none"/><path d="M0 162h320v38H0z" fill="#e9d7b4"/>',
+ika:'<path d="M0 0h320v200H0z" fill="#2c6b57"/>'+SHD+'<path d="M52 92q108-52 216 0l-14 62q-94 34-188 0z" fill="#fff"/><path d="M66 96q94-40 188 0l-10 46q-84 28-168 0z" fill="#e6b65a"/><path d="M160 76q46 2 94 20l-10 46q-42 14-84 14z" fill="#f2d27e"/><g fill="#fff5ee"><path d="M92 106l22-8 8 14-22 8zM134 122l24-6 6 14-24 8zM186 100l22 4-4 16-22-4zM206 132l20-4 4 12-20 6z"/></g><path d="M84 92q40 30 76 10t80 14" stroke="#7a2c12" stroke-width="7" fill="none" stroke-linecap="round"/>',
+mousse:plate('<path d="M104 78h112v44q-56 22-112 0z" fill="#7d1f3c"/><ellipse cx="160" cy="78" rx="56" ry="20" fill="#b8324f"/><path d="M118 72q20-12 44-12" stroke="#f3a5b4" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="170" cy="66" r="11" fill="#dd2640"/><circle cx="186" cy="72" r="8" fill="#39204f"/><path d="M164 54q8-18 22-16-4 14-16 20z" fill="#5aa84d"/>'),
+glico:night('<path d="M70 18h180v124H70z" fill="#2a6fc0"/><path d="M70 92l180-34v84H70z" fill="#e8493a"/><path d="M78 26h164v108H78z" fill="none" stroke="#fff" stroke-width="4"/><g fill="#fff"><circle cx="160" cy="44" r="11"/><path d="M150 58h20l4 32h-28z"/><path d="M152 62L118 34l-8 8 36 34zM168 62l34-28 8 8-36 34z"/><path d="M148 88h24l16 22-10 18-10-6 4-10-14-14-20 24-22-4 2-10 14 2z"/></g><path d="M0 150h320v50H0z" fill="#0d2233"/><path d="M84 158h80M176 158h60M96 170h120M70 182h60M150 184h90" stroke="#e8493a" stroke-width="5" stroke-linecap="round"/><path d="M100 164h40M180 176h50" stroke="#5da0e8" stroke-width="5" stroke-linecap="round"/>'),
+boat:'<path d="M0 0h320v200H0z" fill="#f2a04a"/><path d="M0 60h50v70H0zM60 40h56v90H60zM220 34h50v96h-50zM280 56h40v74h-40z" fill="#4a3b52"/><path d="M0 126h320v74H0z" fill="#1d5a78"/><path d="M36 122h248l-26 38H62z" fill="#f4c52f"/><path d="M36 122h248l-4 8H40z" fill="#c8301f"/><path d="M84 92h150v30H84z" fill="#fff6e4"/>'+[98,126,154,182,210].map(x=>'<circle cx="'+x+'" cy="100" r="8" fill="#2b2b30"/><path d="M'+(x-9)+' 110h18v14h-18z" fill="#d8302a"/>').join('')+'<path d="M20 176h70M120 184h90M230 172h60" stroke="#7fc4d8" stroke-width="5" stroke-linecap="round"/>',
+lantern:night('<path d="M0 0h320v40H0z" fill="#33231c"/>'+[56,160,264].map((x,i)=>'<path d="M'+x+' 36v18" stroke="#ffd56b" stroke-width="4"/><path d="M'+(x-14)+' 52h28v8h-28zM'+(x-14)+' 136h28v8h-28z" fill="#1b1b1d"/><path d="M'+(x-22)+' 60h44q20 38 0 76h-44q-20-38 0-76z" fill="'+(i==1?'#fff1c9':'#e0452f')+'"/><path d="M'+(x-31)+' 84h62M'+(x-31)+' 110h62" stroke="#000" opacity=".18" stroke-width="3"/>').join('')+'<path d="M146 78h28M160 72v46M148 98h24" stroke="#2b2b30" stroke-width="6" stroke-linecap="round"/><path d="M0 168h320v32H0z" fill="#4d5a52"/><path d="M0 184h320M70 168l-16 32M160 168v32M250 168l16 32" stroke="#36413b" stroke-width="3"/>','#3a2a33'),
+lion:'<path d="M0 0h320v200H0z" fill="#9fd3ea"/><path d="M0 172h320v28H0z" fill="#c9bda4"/><path d="M70 176V82q8-52 90-54 82 2 90 54v94z" fill="#4f7d6c"/><path d="M60 92q-18-40 20-50 20 2 24 24zM260 92q18-40-20-50-20 2-24 24z" fill="#3a6355"/><path d="M104 74q20-18 42 2l-6 18h-30zM216 74q-20-18-42 2l6 18h30z" fill="#f4c52f"/><circle cx="126" cy="80" r="8" fill="#1b1b1d"/><circle cx="194" cy="80" r="8" fill="#1b1b1d"/><path d="M142 96q18-10 36 0l-6 12h-24z" fill="#2f5145"/><path d="M88 112h144v64H88z" fill="#8f1f1a"/><path d="M88 112h144v14H88z" fill="#fff"/><path d="M106 112v14M124 112v14M142 112v14M160 112v14M178 112v14M196 112v14M214 112v14" stroke="#9aa" stroke-width="2"/><path d="M88 112l10 30 10-30zM232 112l-10 30-10-30z" fill="#fff"/><path d="M110 176v-26h100v26z" fill="#d9a62e"/>',
+market:'<path d="M0 0h320v200H0z" fill="#21586f"/><path d="M20 26h280v34H20z" fill="#fff"/>'+[0,2,4,6].map(i=>'<path d="M'+(20+i*40)+' 26h40v34q-20 16-40 0z" fill="#d8302a"/>').join('')+'<path d="M34 128h252v56H34z" fill="#8a5427"/><path d="M26 118h268v16H26z" fill="#e9f3f5"/><path d="M48 112q24-26 56-10l18-10v28l-18-8q-30 16-56 0z" fill="#e2574c"/><path d="M134 98h48v22h-48z" fill="#b3202e"/><path d="M140 106h34M140 113h34" stroke="#ef8b92" stroke-width="3"/><path d="M200 116q4-22 24-22 18 2 20 22z" fill="#ef7b3a"/><path d="M250 118l8-30 20 2-4 28z" fill="#9a5b2c"/><circle cx="210" cy="104" r="3" fill="#111"/>',
+nikusui:bowl('#1e2a38','#33465c','#dfa44f','<path d="M84 84q20-22 46-10 14-12 34-2 4 18-18 24-34 12-62-12z" fill="#8a4a2e"/><path d="M96 82q16-10 30-2M130 78q12-6 24 2" stroke="#d99a7c" stroke-width="4" fill="none"/><ellipse cx="192" cy="88" rx="30" ry="16" fill="#fffaf0"/><ellipse cx="194" cy="86" rx="13" ry="9" fill="#f3a52b"/><g fill="#4c9b43"><circle cx="150" cy="104" r="5"/><circle cx="162" cy="100" r="5"/><circle cx="140" cy="100" r="4"/><circle cx="222" cy="76" r="4"/></g>'),
+maguro:bowl('#1b1b1d','#8f1f1a','#fff8ea','<g>'+[92,124,156,188,214].map((x,i)=>'<path d="M'+x+' 72q18-12 34 2l-4 24q-18 10-32-2z" fill="'+['#b3202e','#e0747c','#b3202e','#f0a0a0','#b3202e'][i]+'"/><path d="M'+(x+6)+' 78l20 10" stroke="#fff" opacity=".5" stroke-width="3"/>').join('')+'</g><path d="M150 96q12-16 24 0 0 10-12 10t-12-10z" fill="#7fb548"/>'),
+ice:'<path d="M0 0h320v200H0z" fill="#9fcfe0"/><g transform="rotate(-10 110 100)"><path d="M102 138h14v46h-14z" fill="#e6c48a"/><path d="M78 30q31-20 62 0v112H78z" fill="#fffaf0"/><path d="M90 44v84" stroke="#e6e0d2" stroke-width="7" stroke-linecap="round"/></g><g transform="rotate(8 210 100)"><path d="M202 138h14v46h-14z" fill="#e6c48a"/><path d="M178 30q31-20 62 0v112h-62z" fill="#8a3b46"/><path d="M190 44v84" stroke="#b5636d" stroke-width="7" stroke-linecap="round"/><g fill="#4e1a24"><circle cx="214" cy="70" r="5"/><circle cx="224" cy="96" r="5"/><circle cx="208" cy="116" r="5"/></g></g>',
+tower:night('<path d="M0 156h60v-24h50v24h110v-34h46v34h54v44H0z" fill="#3a1d2b"/><path d="M118 200l22-92h40l22 92h-20l-22-64-22 64z" fill="#d9dee0"/><path d="M134 200q26-52 52 0z" fill="#6a2f35"/><path d="M128 92h64l8 18h-80z" fill="#f2f2f2"/><path d="M134 72h52v20h-52z" fill="#f4b81f"/><path d="M128 64h64v9h-64z" fill="#fff"/><path d="M144 36h32v28h-32z" fill="#e8493a"/><path d="M150 18h20v18h-20z" fill="#fff"/><path d="M158 2h4v18h-4z" fill="#fff"/><path d="M150 124h20v48h-20z" fill="#e8493a"/><path d="M144 78h6v8h-6zM156 78h6v8h-6zM168 78h6v8h-6z" fill="#7a2c12"/><path d="M20 168h20v14H20zM232 138h22v12h-22zM76 146h20v10H76zM276 170h24v14h-24z" fill="#ffcb5b"/>','#7d2f4a'),
+harukas:'<path d="M0 0h320v200H0z" fill="#f2a04a"/><circle cx="250" cy="120" r="30" fill="#ffe7a6"/><path d="M0 164h50v-20h44v20h132v-30h40v30h54v36H0z" fill="#6a4a5a"/><path d="M112 200V92h96v108z" fill="#5f9ab5"/><path d="M124 92V48h72v44z" fill="#79b4cd"/><path d="M136 48V12h48v36z" fill="#9fd0e2"/><path d="M160 12v188M112 116h96M112 140h96M112 164h96M124 70h72M136 30h48" stroke="#3f7690" stroke-width="3"/><path d="M128 52l20 36M200 100l-24 36" stroke="#fff" opacity=".6" stroke-width="5"/>',
+zoo:'<path d="M0 0h320v200H0z" fill="#f4c65c"/><path d="M0 160h320v40H0z" fill="#4f9a63"/><path d="M196 166V92q-4-46-30-66l14-10q40 20 44 74l44 14v62h-14v-44h-36v44z" fill="#e8a53a"/><path d="M134 30q16-22 48-12l-4 20-38 6z" fill="#e8a53a"/><path d="M160 14V2M172 14V2" stroke="#7a4a1c" stroke-width="5" stroke-linecap="round"/><circle cx="156" cy="24" r="4" fill="#1b1b1d"/><g fill="#a8602a"><circle cx="204" cy="66" r="7"/><circle cx="206" cy="92" r="8"/><circle cx="226" cy="108" r="9"/><circle cx="250" cy="112" r="7"/><circle cx="192" cy="46" r="5"/></g><path d="M56 160q-16-50 26-54 8-22 30-8 14 30-4 34v28h-16v-18H76v18z" fill="#8a8f94"/><path d="M110 104q18 10 10 42" stroke="#8a8f94" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="98" cy="112" r="3.500" fill="#111"/>',
+spa:'<path d="M0 0h320v200H0z" fill="#2f7f8c"/><path d="M40 120q120-50 240 0 10 60-120 64-130-4-120-64z" fill="#8d8f8c"/><path d="M62 128q98-34 196 0 2 40-98 42-100-2-98-42z" fill="#a9e0e6"/><path d="M96 98q-16-18 0-36t0-34M160 90q-16-18 0-36t0-34M224 98q-16-18 0-36t0-34" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/><g fill="#f0c9a6"><circle cx="128" cy="130" r="14"/><circle cx="196" cy="134" r="14"/></g><path d="M114 122h28v-8h-28zM182 126h28v-8h-28z" fill="#fff"/>',
+whale:'<path d="M0 0h320v200H0z" fill="#0f4c75"/><path d="M0 0h320v40q-160 30-320 0z" fill="#1d6f94"/><path d="M30 104q46-50 150-36 50 8 86 34l34-30-4 42 8 30-40-26q-60 36-140 30-70-4-94-44z" fill="#3f6f8c"/><path d="M36 114q60 22 120 20t104-16q-60 36-140 30-60-4-84-34z" fill="#e6eef1"/><path d="M150 68l26-26 10 32zM134 142l-22 30 46-28z" fill="#335a73"/><g fill="#e6eef1"><circle cx="90" cy="86" r="4"/><circle cx="112" cy="78" r="4"/><circle cx="110" cy="98" r="4"/><circle cx="136" cy="86" r="4"/><circle cx="160" cy="80" r="4"/><circle cx="158" cy="100" r="4"/><circle cx="186" cy="90" r="4"/><circle cx="210" cy="98" r="4"/></g><circle cx="58" cy="98" r="4" fill="#111"/>',
+curry:plate('<path d="M66 128q10-40 80-44l14 60q-70 10-94-16z" fill="#fffdf6"/><path d="M146 82q96-2 110 40-24 28-96 22z" fill="#a8541a"/><g fill="#d8302a"><circle cx="190" cy="106" r="8"/><circle cx="226" cy="120" r="8"/></g><g fill="#4f9a63"><circle cx="208" cy="100" r="7"/><path d="M172 124h22v9h-22z"/></g><path d="M96 104l22-14 10 14-22 12z" fill="#f2c12e"/><circle cx="96" cy="128" r="7" fill="#8f3b72"/>'),
+juice:'<path d="M0 0h320v200H0z" fill="#3c7f6d"/><ellipse cx="160" cy="182" rx="80" ry="9" fill="#000" opacity=".16"/><path d="M114 40h92l-12 140h-68z" fill="#fff" opacity=".85"/><path d="M119 62h82l-10 112h-62z" fill="#f6b64a"/><path d="M119 62h82l-2 16h-78z" fill="#ffe0a0"/><path d="M176 60l20-52" stroke="#d8302a" stroke-width="8" stroke-linecap="round"/><circle cx="126" cy="46" r="15" fill="#d8203a"/><path d="M128 32q4-18 18-20" stroke="#3f6b2a" stroke-width="4" fill="none"/><path d="M236 176q-30-10-22-56 20 30 54 28-4 26-32 28z" fill="#f4d03a"/><circle cx="74" cy="152" r="24" fill="#ef8a2a"/>',
+potato:'<path d="M0 0h320v200H0z" fill="#d9a9b4"/><path d="M56 112h208l-26 66H82z" fill="#fff"/><path d="M56 112h208l-5 14H61z" fill="#c8301f"/>'+[[84,88,-14],[126,74,10],[168,80,-8],[208,90,14],[108,56,18],[152,48,-12],[192,58,8]].map(([x,y,r])=>'<g transform="rotate('+r+' '+(x+20)+' '+(y+12)+')"><path d="M'+x+' '+y+'h44l-6 32h-34z" fill="#e5a22a"/><path d="M'+x+' '+y+'h44l-2 9h-41z" fill="#7a2848"/><path d="M'+(x+10)+' '+(y+16)+'h16" stroke="#ffe6a0" stroke-width="5" stroke-linecap="round"/></g>').join('')+'<g fill="#1b1b1d"><circle cx="130" cy="92" r="2.500"/><circle cx="176" cy="96" r="2.500"/><circle cx="160" cy="66" r="2.500"/><circle cx="214" cy="106" r="2.500"/></g>',
+tea:'<path d="M0 0h320v200H0z" fill="#33564a"/><ellipse cx="138" cy="164" rx="100" ry="16" fill="#fff"/><path d="M70 88h136q0 68-46 70h-44q-46-2-46-70z" fill="#fffaf0"/><path d="M204 98q38-6 32 24-8 22-44 18" stroke="#fffaf0" stroke-width="10" fill="none"/><ellipse cx="138" cy="88" rx="68" ry="16" fill="#e9e0cc"/><ellipse cx="138" cy="90" rx="58" ry="11" fill="#a8502e"/><path d="M84 120q54 20 108 0" stroke="#c8506a" stroke-width="5" fill="none"/><path d="M238 158l56-8v-34l-56 8z" fill="#f0c98a"/><path d="M238 124l56-8-14-10-52 8z" fill="#fff"/><circle cx="260" cy="108" r="8" fill="#d8203a"/><path d="M118 64q-10-14 0-28M150 64q-10-14 0-28" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>',
+museum:'<path d="M0 0h320v200H0z" fill="#dbe3d4"/><path d="M0 168h320v32H0z" fill="#a9b59c"/><path d="M62 34h200v108H62z" fill="#1b1b1d"/><path d="M62 142h200v28H62z" fill="#8fb8c9"/><path d="M96 58h70v40H96zM196 84h66v32h-66z" fill="#e9f3f5"/><path d="M100 142v28M140 142v28M180 142v28M220 142v28" stroke="#3a3a3e" stroke-width="5"/><path d="M28 168q-4-40 12-44 20 6 14 44z" fill="#f4b81f"/>',
+bread:'<path d="M0 0h320v200H0z" fill="#35566b"/>'+SHD+'<path d="M54 136q-12-50 34-64 30-38 72-38t72 38q46 14 34 64-28 14-52-10-54-26-108 0-24 24-52 10z" fill="#d98a33"/><path d="M88 72q4 30 14 54M126 46q-2 36 6 66M194 46q2 36-6 66M232 72q-4 30-14 54" stroke="#8a4516" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="110" cy="74" r="3"/><circle cx="150" cy="58" r="3"/><circle cx="172" cy="72" r="3"/><circle cx="206" cy="82" r="3"/><circle cx="144" cy="84" r="3"/></g>'
+};
+BG.nikusui='#e9b62f';BG.maguro='#dcb04a';BG.mousse='#e9c9cf';BG.curry='#2c6b57';
+// cover pictures, 1200 x 480
+SC.canal=()=>'<path d="M0 0h1200v480H0z" fill="#15283d"/><path d="M0 70h150v260H0zM170 30h180v300H170zM850 20h170v310H850zM1040 80h160v250h-160z" fill="#24405c"/><path d="M370 110h460v220H370z" fill="#1c3450"/><path d="'+win(20,90,5,7,24,32)+win(880,50,5,8,26,32)+win(1060,100,5,6,24,34)+'" fill="#ffcb5b"/><path d="M196 60h128v86H196z" fill="#e8493a"/><path d="M214 88h92M214 114h60" stroke="#fff" stroke-width="12"/><path d="M196 164h128v60H196z" fill="#f4b81f"/><circle cx="260" cy="194" r="20" fill="#c8301f"/><path d="M900 210h70v110h-70z" fill="#c8301f"/><path d="M916 232h38M916 256h38M916 280h38" stroke="#fff" stroke-width="9"/><svg x="430" y="44" width="340" height="270" viewBox="70 18 180 124" preserveAspectRatio="none">'+X.glico+'</svg><path d="M0 330h1200v150H0z" fill="#0c1a29"/><path d="M0 322h1200v12H0z" fill="#55708a"/><g stroke-width="9" stroke-linecap="round"><path d="M450 360h300M480 392h160M560 430h210" stroke="#e8493a"/><path d="M500 376h220M680 410h110M450 446h120" stroke="#4d90dc"/><path d="M200 364h140M230 400h80M180 436h120" stroke="#f4b81f"/><path d="M880 366h120M920 404h130M900 444h70" stroke="#e8795a"/></g>';
+SC.tower=()=>'<path d="M0 0h1200v480H0z" fill="#8c2f46"/><path d="M0 0h1200v210H0z" fill="#6b2544"/><circle cx="330" cy="120" r="52" fill="#ffdf9a"/><path d="M0 250h190v230H0zM1010 240h190v240h-190z" fill="#33182a"/><path d="M190 300h230v180H190zM790 300h220v180H790z" fill="#4a2034"/><svg x="360" y="20" width="480" height="460" viewBox="100 0 120 200" preserveAspectRatio="xMidYMax meet">'+X.tower.slice(X.tower.indexOf('<path d="M118'))+'</svg><path d="M30 290h130v70H30z" fill="#f4b81f"/><path d="M50 312h90M50 336h60" stroke="#8f1f14" stroke-width="11"/><path d="M1040 280h130v80h-130z" fill="#e8493a"/><path d="M1060 306h90M1060 334h66" stroke="#fff" stroke-width="11"/>'+[220,290,360,830,900,970].map((x,i)=>'<path d="M'+(x-20)+' 340h40q16 30 0 60h-40q-16-30 0-60z" fill="'+(i%2?'#fff1c9':'#ef5433')+'"/><path d="M'+x+' 322v18" stroke="#ffcb5b" stroke-width="5"/>').join('')+'<path d="M0 424h1200v56H0z" fill="#26111f"/>';
+
+// h: hours for Jan 3, 4, 5, 6 ("x" closed, "o" open but hours not known, "?" not known). One string = same every day.
+// s: how sure, one letter per day. c = New Year notice, l = usual hours likely, u = usual hours, New Year not confirmed.
+// t: rain, gma, kids, book. tb: [Tabelog score, reviews, address]. v: [channel, video, EN, KO] (null text = only listed in the description)
+const REG={
+kita:{en:'Kita',ko:'기타',ja:'キタ',sub:['Umeda, Nakazakicho','우메다, 나카자키초'],cv:'city',lead:['The north end. Department stores, big stations and a quiet block of old houses with cafés. Most of it can be done indoors, so save it for a cold or wet hour.','오사카의 북쪽 끝이에요. 백화점과 큰 역, 그리고 오래된 집을 고친 카페 골목이 있어요. 실내로 이어진 곳이 많아 춥거나 비 오는 날 가기 좋아요.'],
+ go:[[['Rainy two hours','비 오는 날 두 시간'],['nintendo','ikayaki','issindo','hep']],[['Slow afternoon','느긋한 오후'],['hanadako','nakazaki','neel','sky']]]},
+minami:{en:'Minami',ko:'미나미',ja:'ミナミ',sub:['Namba, Dotonbori, Shinsaibashi','난바, 도톤보리, 신사이바시'],cv:'canal',lead:['The neon middle. The most food per step in the city, and the busiest. Come hungry, eat small things in several places, and use the covered arcades when it rains.','네온이 번쩍이는 한가운데예요. 걸음마다 먹을 게 가장 많고, 사람도 가장 많아요. 여러 집에서 조금씩 먹고, 비가 오면 지붕 있는 상점가로 다니세요.'],
+ go:[[['First-timer evening','처음 온 저녁'],['glico','wanaka','hozenji','meoto']],[['Daytime snacking','낮에 먹으러 다니기'],['yasaka','rikuro','kuromon','chitoseniku']]]},
+tennoji:{en:'Tennoji',ko:'덴노지',ja:'天王寺',sub:['Shinsekai, Tsutenkaku, Abeno','신세카이, 츠텐카쿠, 아베노'],cv:'tower',lead:['The south end, below Namba. Old-time Osaka under Tsutenkaku tower on one side, and the 300 m Harukas tower on the other. Korean vloggers call it less crowded and more local than Dotonbori.','난바 아래쪽, 남쪽 끝이에요. 한쪽에는 츠텐카쿠 아래 옛날 오사카가, 다른 쪽에는 300m 하루카스가 있어요. 도톤보리보다 덜 붐비고 현지 느낌이 난다는 평이 많아요.'],
+ go:[[['Retro half day','레트로 반나절'],['tsutenkaku','janjan','yaekatsu','sennariya']],[['Sunset plan','해 질 무렵'],['shimaya','park','harukas','maruyoshi']]]},
+extra:{tab:['Castle','성·호텔'],en:'Castle & hotel area',ko:'성 · 호텔 근처',ja:'大阪城',sub:['Osaka Castle, Nakanoshima, the bay','오사카성, 나카노시마, 베이 지역'],cv:'castle',lead:['These sit outside the three regions. The castle is east, the hotel is in the middle between Kita and Minami, and the aquarium is out by the bay.','세 지역에 들어가지 않는 곳이에요. 오사카성은 동쪽, 호텔은 기타와 미나미 사이, 수족관은 바닷가에 있어요.'],
+ go:[[['Castle morning','오사카성 오전'],['castle','gozabune','kome710']],[['Near the hotel','호텔 근처에서'],['nakkaart','deserted','kitahama']]]}
+};
+const A={umeda:['Umeda','우메다'],osakast:['Osaka Station','오사카역'],nkz:['Nakazakicho','나카자키초'],tenma:['Tenjinbashi','덴진바시'],dtb:['Dotonbori','도톤보리'],hzj:['Hozenji','호젠지'],namba:['Namba Station','난바역'],ura:['Sennichimae','센니치마에'],krm:['Kuromon','구로몬'],ssb:['Shinsaibashi','신사이바시'],ssk:['Shinsekai','신세카이'],ten:['Tennoji Station','덴노지역'],abn:['Abeno','아베노'],csl:['Osaka Castle','오사카성'],hotel:['Near the hotel','호텔 근처'],kth:['Kitahama','기타하마'],bay:['Bay area','베이 지역'],ueh:['Uehonmachi','우에혼마치'],daikoku:['Daikokucho','다이코쿠초']};
+const L=[
+// ---------------- KITA sights
+['sky','kita','see','osakast','sky','Umeda Sky Building','우메다 스카이빌딩 공중정원','梅田スカイビル 空中庭園',
+ 'Open-air deck on top of two towers joined in the sky.','쌍둥이 빌딩 꼭대기를 이은 야외 전망대예요.',
+ {h:'9:30-22:30',s:'llll',p:['¥2,000. Age 4 to elementary ¥500','¥2,000. 4세~초등학생 ¥500'],g:['Elevators go to the deck. Accessible toilets on 39F and 40F','전망대까지 엘리베이터가 있고 39, 40층에 넓은 화장실이 있어요'],w:['The glass escalator is steep and high. Last entry 22:00','유리 에스컬레이터는 높고 가팔라요. 마지막 입장 22:00'],t:'gma kids'}],
+['nintendo','kita','see','osakast','game','Nintendo Osaka and Pokémon Center','닌텐도 오사카 · 포켓몬센터','Nintendo OSAKA 大丸梅田店',
+ 'Two character shops on the same floor, 13F of Daimaru.','다이마루 13층 한 층에 둘 다 있어요.',
+ {h:['9:30-19','10-20','10-20','10-20'],s:'clll',g:['Indoors and joined to the station','역과 바로 이어진 실내예요'],w:['Crowded on holidays. It may hand out entry tickets','연휴에는 붐벼서 입장권을 나눠 줄 수 있어요'],t:'rain gma kids'}],
+['nakazaki','kita','see','nkz','alley','Nakazakicho alleys','나카자키초 골목','中崎町',
+ 'Old wooden houses turned into cafés and vintage shops.','오래된 나무집을 고친 카페와 빈티지 가게 골목이에요.',
+ {r:1,h:'11-19',s:'uull',v:[['썬지','C35YOaLBiQo','most shops were still shut at 10:00','10시에는 가게가 거의 닫혀 있었대요'],['치하루','pJx6j8baBlY','walks the alleys between cafés','카페 사이 골목을 걸어요'],['スズヤ','DmHC358_1z8',0,0]],g:['Flat and quiet, a 10 to 15 minute walk from Umeda','평평하고 조용해요. 우메다에서 걸어서 10~15분'],w:['Small shops may still be on New Year break','작은 가게는 아직 새해 휴무일 수 있어요'],t:'gma'}],
+['hep','kita','see','umeda','wheel','HEP FIVE red Ferris wheel','헵파이브 빨간 관람차','HEP FIVE 観覧車',
+ 'A Ferris wheel on the roof of a shopping mall.','쇼핑몰 옥상에 있는 관람차예요.',
+ {h:'11-22:45',s:'llll',p:['About ¥1,600. Under 6 free','약 ¥1,600. 6세 미만 무료'],v:[['헤르미','o313vhDbhp4','recommends making a Sanrio stamp in the same mall','같은 건물에서 산리오 도장 만들기를 추천해요'],['현주zip','mzlxS63DtF0','the 7F lounge lets you eat food you bring','7층 라운지에서는 사 온 음식을 먹을 수 있다고 해요']],g:['Seated, about 15 minutes, fine in rain','15분쯤 앉아서 타고 비가 와도 괜찮아요'],t:'rain gma kids'}],
+['grandgreen','kita','see','osakast','park','Umekita Park, Grand Green','우메키타 공원 · 그랑그린','うめきた公園 グラングリーン大阪',
+ 'A new lawn park right beside the station, with cafés around it.','역 바로 옆에 새로 생긴 잔디 공원이에요. 둘레에 카페가 있어요.',
+ {h:'o',s:'llll',p:['Free','무료'],v:[['레코','AV2pX6Q5ZPA','stops here between meals','밥 먹는 사이에 들러요'],['here, Soiree','zRNc9Y5sj88','goes with family of six','여섯 식구가 함께 가요']],g:['Flat, with benches. Easy for kids and Grandma','평평하고 벤치가 있어 아이도 할머니도 편해요'],t:'gma kids'}],
+['tenjin','kita','see','tenma','arcade','Tenjinbashisuji arcade','덴진바시스지 상점가','天神橋筋商店街',
+ 'Japan’s longest covered shopping street, 2.6 km.','2.6km, 일본에서 가장 긴 지붕 있는 상점가예요.',
+ {r:1,h:'10-20',s:'uull',p:['Free','무료'],v:[['하이갱스','LNnqLeGk9es','a long walk with cheap snacks on the way','싼 간식을 먹으며 길게 걸어요']],g:['Covered and flat','지붕이 있고 평평해요'],w:['Family shops may still be closed on Jan 3 and 4','작은 가게는 3, 4일에 쉴 수 있어요'],t:'rain gma'}],
+['kidsplaza','kita','see','tenma','play','Kids Plaza Osaka','키즈플라자 오사카','キッズプラザ大阪',
+ 'Hands-on indoor museum, best for about 12 and under.','직접 만지고 노는 실내 체험관이에요. 12세 이하에 맞아요.',
+ {h:['?','10-16','?','?'],s:'ucuu',p:['¥1,500. Ages 6 to 15 ¥800, 3 to 5 ¥500','¥1,500. 6~15세 ¥800, 3~5세 ¥500'],g:['New Year games on Jan 4','1월 4일에 새해 놀이가 있어요'],w:['Only Jan 4 was checked','1월 4일만 확인했어요'],t:'rain kids'}],
+// KITA food
+['kiji','kita','eat','umeda','oko','Okonomiyaki Kiji','오코노미야키 키지 본점','お好み焼 きじ 本店 新梅田食道街',
+ 'Modanyaki, okonomiyaki with noodles inside, in a tiny shop under the tracks.','철길 아래 작은 가게의 모단야키(면을 넣은 오코노미야키)예요.',
+ {tb:[3.66,2256,'A270101/27000297'],h:['x','11:30-21','11:30-21','11:30-21'],s:'luul',v:[['미','vAF1s8iBeZk','names the modanyaki, and warns the shop is small','모단야키를 꼽고, 가게가 작다고 해요'],['あべちゃんのお酒チャンネル','bXRoL1M5mwE','waited about 40 minutes. “うまい”, and cheaper than Tokyo','40분쯤 기다렸고 “うまい”, 도쿄보다 싸대요']],q:['No bookings. Waits run about an hour','예약 불가. 한 시간쯤 기다려요'],p:['¥1,000 to ¥2,000','¥1,000~2,000'],g:['Tabelog top 100 for okonomiyaki, 2025','2025 타베로그 오코노미야키 백명점'],w:['23 seats. Closed Sundays. Bring cash','23석. 일요일 휴무. 현금을 챙기세요'],t:'kids'}],
+['hanadako','kita','eat','umeda','tako','Hanadako takoyaki','하나다코','はなだこ 新梅田食道街',
+ 'Takoyaki hidden under a mountain of green onion. Order the negi-mayo.','파를 산처럼 올린 타코야키예요. 네기마요를 시키세요.',
+ {tb:[3.49,3130,'A270101/27012248'],h:'10-22',s:'uull',v:[['멘스케','W-aa8hc0u4s','big pieces of octopus, and the longest line in the city','문어가 크고, 오사카에서 줄이 가장 길대요'],['또떠남','DK0XrbsnXUo','worth waiting for','기다려서 먹을 만하다고 해요'],['레코','AV2pX6Q5ZPA','good even after it cools','식어도 맛있다고 해요'],['하이갱스','WRps4eiJ7ZE','waited 30 minutes, and it was sold out at 21:00','30분 기다렸고, 21시에는 다 팔렸대요']],q:['No bookings, line up','예약 불가, 줄 서기'],p:['Under ¥1,000','¥1,000 이하'],w:['Standing only. Go before evening','서서 먹어요. 저녁이 되기 전에 가세요'],t:''}],
+['ikayaki','kita','eat','umeda','ika','Hanshin ikayaki','한신 명물 이카야키','阪神名物いか焼き 阪神梅田本店',
+ 'Chewy squid pancake from the department store basement. The deraban has egg.','백화점 지하의 쫀득한 오징어 부침이에요. 데라반은 달걀이 들어가요.',
+ {tb:[3.49,1293,'A270101/27105269'],h:['9:30-19','10-22','10-22','10-22'],s:'clll',v:[['미','vAF1s8iBeZk','says to order the deraban with egg','달걀 넣은 데라반을 시키라고 해요']],q:['Line moves fast','줄이 빨리 줄어요'],p:['Under ¥1,000, cards OK','¥1,000 이하, 카드 가능'],g:['Indoors, next to the station','역 옆 실내예요'],w:['Standing tables','서서 먹는 자리예요'],t:'rain kids'}],
+['isaribi','kita','eat','umeda','skew','Robatayaki Isaribi','로바타야키 이사리비','炉端焼き 漁火',
+ 'Seafood and skewers grilled in front of you and passed over on long paddles.','눈앞에서 구워 긴 주걱으로 건네주는 해산물과 꼬치예요.',
+ {tb:[3.47,328,'A270101/27006857'],h:'16-23',s:'llll',v:[['또떠남','DK0XrbsnXUo','strongly recommended','강력 추천'],['추성훈','XUZh3Yj5-gs','great value (the video has a whisky ad)','가성비가 좋대요 (위스키 광고 포함 영상)'],['매주 떠나는 호캉스','i4PXeLA7u2k','loud and smoky, hard with kids, book ahead','시끄럽고 연기가 나서 아이와는 힘들고, 예약하래요']],b:['Book on Hot Pepper','핫페퍼에서 예약'],p:['About ¥5,000, all you can eat and drink','무제한 코스 약 ¥5,000'],w:['Loud basement with stairs','지하이고 시끄러워요'],t:'book'}],
+['yukari','kita','eat','umeda','oko','Yukari, Sonezaki','유카리 소네자키 본점','お好み焼 ゆかり 曽根崎本店',
+ 'Okonomiyaki with enough seats for the whole family.','온 가족이 앉을 수 있는 오코노미야키집이에요.',
+ {tb:[3.48,1253,'A270101/27001885'],h:'11-23',s:'clll',v:[['귤티','rQwvWpK7XLc','SS tier for this chain','이 체인을 SS 등급으로 꼽아요'],['할명수','SbJqR-S25vs',0,0]],b:['Book online, 06-6311-0214','온라인 예약, 06-6311-0214'],p:['¥1,000 to ¥3,000','¥1,000~3,000'],g:['96 seats, children welcome','96석, 아이 환영'],t:'gma kids book'}],
+['toyotei','kita','eat','umeda','plate','Grill Capital Toyotei','그릴 캐피탈 동양정','グリルキャピタル東洋亭 阪急うめだ本店',
+ 'Hamburg steak in foil and a whole cold tomato, on 12F of Hankyu.','한큐 12층의 호일 함박스테이크와 통토마토예요.',
+ {tb:[3.43,379,'A270101/27068729'],h:['10:30-20','11-22','11-22','11-22'],s:'clll',v:[['매주 떠나는 호캉스','i4PXeLA7u2k','good with kids. Go at opening, 14:00 or 17:00','아이와 가기 좋대요. 오픈 때나 14시, 17시를 추천해요'],['어디가율','oylkuM70Ek4','waited an hour, rich sauce','한 시간 기다렸고 소스가 진하대요']],q:['Take a queue number online. About 1 hour','온라인 대기표. 한 시간쯤'],p:['¥1,500 to ¥4,000','¥1,500~4,000'],g:['Elevator and real chairs','엘리베이터와 의자석'],t:'rain gma kids'}],
+['unafuji','kita','eat','osakast','eel','Unafuji, Grand Green','우나후지 그랑그린','炭焼 うな富士 グラングリーン大阪',
+ 'Charcoal-grilled eel over rice, eaten three ways.','숯불에 구운 장어를 세 가지로 먹는 히츠마부시예요.',
+ {h:'11-23',s:'uull',v:[['here, Soiree','zRNc9Y5sj88','six family members booked a private room and loved the hitsumabushi','여섯 식구가 룸을 예약했고 히츠마부시가 아주 맛있었대요']],b:['Takes bookings, with private rooms','예약 가능, 개별 룸 있음'],p:['Hitsumabushi about ¥5,600','히츠마부시 약 ¥5,600'],g:['Quiet and roomy, 3F of the South Building','남관 3층, 조용하고 넓어요'],w:['It may close between lunch and dinner. Tabelog score not checked','점심과 저녁 사이에 쉴 수 있어요. 타베로그 점수는 확인 못 했어요'],t:'rain gma kids book'}],
+['izumo','kita','eat','osakast','eel','Izumo, LUCUA','이즈모 루쿠아점','うなぎ 串料理 いづも ルクア大阪',
+ 'Huge eel rice bowls for less than most eel shops.','다른 장어집보다 싸고 양이 아주 많은 장어덮밥이에요.',
+ {tb:[3.46,304,'A270101/27101583'],h:'11-23',s:'llll',v:[['민경장군','NL45YJBwDj8','enormous. Leftover rice becomes rice balls','양이 엄청나고, 남은 밥은 주먹밥으로 만들어 준대요']],b:['Book online','온라인 예약'],p:['¥3,000 to ¥4,000','¥3,000~4,000'],w:['Listing says school age and up','초등학생부터 입장이라고 적혀 있어요'],t:'rain gma book'}],
+['sashisuw','kita','eat','umeda','sushi','Sashisu, Whity Umeda','스시 사카바 사시스 우메다점','すし酒場 さしす ホワイティうめだ店',
+ 'Lively sushi bar with fatty tuna piled high.','참치를 듬뿍 올려 주는 활기찬 스시집이에요.',
+ {tb:[3.48,880,'A270101/27121470'],h:'11-22',s:'llll',v:[['레코','AV2pX6Q5ZPA','“so good”, at the KITTE Osaka branch','KITTE 오사카점이 정말 맛있었대요'],['민경장군','NL45YJBwDj8','“너무 맛있어”, at the Namba branch','난바점에서 “너무 맛있어”']],q:['No bookings. Go at opening','예약 불가. 오픈 때 가세요'],p:['¥1,000 to ¥3,000','¥1,000~3,000'],g:['Underground mall','지하상가예요'],w:['46 seats, long lines','46석, 줄이 길어요'],t:'rain'}],
+['gorichan','kita','eat','nkz','onigiri','Onigiri Gorichan','오니기리 고리짱 본점','おにぎり ごりちゃん 中崎町本店',
+ 'Big rice balls made to order, with soup.','주문하면 바로 쥐어 주는 큰 주먹밥과 국이에요.',
+ {tb:[3.48,334,'A270101/27135093'],h:['7-20:30','?','7-20:30','7-20:30'],s:'uull',v:[['하이갱스','LNnqLeGk9es','worth the line at 7:00','아침 7시에 줄 설 만하대요'],['또떠남','DK0XrbsnXUo','tries the version in broth','육수에 말아 먹는 것도 먹어 봐요']],q:['Line up','줄 서기'],p:['¥1,000 to ¥1,700','¥1,000~1,700'],w:['12 counter seats. Sources disagree on Mondays','카운터 12석. 월요일 영업은 정보가 엇갈려요'],t:''}],
+['motomura','kita','eat','osakast','katsu','Gyukatsu Motomura, LUCUA','규카츠 모토무라 루쿠아점','牛かつもと村 ルクア大阪店',
+ 'Beef cutlet you finish on a hot stone.','돌판에 직접 익혀 먹는 규카츠예요.',
+ {tb:[3.19,213,'A270101/27100613'],h:'11-23',s:'llll',v:[['대추남','6PwX-47P3k0','tasty, but a 1 to 2 hour line','맛있지만 1~2시간 줄'],['현주zip','mzlxS63DtF0','prefers Tomita in Namba','난바의 토미타가 더 낫대요']],q:['No bookings','예약 불가'],p:['¥1,500 to ¥4,000','¥1,500~4,000'],w:['Low score for the line. Tomita in Minami is the better one','줄에 비해 점수가 낮아요. 미나미의 토미타가 나아요'],t:'rain'}],
+['kio','kita','eat','umeda','ramen','Kio ramen','라멘 키오','九州らーめん亀王 梅田',
+ 'The tomato ramen Korean visitors line up for.','한국 여행자들이 줄 서는 토마토 라멘이에요.',
+ {h:'o',s:'uuuu',v:[['또떠남','DK0XrbsnXUo','picks the tomato ramen','토마토 라멘을 꼽아요'],['여행톡톡','iLnIhWDbbPQ','says to go right at 11:00','11시에 맞춰 가라고 해요'],['현주zip','mzlxS63DtF0','a line formed 30 minutes after opening','오픈 30분 뒤부터 줄이 생겼대요']],p:['About ¥1,000','약 ¥1,000'],w:['Score and hours not checked. Many branches, so open the map link','점수와 영업시간은 확인 못 했어요. 지점이 많으니 지도를 열어 보세요'],t:'kids'}],
+// KITA sweets
+['grenier','kita','sweet','umeda','mille','Grenier','그르니에 우메다','グルニエ 梅田',
+ 'Mille-feuille under a crackling burnt-sugar lid.','설탕을 태워 바삭하게 덮은 밀푀유예요.',
+ {tb:[3.55,352,'A270101/27130931'],h:'10-20',s:'uull',v:[['레코','AV2pX6Q5ZPA','strongly recommended, split one between two','강력 추천, 둘이 하나면 된대요'],['하이갱스','WRps4eiJ7ZE','incredibly delicious, not too sweet','아주 맛있고 많이 달지 않대요'],['빵튜브 뽀니','tjXhQcwqOQU','calls it the hottest shop','요즘 가장 핫한 가게래요']],q:['Line up. Can sell out','줄 서기. 다 팔릴 수 있어요'],p:['¥1,000 to ¥2,000','¥1,000~2,000'],w:['Takeout only, no seats','포장만, 자리 없음'],t:''}],
+['gokan','kita','sweet','osakast','cake','GOKAN PARLOIR','고칸 팔루아','五感 GOKAN PARLOIR グラングリーン大阪',
+ 'Fruit tarts and French toast beside the new park.','새 공원 옆의 과일 타르트와 프렌치토스트예요.',
+ {tb:[3.48,221,'A270101/27147985'],h:'11-20',s:'llll',v:[['here, Soiree','zRNc9Y5sj88','15 minute wait, peach tart and French toast','15분 기다렸고 복숭아 타르트와 프렌치토스트를 먹었대요']],q:['No bookings. Last order 19:00','예약 불가. 마지막 주문 19:00'],p:['¥1,000 to ¥3,000, cards OK','¥1,000~3,000, 카드 가능'],w:['20 seats','20석'],t:'rain gma'}],
+['harbs','kita','sweet','umeda','crepe','HARBS, Hankyu Sanbangai','하브스 한큐 산반가이점','ハーブス 阪急三番街店',
+ 'Big slices of fruit mille crepe.','과일이 가득한 큰 밀크레이프예요.',
+ {tb:[3.17,291,'A270101/27007997'],h:'11-19:30',s:'llll',v:[['하이갱스','WRps4eiJ7ZE','a must-visit, with a line about 15:00','꼭 가야 할 곳, 15시쯤 줄'],['빵튜브 뽀니','tjXhQcwqOQU','the best crepe cake of their life, at the Namba shop','난바점, 인생 크레이프 케이크래요'],['또떠남','DK0XrbsnXUo','picks the mille crepe too','여기도 밀크레이프를 꼽아요']],q:['No bookings','예약 불가'],p:['¥1,000 to ¥2,000, one drink each','¥1,000~2,000, 1인 1음료'],g:['43 seats, children welcome','43석, 아이 환영'],w:['Loved in videos, modest Tabelog score','영상 평은 좋은데 타베로그 점수는 보통이에요'],t:'rain gma kids'}],
+['hannoc','kita','sweet','nkz','mousse','hannoc','하녹','hannoc 中崎町',
+ 'Glossy little cakes by young pastry chefs.','젊은 파티시에들이 만드는 윤기 나는 작은 케이크예요.',
+ {tb:[3.62,995,'A270101/27121787'],h:['11-21','11-21','11-21','11-21'],s:'uull',v:[['スズヤ','DmHC358_1z8',0,0]],q:['No bookings, 06-4792-8069','예약 불가, 06-4792-8069'],p:['¥1,000 to ¥2,000, cards OK','¥1,000~2,000, 카드 가능'],g:['24 seats','24석'],t:'gma'}],
+['neel','kita','sweet','nkz','cake','neel café','neel 카페','neel 中崎町',
+ 'Cake and coffee in the retro alleys.','레트로 골목에 있는 케이크 카페예요.',
+ {tb:[3.51,282,'A270101/27135847'],h:'10-20:30',s:'uull',v:[['썬지','C35YOaLBiQo','not worth a trip for the food alone, but a lovely rest mid-walk','음식만 보고 갈 정도는 아니지만 산책 중 쉬기 좋대요'],['スズヤ','DmHC358_1z8',0,0]],p:['¥1,000 to ¥2,000','¥1,000~2,000'],t:'gma'}],
+['issindo','kita','sweet','umeda','daifuku','Isshindo fruit mochi','잇신도 과일 모찌','一心堂 阪急うめだ本店',
+ 'Whole fruit wrapped in soft mochi, in the Hankyu food hall.','한큐 식품관의 통과일 모찌예요.',
+ {h:['9:30-19','10-20','10-20','10-20'],s:'clll',v:[['또떠남','DK0XrbsnXUo','picks it at Hankyu','한큐에서 여기를 골라요']],q:['Takeout counter','포장 매대'],p:['Under ¥1,000 each','개당 ¥1,000 이하'],w:['Tabelog score not checked','타베로그 점수는 확인 못 했어요'],t:'rain kids'}],
+// ---------------- MINAMI sights
+['glico','minami','see','dtb','glico','Glico sign, Dotonbori canal','도톤보리 글리코 사인','グリコサイン 道頓堀',
+ 'The running man over the canal. Best after dark.','강 위의 달리는 글리코맨. 어두워진 뒤가 예뻐요.',
+ {h:'o',s:'llll',p:['Free','무료'],g:['Less crowded after 21:00','21시가 지나면 덜 붐벼요'],w:['Very crowded from 18:00 to 21:00','18~21시에는 아주 붐벼요'],t:'kids'}],
+['cruise','minami','see','dtb','boat','Tonbori River Cruise','톤보리 리버 크루즈','とんぼりリバークルーズ',
+ 'Twenty seated minutes along the neon canal.','네온 강을 따라 20분 앉아서 도는 배예요.',
+ {h:'11-21',s:'uull',p:['¥2,000','¥2,000'],b:['Buy at the pier or online, every 30 min','선착장이나 온라인 구매, 30분마다'],w:['No roof or heating. Web tickets cannot be refunded','지붕과 난방이 없어요. 웹 티켓은 환불이 안 돼요'],t:'kids book'}],
+['hozenji','minami','see','hzj','lantern','Hozenji lane','호젠지 요코초','法善寺横丁',
+ 'A stone alley with lanterns and a moss-covered statue you splash with water.','돌길과 등불, 물을 끼얹는 이끼 불상이 있는 골목이에요.',
+ {h:'o',s:'llll',p:['Free','무료'],g:['One minute from Dotonbori, much calmer','도톤보리에서 1분인데 훨씬 차분해요'],t:'gma'}],
+['yasaka','minami','see','daikoku','lion','Namba Yasaka Shrine','난바 야사카 신사','難波八阪神社',
+ 'A 12 m lion’s head with its mouth wide open.','입을 크게 벌린 12m 사자 머리 무대가 있어요.',
+ {h:'6-17',s:'llll',p:['Free','무료'],v:[['나뽕빵','A2RFWCnYxac',0,0]],g:['7 to 8 minutes on foot from Namba. Quick photo stop','난바에서 걸어서 7~8분. 잠깐 사진 찍기 좋아요'],w:['New Year prayers make it busier','새해 참배로 평소보다 붐벼요'],t:'gma kids'}],
+['kuromon','minami','see','krm','market','Kuromon Market','구로몬 시장','黒門市場',
+ 'Covered market with tuna, eel and grilled seafood to eat on the spot.','참치와 장어, 해산물 구이를 바로 먹는 지붕 있는 시장이에요.',
+ {r:1,h:'9-17',s:'uull',v:[['또떠남','DK0XrbsnXUo','the grandma’s eel rice','할머니 장어덮밥을 꼽아요'],['치하루','pJx6j8baBlY','the eel is salty alone, good with rice','장어만 먹으면 짜고 밥과 먹으면 좋대요']],p:['Mostly cash','대부분 현금'],w:['Tourist prices. Many stalls rest until Jan 4 or 5. Hard with a wheelchair','관광지 가격이에요. 4~5일까지 쉬는 가게가 많아요. 휠체어는 힘들어요'],t:'rain'}],
+['suji','minami','see','ssb','arcade','Shinsaibashisuji and Amemura','신사이바시스지 · 아메무라','心斎橋筋商店街',
+ 'A long covered shopping street, with street fashion one block west.','지붕 있는 긴 쇼핑 거리예요. 서쪽 한 블록은 스트리트 패션 동네예요.',
+ {r:1,h:'11-20',s:'llll',p:['Free','무료'],g:['Dry and flat in any weather','비가 와도 편하고 평평해요'],t:'rain gma'}],
+['denden','minami','see','ura','game','Den Den Town, Ota Road','덴덴타운 오타로드','日本橋 でんでんタウン オタロード',
+ 'Figures, gacha machines, games and second-hand finds.','피규어, 가챠, 게임, 중고 굿즈 거리예요.',
+ {r:1,h:'11-20',s:'llll',v:[['브랜드 찍먹 연구소','Ws9bA_kuuBI','figures from ¥990 at Surugaya','스루가야에서 피규어가 ¥990부터']],w:['Some floors are adults only. Check the signs','성인 전용 층이 있으니 표시를 확인하세요'],t:'kids'}],
+['parks','minami','see','namba','shop','Namba Parks','난바 파크스','なんばパークス',
+ 'A mall built like a canyon, with a roof garden and winter lights.','협곡처럼 지은 쇼핑몰이에요. 옥상 정원과 겨울 조명이 있어요.',
+ {h:'11-21',s:'clll',v:[['OkkiTV','wf-KnO0jlvw','huge Daiso, fish set meals on 6F from ¥1,628, lights until Feb 14','초대형 다이소, 6층 생선 정식 ¥1,628부터, 조명은 2월 14일까지']],g:['Joined to Nankai Namba Station. Restaurants on 6F','난카이 난바역과 이어져요. 6층에 식당가가 있어요'],t:'rain gma kids'}],
+// MINAMI food
+['tomita','minami','eat','namba','katsu','Gyukatsu Tomita','규카츠 토미타','牛かつ 冨田',
+ 'Gyukatsu so tender you barely sear it.','살짝만 구워도 될 만큼 부드러운 규카츠예요.',
+ {tb:[3.46,199,'A270202/27096938'],h:'11-21',s:'uull',v:[['또떠남','DK0XrbsnXUo','the most memorable gyukatsu in Osaka','오사카에서 가장 기억에 남는 규카츠래요'],['현주zip','mzlxS63DtF0','goes back every trip','갈 때마다 간대요'],['귤티','rQwvWpK7XLc','SSS tier','SSS 등급']],q:['No bookings. About 30 minutes','예약 불가. 30분쯤'],p:['¥1,500 to ¥4,000, cash only','¥1,500~4,000, 현금만'],g:['The best-backed gyukatsu in the city','근거가 가장 탄탄한 규카츠집이에요'],t:''}],
+['wanomiya','minami','eat','dtb','nigiri','Kobe Beef Wanomiya','고베규 와노미야','神戸牛 和ノ宮 道頓堀',
+ 'Kobe beef sushi, seared on top.','겉만 살짝 구운 고베규 스시예요.',
+ {tb:[3.13,23,null],h:'11-22',s:'uull',q:['Call 06-6212-2933','전화 06-6212-2933'],p:['Set of 3 pieces ¥3,740','3점 세트 ¥3,740'],w:['Only 23 Tabelog reviews, so the score says little','타베로그 후기가 23개뿐이라 점수를 믿기 어려워요'],t:'book'}],
+['mizuno','minami','eat','dtb','oko','Mizuno','미즈노','美津の',
+ 'Yam-batter okonomiyaki with no flour, grilled in front of you.','밀가루 없이 마로 부치는 야마이모야키예요. 눈앞에서 구워 줘요.',
+ {tb:[3.55,1789,'A270202/27001278'],h:'11-22',s:'ccll',v:[['미','vAF1s8iBeZk','picks the yam one','야마이모야키를 꼽아요'],['셀프왕','wlF38KKyd4A','good, but skip it if over 10 are waiting','맛있지만 10명 넘게 서 있으면 넘기래요'],['매주 떠나는 호캉스','i4PXeLA7u2k','ordinary if you expect Michelin','미슐랭을 기대하면 평범하대요']],q:['No bookings, expect a line','예약 불가, 줄 있음'],p:['¥500 to ¥1,500','¥500~1,500'],w:['38 seats','38석'],t:'kids'}],
+['fukutaro','minami','eat','ura','oko','Fukutaro','후쿠타로 본점','福太郎 本店 千日前',
+ 'Negiyaki, a thin pancake packed with green onion and beef tendon.','파와 스지를 가득 넣어 얇게 부친 네기야키예요.',
+ {tb:[3.70,2903,'A270202/27002665'],h:['12-23:30','17-23:30','17-23:30','17-23:30'],s:'uull',v:[['Ryoko Eito','WcD7zE_t7xA',0,0]],q:['No bookings, 06-6634-2951','예약 불가, 06-6634-2951'],p:['¥1,000 to ¥3,000, cards OK','¥1,000~3,000, 카드 가능'],g:['76 seats, some on tatami. Highest okonomiyaki score in Minami','76석, 다다미석 있음. 미나미 오코노미야키 중 점수가 가장 높아요'],w:['Evenings only on weekdays','평일은 저녁만 열어요'],t:'kids'}],
+['ajinoya','minami','eat','dtb','oko','Ajinoya','아지노야 본점','味乃家 本店',
+ 'Fluffy okonomiyaki, full of cabbage.','양배추가 가득한 폭신한 오코노미야키예요.',
+ {tb:[3.58,1836,'A270202/27001439'],h:['11-18','x','11-22','11-22'],s:'clll',b:['Takes bookings','예약 가능'],p:['¥1,500 to ¥3,000, cash or PayPay','¥1,500~3,000, 현금 또는 페이페이'],g:['50 seats','50석'],w:['Short hours on Jan 3. Closed Mondays','3일은 단축 영업. 월요일 휴무'],t:'kids book'}],
+['imai','minami','eat','dtb','udon','Dotonbori Imai','도톤보리 이마이','道頓堀 今井 本店',
+ 'Gentle kitsune udon in clear broth, a Dotonbori classic.','맑은 국물의 유부우동, 도톤보리의 오래된 맛이에요.',
+ {tb:[3.58,2453,'A270202/27001289'],h:['11:30-21:30','11:30-21:30','11:30-21:30','x'],s:'clll',v:[['気ままにグルメ道','6kg_ygse1EI',0,0]],b:['Courses only, by phone the day before: 06-6211-0319','코스만 전날까지 전화 예약: 06-6211-0319'],q:['Walk-ins take a number at the door','입구에서 번호표'],p:['¥1,000 to ¥2,500, cards OK','¥1,000~2,500, 카드 가능'],g:['138 seats and an elevator','138석, 엘리베이터 있음'],w:['Closed Wednesdays','수요일 휴무'],t:'gma kids'}],
+['chitoseniku','minami','eat','ura','nikusui','Chitose niku-sui','치토세 니쿠스이 본점','千とせ 本店 難波千日前',
+ 'Beef and egg in udon broth, without the udon. Comedians made it famous.','우동 국물에 소고기와 달걀만 넣은 국이에요. 코미디언들이 유행시켰어요.',
+ {tb:[3.72,2354,'A270202/27002763'],h:['10:30-14:30','10:30-14:30','x','10:30-14:30'],s:'uull',v:[['ぶらぶらBurabura','pqWi9ieAR1k',0,0]],q:['No bookings. The second shop is in the NGK theater, 1F','예약 불가. NGK 극장 1층에 분점이 있어요'],p:['About ¥1,000, cash','약 ¥1,000, 현금'],g:['Light and warm, good for a cold morning','담백하고 따뜻해서 추운 아침에 좋아요'],w:['18 seats. Closed Tuesdays and Fridays. Can sell out','18석. 화, 금 휴무. 다 팔리면 끝나요'],t:'gma'}],
+['daruma','minami','eat','dtb','skew','Kushikatsu Daruma, Dotonbori','쿠시카츠 다루마 도톤보리점','元祖串かつ だるま 道頓堀店',
+ 'Thin crisp skewers. No double dipping!','얇고 바삭한 꼬치튀김이에요. 소스는 한 번만!',
+ {tb:[3.38,440,'A270202/27121895'],h:'11-22:30',s:'llll',v:[['플위키','b36RuwJP7oA','goes back on every trip','갈 때마다 간대요']],q:['No bookings over New Year','새해 기간 예약 불가'],p:['¥2,000 to ¥3,000','¥2,000~3,000'],g:['140 seats, the largest Daruma','140석'],t:'kids'}],
+['meijiken','minami','eat','ssb','ome','Meijiken','메이지켄','明治軒 心斎橋',
+ 'Old-school omurice, with beef skewers on the side.','옛날식 오므라이스와 쿠시카츠 세트예요.',
+ {tb:[3.49,1768,'A270201/27001834'],h:['11-15,17-20','11-15','11-15,17-20','x'],s:'uull',v:[['머리싸','qhAYCbf0274','classic omurice with a big local line','현지인 줄이 긴 정통 오므라이스래요']],q:['No bookings, 06-6271-6761','예약 불가, 06-6271-6761'],p:['¥1,000 to ¥2,000, cash or PayPay','¥1,000~2,000, 현금 또는 페이페이'],g:['110 seats and high chairs','110석, 아기 의자'],w:['Closed Wednesdays, lunch only on Mondays','수요일 휴무, 월요일은 점심만'],t:'gma kids'}],
+['hokkyokusei','minami','eat','ssb','ome','Hokkyokusei','북극성 신사이바시 본점','北極星 心斎橋本店',
+ 'The shop known for inventing omurice, in an old tatami house.','오므라이스의 원조로 알려진 집이에요. 다다미가 깔린 옛집이에요.',
+ {tb:[3.46,1470,'A270202/27001274'],h:'11:30-21:30',s:'uull',q:['No bookings','예약 불가'],p:['¥1,000 to ¥2,500','¥1,000~2,500'],w:['You sit on the floor. Hard for Grandma','바닥에 앉아요. 할머니는 힘들어요'],t:'kids'}],
+['sashisu','minami','eat','namba','sushi','Sashisu, Namba Walk','스시 사카바 사시스 난바점','すし酒場 さしす なんばウォーク',
+ 'Lively sushi bar with fatty tuna piled high.','참치를 듬뿍 올려 주는 활기찬 스시집이에요.',
+ {tb:[3.39,397,'A270202/27130472'],h:'11-22',s:'llll',v:[['민경장군','NL45YJBwDj8','“너무 맛있어”','“너무 맛있어”'],['할명수','SbJqR-S25vs',0,0]],q:['No bookings. Waits can reach 2 hours, so go at opening','예약 불가. 2시간까지 기다리니 오픈 때 가세요'],p:['¥1,500 to ¥4,000','¥1,500~4,000'],g:['Underground, 50 seats','지하상가, 50석'],t:'rain'}],
+['tsurutontan','minami','eat','dtb','udon','Tsurutontan Soemoncho','츠루동탄 소에몬초','つるとんたん 宗右衛門町',
+ 'Udon in bowls bigger than your head, open late.','얼굴보다 큰 그릇에 나오는 우동, 늦게까지 열어요.',
+ {tb:[3.39,1030,'A270202/27000374'],h:'o',s:'uccl',v:[['오키도키오사카','3kip_OSMHRY','great udon, always a line','우동이 맛있고 늘 줄이 있대요'],['머리싸','qhAYCbf0274','ordinary noodles, big bowls','면은 평범하고 그릇이 크대요']],b:['06-6211-0021','06-6211-0021'],p:['¥1,500 to ¥4,000','¥1,500~4,000'],g:['Private rooms for the whole family','온 가족이 들어가는 룸이 있어요'],t:'gma kids book'}],
+['kurogin','minami','eat','krm','maguro','Maguroya Kurogin','마구로야 쿠로긴','まぐろ屋 黒銀 黒門市場',
+ 'Bluefin tuna bowls inside Kuromon Market.','구로몬 시장 안의 참다랑어 덮밥이에요.',
+ {tb:[3.43,139,'A270202/27025397'],h:'9-17',s:'uuuu',v:[['픽필름','irwWEdrqhos','goes every trip, not cheap','갈 때마다 가지만 싸지 않대요']],p:['¥1,500 to ¥4,000','¥1,500~4,000'],q:['No bookings','예약 불가'],w:['6 seats','6석'],t:'rain'}],
+['gotengo','minami','eat','dtb','suki','Gotengo','고텐고 도톤보리','和牛 焼肉 すき焼き 五天五 道頓堀',
+ 'Wagyu sukiyaki at table seats.','의자에 앉아 먹는 와규 스키야키예요.',
+ {tb:[3.58,151,'A270202/27151062'],h:'12-23',s:'uull',b:['TableCheck or 06-6226-8374','TableCheck 또는 06-6226-8374'],p:['¥6,000 to ¥8,000','¥6,000~8,000'],w:['4th floor. Ask about the elevator','4층이에요. 엘리베이터를 물어보세요'],t:'gma book'}],
+['wanaka','minami','eat','ura','tako','Takoyaki Wanaka','타코야키 와나카 본점','たこ焼道楽 わなか 千日前本店',
+ 'Crisp outside and soft inside, off a copper plate.','구리 철판에 구워 겉은 바삭, 속은 부드러워요.',
+ {tb:[3.49,3313,'A270202/27002320'],h:['9:30-21','10-21','10-21','10-21'],s:'clll',v:[['멘스케','FAZyXueHIfw','go for the kettle salt, though some days it is salty','가마솥 소금맛 추천, 날에 따라 짤 때도 있대요'],['미','vAF1s8iBeZk','likes the copper plate crust','구리 철판의 바삭함을 좋아해요'],['매주 떠나는 호캉스','i4PXeLA7u2k','less crowded here than Dotonbori','도톤보리보다 덜 붐빈대요']],q:['Line up','줄 서기'],p:['Under ¥1,000, cash','¥1,000 이하, 현금'],g:['80 seats over two floors','2층까지 80석'],t:'kids'}],
+['kogaryu','minami','eat','ssb','tako','Koga-ryu takoyaki','코가류 본점','甲賀流 本店 アメリカ村',
+ 'The shop that started the mayo zigzag, in Amemura since 1974.','마요네즈를 그물처럼 뿌리는 방식을 시작한 집이에요. 1974년부터 아메무라에 있어요.',
+ {tb:[3.48,1538,'A270201/27001436'],h:'10:30-20:30',s:'uull',v:[['멘스케','FAZyXueHIfw','soft and chewy. Get sauce-mayo, or green onion with ponzu','부드럽고 쫀득하대요. 소스마요나 네기폰즈 추천']],q:['No bookings','예약 불가'],p:['Under ¥1,000, cash or PayPay','¥1,000 이하, 현금 또는 페이페이'],g:['20 seats','20석'],t:'kids'}],
+['akaoni','minami','eat','ura','tako','Dotonbori Akaoni','도톤보리 아카오니','道頓堀 赤鬼 たこ焼き 千日前',
+ 'Cooked after you order, soft enough to melt. Half-and-half plates.','주문하면 굽기 시작하는, 입에서 녹는 타코야키예요. 반반 메뉴가 있어요.',
+ {h:'11-22',s:'uuuu',v:[['멘스케','FAZyXueHIfw','less known than the others, and one they were very happy with','덜 알려졌지만 꽤 만족했대요']],q:['No bookings','예약 불가'],p:['Under ¥1,000, cash','¥1,000 이하, 현금'],w:['3 stools. Irregular days off. Score not checked','의자 3개. 쉬는 날이 불규칙해요. 점수는 확인 못 했어요'],t:''}],
+['acchichi','minami','eat','dtb','tako','Acchichi Honpo','앗치치 혼포','あっちち本舗 道頓堀',
+ 'Gooey takoyaki by the canal until 2:00.','강가에서 새벽 2시까지 하는 타코야키예요.',
+ {tb:[3.49,842,'A270202/27051667'],h:'9-26',s:'uull',v:[['나뽕빵','A2RFWCnYxac',0,0]],p:['Under ¥1,000','¥1,000 이하'],g:['The late-night choice','밤늦게 먹기 좋아요'],t:'kids'}],
+['horai','minami','eat','namba','dim','551 Horai main shop','551 호라이 본점','551蓬莱 本店',
+ 'Steaming pork buns. The char siu bun is only here and at Hanshin.','김이 나는 돼지고기 만두예요. 차슈만은 본점과 한신에만 있어요.',
+ {tb:[3.48,1996,'A270202/27001312'],h:'10-21:30',s:'cccl',v:[['미','vAF1s8iBeZk','two buns for about ¥500','두 개에 약 ¥500']],q:['Counter line. Restaurant upstairs 11:00 to 22:00','포장 줄. 위층 식당은 11:00~22:00'],p:['Under ¥1,000','¥1,000 이하'],g:['Also in Tennoji Station and the department stores','덴노지역과 백화점에도 있어요'],t:'kids gma'}],
+['ryotaro','minami','eat','ssb','yaki','Yakiniku Okini Ryotaro','야키니쿠 오키니 료타로','焼肉 おーきに良太郎',
+ 'Backstreet yakiniku with big portions, until 4:00.','양이 많은 뒷골목 야키니쿠, 새벽 4시까지예요.',
+ {tb:[3.32,54,'A270106/27142658'],h:'17-28',s:'ccll',v:[['역맛살','1WAK1jKmWT4','about 1.5 times the usual portion, good value','보통의 1.5배 양, 가성비가 좋대요']],b:['Online or 06-6224-0280','온라인 또는 06-6224-0280'],p:['¥5,000 to ¥8,000','¥5,000~8,000'],w:['54 reviews so far','후기는 아직 54개예요'],t:'kids book'}],
+// MINAMI sweets
+['alcyon','minami','sweet','hzj','crepe','Crêperie Alcyon','크레프리 알시온','クレープリー・アルション 法善寺',
+ 'French crêpes in an old house near Hozenji.','호젠지 옆 옛집에서 먹는 프랑스식 크레이프예요.',
+ {tb:[3.72,2381,'A270202/27003897'],h:'11:30-21:30',s:'ucll',v:[['気ままにグルメ道','5QA6BS_1OnQ',0,0],['全方位グルメ','b_JZ0MiwrOo',0,0]],q:['Walk in. Last order 20:30','그냥 가면 돼요. 마지막 주문 20:30'],p:['¥1,000 to ¥3,000','¥1,000~3,000'],g:['50 seats. Highest dessert score here with seats','50석. 앉아서 먹는 디저트 중 점수가 가장 높아요'],t:'gma kids'}],
+['meoto','minami','sweet','hzj','zen','Meoto Zenzai','메오토 젠자이','夫婦善哉 法善寺',
+ 'Warm red bean soup, served in two small bowls.','두 그릇에 나눠 주는 따뜻한 단팥죽이에요.',
+ {tb:[3.58,435,'A270202/27015375'],h:'10-22',s:'uull',v:[['머리싸','qhAYCbf0274','gentle, not too sweet, with chewy rice balls','많이 달지 않고 경단이 쫄깃하대요']],q:['No bookings','예약 불가'],p:['Under ¥1,000','¥1,000 이하'],g:['Warm and quiet, good for Grandma','따뜻하고 조용해서 할머니께 좋아요'],w:['18 seats','18석'],t:'gma'}],
+['rikuro','minami','sweet','namba','cheese','Rikuro Ojisan','리쿠로 오지상 본점','りくろーおじさんの店 なんば本店',
+ 'Soft, wobbly cheesecake, stamped and rung out of the oven all day.','하루 종일 종을 울리며 구워 내는 말랑한 치즈케이크예요.',
+ {tb:[3.52,1548,'A270202/27002336'],h:'o',s:'llll',v:[['소록','g29EXikZ5y0','long line, very soft and tasty','줄은 길지만 아주 부드럽고 맛있대요'],['미','vAF1s8iBeZk','a must in Minami','미나미에서 꼭 먹을 것으로 꼽아요']],q:['Line up','줄 서기'],p:['About ¥1,000 for a whole cake','한 판 약 ¥1,000'],w:['The café upstairs opens again on Jan 4','위층 카페는 1월 4일에 다시 열어요'],t:'kids gma'}],
+['gyokuseiya','minami','sweet','ura','dango','Gyokuseiya ohagi','교쿠세이야 오하기','玉製家',
+ 'Just-made ohagi, rice cakes in sweet bean paste. They are still warm.','갓 만들어 아직 따뜻한 팥 오하기예요.',
+ {tb:[3.76,1323,'A270202/27001576'],h:['x','14-17','14-17','x'],s:'luul',q:['Opens 14:00 and closes when sold out. Line up early','14시에 열고 다 팔리면 닫아요. 일찍 줄 서세요'],p:['¥1,000 to ¥2,000, cash','¥1,000~2,000, 현금'],g:['The highest score among these sweets','디저트 중 점수가 가장 높아요'],w:['Takeout. Closed Sun, Wed, Thu and holidays. Eat the same day','포장만. 일, 수, 목, 공휴일 휴무. 그날 먹어야 해요'],t:''}],
+['pal','minami','sweet','ssb','parfait','Parfaiteria PaL','파르페테리아 팔','パフェテリア パル',
+ 'Parfaits like small sculptures, for after dinner.','조각 작품 같은 파르페예요. 저녁 먹고 가기 좋아요.',
+ {tb:[3.53,486,'A270201/27123016'],h:['15-24','17-24','17-24','17-24'],s:'uull',b:['Online or 06-6210-3889','온라인 또는 06-6210-3889'],p:['¥2,000 to ¥3,000','¥2,000~3,000'],g:['48 seats, open late','48석, 늦게까지 영업'],t:'book'}],
+['hokkyoku','minami','sweet','namba','ice','Hokkyoku ice candy','북극 아이스캔디','北極 アイスキャンデー 難波',
+ 'Milk and red bean ice bars, made here since 1945.','1945년부터 만든 우유맛, 팥맛 아이스바예요.',
+ {tb:[3.62,589,'A270202/27002810'],h:'10:30-20',s:'uull',q:['Takeout counter','포장 매대'],p:['Under ¥1,000','¥1,000 이하'],t:'kids'}],
+['amato','minami','sweet','namba','dango','Amato Maeda, Namba Walk','아마토 마에다','甘党まえだ なんばウォーク',
+ 'Grilled dango and warm red bean soup underground.','지하상가의 구운 당고와 따뜻한 단팥죽이에요.',
+ {tb:[3.34,285,'A270202/27037228'],h:'10-22',s:'llll',v:[['오사카아줌마','BS81Yvs8MjE','memorable, good on a rainy day','기억에 남고 비 오는 날 좋대요']],p:['¥1,000 to ¥2,000','¥1,000~2,000'],t:'rain gma kids'}],
+['kiyasu','minami','sweet','namba','dango','Kiyasu Sohonpo','기야스 총본점','喜八洲総本舗 髙島屋大阪店',
+ 'Dango grilled and dipped in sweet soy, in the Takashimaya basement.','다카시마야 지하의 달콤한 간장 당고예요.',
+ {tb:[3.15,146,'A270202/27056338'],h:['9:30-20','10-20','10-20','10-20'],s:'clll',v:[['하이갱스','WRps4eiJ7ZE','best dango in Osaka, at the Juso shop','주소 본점 기준 오사카 최고의 당고래요']],q:['Line up','줄 서기'],p:['Under ¥1,000','¥1,000 이하'],t:'rain'}],
+['mitoya','minami','sweet','krm','daifuku','Mitoya fruit mochi','미토야 과일 모찌','黒門 三都屋',
+ 'Soft mochi around whole fruit, inside Kuromon Market.','구로몬 시장 안의 통과일 모찌예요.',
+ {h:['x','x','9:30-18','9:30-18'],s:'ccll',v:[['오사카아줌마','BS81Yvs8MjE','“정말 맛있어요”, and not expensive','“정말 맛있어요”, 비싸지도 않대요'],['소록','g29EXikZ5y0','“진짜 맛있어요”','“진짜 맛있어요”']],p:['Under ¥1,000 each','개당 ¥1,000 이하'],w:['Opens again on Jan 5','1월 5일에 다시 열어요'],t:'rain kids'}],
+// ---------------- TENNOJI sights
+['tsutenkaku','tennoji','see','ssk','tower','Tsutenkaku tower','츠텐카쿠','通天閣',
+ 'The neon tower over Shinsekai, with an outdoor deck and a slide down.','신세카이의 네온 탑이에요. 야외 전망대와 미끄럼틀이 있어요.',
+ {h:['9-21:45','9-22','9-22','9-22'],s:'clll',p:['¥1,500, ages 5 to 14 ¥800. Slider ¥1,100, ages 7 to 14 ¥600','¥1,500, 5~14세 ¥800. 슬라이더 ¥1,100, 7~14세 ¥600'],v:[['세하우스','_5GZAbOflTU','the outdoor deck beats looking through glass','유리 너머보다 야외 전망대가 훨씬 좋대요']],b:['Timed booking online is recommended','온라인 시간 예약을 권해요'],w:['Special prices through Jan 3. Slider is not for age 6 and under, 66 and over, or under 120 cm','3일까지 특별 요금. 슬라이더는 6세 이하, 66세 이상, 키 120cm 미만은 못 타요'],t:'kids book'}],
+['janjan','tennoji','see','ssk','arcade','Shinsekai and Janjan Yokocho','신세카이 · 잔잔요코초','ジャンジャン横丁 新世界',
+ 'Retro signs, shooting games and a narrow covered food lane.','옛날 간판과 사격 게임, 좁은 먹자골목이 있어요.',
+ {h:'o',s:'llll',p:['Free','무료'],v:[['세하우스','_5GZAbOflTU','fewer people than Dotonbori, more local','도톤보리보다 사람이 적고 현지 느낌이래요'],['또떠남','DK0XrbsnXUo','go at night for the neon','네온 보러 밤에 가래요']],g:['Flat and short','짧고 평평해요'],t:'rain gma kids'}],
+['harukas','tennoji','see','abn','harukas','Abeno Harukas 300','아베노 하루카스 300','あべのハルカス ハルカス300 展望台',
+ 'The city from 300 m, indoors, with a garden floor.','300m 높이 실내 전망대예요. 야외 정원 층도 있어요.',
+ {h:'9-22',s:'clll',p:['About ¥2,000. Elementary ¥700, preschool ¥500','약 ¥2,000. 초등 ¥700, 유아 ¥500'],v:[['메켓TV','4Hq5u0EPtl4','the 58F café garden is open to the sky','58층 카페는 천장이 뚫려 시원하대요'],['치하루','pJx6j8baBlY','best from about 18:00, into the night','18시쯤부터 밤까지가 가장 좋대요']],g:['Elevators all the way, warm and roomy','끝까지 엘리베이터, 따뜻하고 넓어요'],w:['Sunset in early January is about 17:00','1월 초 일몰은 17시쯤이에요'],t:'rain gma kids'}],
+['park','tennoji','see','ten','park','Tennoji Park and Tenshiba','덴노지 공원 · 텐시바','天王寺公園 てんしば',
+ 'A wide lawn with cafés between the station and the zoo.','역과 동물원 사이 넓은 잔디밭과 카페예요.',
+ {h:'7-22',s:'clll',p:['Free. Keitakuen garden has a small fee','무료. 게이타쿠엔 정원은 입장료가 조금 있어요'],v:[['또떠남','DK0XrbsnXUo','Harukas photo from Keitakuen garden','게이타쿠엔에서 하루카스 사진을 찍어요']],g:['Flat, toilets and seats close by','평평하고 화장실과 앉을 곳이 가까워요'],t:'gma kids'}],
+['qsmall','tennoji','see','abn','shop','Abeno Q’s Mall','아베노 큐즈몰','あべのキューズモール',
+ 'Big family mall with character shops and crane games.','캐릭터 가게와 인형뽑기가 많은 큰 쇼핑몰이에요.',
+ {h:'10-21',s:'llll',v:[['메켓TV','4Hq5u0EPtl4','Disney Store, a One Piece shop and a crane game floor (2023 visit)','디즈니 스토어, 원피스 매장, 인형뽑기 (2023년 방문)']],g:['Across from Harukas, good for a rest','하루카스 건너편, 쉬어 가기 좋아요'],t:'rain gma kids'}],
+['zoo','tennoji','see','ten','zoo','Tennoji Zoo','덴노지 동물원','天王寺動物園',
+ 'An old city zoo between the park and Shinsekai.','공원과 신세카이 사이의 오래된 시립 동물원이에요.',
+ {h:['9:30-17','x','9:30-17','9:30-17'],s:'clll',p:['¥800. Elementary and junior high ¥200','¥800. 초중생 ¥200'],g:['Walk through it from Tennoji to Shinsekai','덴노지에서 신세카이까지 지나가며 볼 수 있어요'],w:['Closed Mondays, so closed Jan 4. Last entry 16:00','월요일 휴무라 1월 4일은 닫아요. 마지막 입장 16:00'],t:'kids'}],
+['shitennoji','tennoji','see','ten','temple','Shitennoji temple','시텐노지','四天王寺',
+ 'A temple founded in 593, with a five-story pagoda.','593년에 세운 절과 오층탑이에요.',
+ {h:'8:30-16',s:'llll',p:['Grounds free. Inner area ¥500, kids free','경내 무료. 안쪽 ¥500, 초중생 무료'],v:[['또떠남','DK0XrbsnXUo','in the Tennoji walk','덴노지 산책 코스에 넣어요']],g:['Quiet and open','조용하고 넓어요'],w:['12 minutes on foot from Tennoji Station','덴노지역에서 걸어서 12분쯤'],t:'gma'}],
+['spaworld','tennoji','see','ssk','spa','Spa World','스파월드','スパワールド 世界の大温泉',
+ 'Hot springs by country and an indoor pool.','나라별 온천과 실내 수영장이에요.',
+ {h:['10-24','10-24','10-24','10-24'],s:'clll',g:['Open late, warm and indoors. Pool 10:00 to 22:00 on Jan 3','늦게까지 하는 따뜻한 실내예요. 3일 수영장 10~22시'],w:['No tattoos, even covered','문신은 가려도 입장이 안 돼요'],t:'rain kids'}],
+// TENNOJI food
+['yaekatsu','tennoji','eat','ssk','skew','Yaekatsu','야에카츠','八重勝 新世界',
+ 'The Janjan lane skewer counter locals line up for.','잔잔요코초에서 현지인이 줄 서는 쿠시카츠집이에요.',
+ {tb:[3.49,2117,'A270206/27000443'],h:'10:30-20:30',s:'uull',v:[['완행록','F3nobxkIv8Y',0,0]],q:['No bookings, 06-6643-6332. About 15 minutes at 19:10 in one review','예약 불가, 06-6643-6332. 19:10에 15분쯤 기다렸다는 후기가 있어요'],p:['¥1,000 to ¥2,000, cash','¥1,000~2,000, 현금'],g:['Kids OK, no smoking','아이 가능, 금연'],w:['Counter only. May stop taking people early','카운터석만 있어요. 일찍 마감할 수 있어요'],t:'kids'}],
+['ittoku','tennoji','eat','ssk','skew','Ittoku main shop','잇토쿠 총본점','新世界串カツ いっとく 総本店',
+ 'Skewers with room for everyone, and a Korean menu.','온 가족이 앉을 수 있고 한국어 메뉴가 있는 쿠시카츠집이에요.',
+ {tb:[3.08,69,'A270206/27135095'],h:'11-24',s:'uull',v:[['세하우스','_5GZAbOflTU','crisp and not greasy, orders by QR, seats on 3F','바삭하고 느끼하지 않대요. QR 주문, 3층 자리'],['나뽕빵','A2RFWCnYxac',0,0]],b:['Online or 050-5597-2274','온라인 또는 050-5597-2274'],p:['¥2,000 to ¥4,000, cards OK','¥2,000~4,000, 카드 가능'],g:['130 seats, children welcome','130석, 아이 환영'],w:['Low score from few reviews','후기가 적고 점수는 낮아요'],t:'kids book'}],
+['omiya','tennoji','eat','ssk','skew','Omiya main shop','오미야 본점','近江屋 本店 新世界',
+ 'Thick, puffy batter, closer to a corn dog. Open 77 years.','핫도그처럼 두툼하고 폭신한 튀김옷, 77년 된 집이에요.',
+ {tb:[3.48,415,'A270206/27005050'],h:['12-19:50','12-14,16-19:50','12-14,16-19:50','12-14,16-19:50'],s:'uull',v:[['하이갱스','WRps4eiJ7ZE','thick batter like a hot dog','핫도그 같은 두툼한 튀김옷이래요'],['ゆっくり大阪探検隊','70LRbU04-PY','says locals pick it over the Daruma line','현지인은 다루마 줄 대신 여기로 간대요']],q:['No bookings, 06-6641-7412','예약 불가, 06-6641-7412'],p:['¥1,000 to ¥2,000, cash','¥1,000~2,000, 현금'],g:['41 seats','41석'],t:'kids'}],
+['darumas','tennoji','eat','ssk','skew','Daruma, the original shop','다루마 신세카이 총본점','元祖串かつ だるま 新世界総本店',
+ 'Where Daruma began in 1929.','1929년에 다루마가 시작된 가게예요.',
+ {tb:[3.48,1283,'A270206/27004260'],h:['10:30-22:30','11-22:30','11-22:30','11-22:30'],s:'ccll',v:[['미','vAF1s8iBeZk','sends people to the Shinsekai shop','신세카이점을 추천해요']],q:['No bookings, 06-6645-7056','예약 불가, 06-6645-7056'],p:['¥2,000 to ¥3,000, cash','¥2,000~3,000, 현금'],w:['12 seats. The bigger Daruma is a minute away by the tower','12석. 탑 옆에 더 큰 지점이 있어요'],t:''}],
+['chitose','tennoji','eat','ssk','oko','Okonomiyaki Chitose','오코노미야키 치토세','お好み焼 千とせ 太子 西成',
+ 'Slow, soft modanyaki from a 60-year-old shop.','60년 넘은 집에서 천천히 굽는 부드러운 모단야키예요.',
+ {tb:[3.65,398,'A270206/27019100'],h:['11:30-14:30,17-20','11:30-14:30,17-20','x','x'],s:'uull',v:[['픽필름','irwWEdrqhos','recommends the modanyaki, expect a wait','모단야키 추천, 기다릴 각오를 하래요']],q:['No bookings, 06-6631-6002','예약 불가, 06-6631-6002'],p:['¥1,000 to ¥2,000','¥1,000~2,000'],g:['Best okonomiyaki score in the south','남쪽 오코노미야키 중 점수가 가장 높아요'],w:['12 seats. Closed Tuesdays and Wednesdays','12석. 화, 수 휴무'],t:''}],
+['kasuudon','tennoji','eat','ssk','udon','Ebisuya kasu udon','에비스야 카스우동','新世界かすうどん 恵美須屋 本店',
+ 'Udon with crisp beef cracklings that melt into the broth.','바삭한 소 내장 튀김이 국물에 녹아드는 우동이에요.',
+ {tb:[3.34,118,'A270206/27115845'],h:['9-22:30','9-15:30,17:30-22:30','9-15:30,17:30-22:30','x'],s:'uull',v:[['또떠남','DK0XrbsnXUo','strongly recommends kasu udon in Shinsekai','신세카이 카스우동을 강력 추천해요']],q:['No bookings, 06-6556-7871','예약 불가, 06-6556-7871'],p:['About ¥1,000, cards OK','약 ¥1,000, 카드 가능'],w:['14 seats. Everyone has to order. Closed Wed and Thu','14석. 1인 1주문. 수, 목 휴무'],t:''}],
+['maruyoshi','tennoji','eat','abn','plate','Grill Maruyoshi','그릴 마루요시','グリルマルヨシ あべの',
+ 'Old-style cabbage rolls and hamburg steak, near Harukas.','하루카스 근처의 옛날식 양배추롤과 함박이에요.',
+ {tb:[3.49,1119,'A270203/27056274'],h:['11-15:30,16:30-22','11-15,17-22','x','?'],s:'uull',v:[['あの店主に会いに行こう','1cBFRXTQaBs',0,0]],b:['Online or 050-5595-9706','온라인 또는 050-5595-9706'],p:['¥1,000 to ¥3,000','¥1,000~3,000'],g:['Kids’ menu. Tabelog top 100 for yoshoku, 2022','어린이 메뉴. 2022 타베로그 양식 백명점'],w:['24 seats. Closed Tuesdays and one early Wednesday a month','24석. 화요일과 매달 첫째나 둘째 수요일 휴무'],t:'rain gma kids book'}],
+['yamachan','tennoji','eat','abn','tako','Takoyaki Yamachan','타코야키 야마짱 본점','やまちゃん 本店 あべの',
+ 'Soft takoyaki with the flavor in the batter. Try it with no sauce first.','반죽에 육수 맛이 밴 타코야키예요. 먼저 소스 없이 드세요.',
+ {tb:[3.49,1450,'A270203/27002750'],h:['11-22','11-22','11-22','11-23'],s:'llll',v:[['멘스케','FAZyXueHIfw','chicken stock makes it richer. Order it plain for the batter','닭 육수라 더 진하대요. 아무것도 안 뿌린 걸 추천해요'],['dazuoTV','apyRLOvPltU',0,0]],q:['Takeout, 06-6622-5307','포장, 06-6622-5307'],p:['Under ¥1,000, cash','¥1,000 이하, 현금'],g:['Closed only on Jan 1','1월 1일만 쉬어요'],w:['Indoor seats are suspended','매장 안 자리는 쉬고 있어요'],t:'kids'}],
+['niji','tennoji','eat','ten','curry','Niji no Hotoke curry','니지노호토케 카레','虹の仏 天王寺',
+ 'Osaka-style spice curry, the top score in this region.','오사카식 스파이스 카레예요. 이 지역에서 점수가 가장 높아요.',
+ {tb:[3.81,1255,'A270203/27066977'],h:['11:30-14','11:30-14','11:30-14,18-21','11:30-14,18-21'],s:'uuuu',q:['No bookings. Closes when sold out','예약 불가. 다 팔리면 닫아요'],p:['¥1,000 to ¥2,000, cash or PayPay','¥1,000~2,000, 현금 또는 페이페이'],w:['19 seats. Lunch only on Sundays and Mondays','19석. 일, 월요일은 점심만'],t:''}],
+// TENNOJI sweets
+['sennariya','tennoji','sweet','ssk','juice','Sennariya Coffee','센나리야 커피','千成屋珈琲 新世界',
+ 'The café where mixed juice was born, in Janjan lane.','믹스주스가 태어난 잔잔요코초의 옛날 다방이에요.',
+ {tb:[3.63,900,'A270206/27017860'],h:['9-19','11:30-19','11:30-19','11:30-19'],s:'uull',v:[['おまめ','2y9xDRVBvKs',0,0],['ぶらぶらBurabura','T2uPBUsG-JE',0,0]],q:['No bookings, 06-6645-1303','예약 불가, 06-6645-1303'],p:['¥1,000 to ¥2,000, cards OK','¥1,000~2,000, 카드 가능'],g:['34 seats, kids OK','34석, 아이 가능'],t:'gma kids'}],
+['shimaya','tennoji','sweet','abn','potato','Shimaya sweet potato','시마야 고구마 맛탕','大学いも 嶋屋 本店 あべの',
+ 'Candied sweet potato, hot and glossy.','뜨끈하고 반질반질한 고구마 맛탕이에요.',
+ {tb:[3.66,703,'A270203/27002721'],h:'9:30-20',s:'uull',q:['Takeout, 06-6621-7167','포장, 06-6621-7167'],p:['Under ¥1,000, cash or PayPay','¥1,000 이하, 현금 또는 페이페이'],g:['A taste Grandma will know','할머니께도 익숙한 맛이에요'],t:'gma kids'}],
+['endo','tennoji','sweet','abn','crepe','Crepe Endo, Abeno','크레페 엔도 아베노점','クレープとお菓子えんどう 阿倍野店',
+ 'Crêpes with cloud-light cream from three sisters.','세 자매가 만드는 생크림이 가벼운 크레페예요.',
+ {tb:[3.53,253,'A270203/27144092'],h:'12-19',s:'uuuu',v:[['MACSKADO','VCLVhLprmH8','worth the line, at the Minamitanabe shop','미나미타나베점, 줄 설 만하대요'],['彼女の仕事場','XeZWM4-O2tA',0,0]],q:['No bookings','예약 불가'],p:['Under ¥1,000, cash or PayPay','¥1,000 이하, 현금 또는 페이페이'],w:['Irregular days off, posted on Instagram','쉬는 날이 불규칙하고 인스타그램에 올라와요'],t:'kids'}],
+['namiyoshi','tennoji','sweet','daikoku','dango','Namiyoshian','나미요시안 본점','浪芳庵 本店 敷津東',
+ 'Seared mitarashi dango with the sauce inside, in a garden café.','소스가 안에 든 구운 당고예요. 정원이 보이는 카페가 있어요.',
+ {tb:[3.53,785,'A270202/27051092'],h:['11-18','11-17:30','11-17:30','x'],s:'uull',v:[['oishii mood','2k58HiQsvkk',0,0]],b:['1F café is by booking only. 2F is first come','1층 카페는 예약제, 2층은 온 순서대로예요'],p:['¥1,000 to ¥3,000, cards OK','¥1,000~3,000, 카드 가능'],g:['Calm, between Namba and Shinsekai','난바와 신세카이 사이, 차분해요'],w:['Closed Wednesdays. 26 seats','수요일 휴무. 26석'],t:'gma kids book'}],
+['alcyont','tennoji','sweet','ten','tea','Alcyon Tea Table','알시온 티 테이블 덴노지','アルション ティーテーブル 天王寺MIO',
+ 'The Hozenji crêpe house’s tea room, in Tennoji MIO 2F.','호젠지 크레이프집의 티룸, 덴노지 미오 2층이에요.',
+ {tb:[3.54,282,'A270203/27124565'],h:'11-21',s:'llll',q:['No bookings. Last food order 20:00','예약 불가. 음식 마지막 주문 20:00'],p:['¥1,000 to ¥2,000, cards OK','¥1,000~2,000, 카드 가능'],g:['37 seats, inside the station mall','37석, 역 쇼핑몰 안'],t:'rain gma kids'}],
+// ---------------- EXTRA sights
+['castle','extra','see','csl','castle','Osaka Castle','오사카성 천수각','大阪城 天守閣',
+ 'The main tower, museum and a wide park with moats.','천수각과 박물관, 해자가 있는 넓은 공원이에요.',
+ {h:'9-18',s:'llll',g:['Ask staff for the elevator. Road train to the gate, 5 wheelchairs to borrow','직원에게 엘리베이터를 물어보세요. 정문까지 로드트레인, 휠체어 5대 대여'],w:['Long walk from any station. Arrive near opening','어느 역에서든 많이 걸어요. 문 열 때 가세요'],t:'kids gma'}],
+['gozabune','extra','see','csl','boat','Gozabune moat boat','오사카성 고자부네','大阪城御座船',
+ 'A gold boat around the castle moat, 20 minutes.','금빛 배로 해자를 20분 돌아요.',
+ {h:['x','10-16:30','10-16:30','10-16:30'],s:'ccll',p:['¥1,800. Ages 6 to 15 ¥900, 65 and up ¥1,200','¥1,800. 6~15세 ¥900, 65세 이상 ¥1,200'],v:[['오다마ODAMA','K8DEJc9I9q4','buy the ticket first, because a late arrival can wait 2 to 3 hours','표부터 사래요. 늦으면 2~3시간 기다려요']],q:['Tickets from 9:30','9:30부터 판매'],g:['Seated the whole way','내내 앉아서 가요'],t:'gma kids'}],
+['nakkaart','extra','see','hotel','museum','Nakanoshima Museum of Art','나카노시마 미술관','大阪中之島美術館',
+ 'A black cube of a museum, with Edo prints from the British Museum now.','검은 상자 모양 미술관이에요. 지금 대영박물관 우키요에전을 해요.',
+ {h:['?','10-17','?','?'],s:'ucuu',p:['¥2,300. Ages 6 to 15 ¥500','¥2,300. 6~15세 ¥500'],v:[['책쓰는 미식가','Q1mIy__HrAw','a calm day of museums and riverside cafés','미술관과 강변 카페로 보내는 차분한 하루래요']],g:['Close to the hotel. Kids Day on Jan 4','호텔에서 가까워요. 1월 4일은 키즈데이'],w:['Only Jan 4 was checked','1월 4일만 확인했어요'],t:'rain gma kids'}],
+['kaiyukan','extra','see','bay','whale','Kaiyukan aquarium','가이유칸 수족관','海遊館',
+ 'A whale shark in a giant tank, all indoors.','고래상어가 있는 거대한 실내 수족관이에요.',
+ {h:['o','o','o','o'],s:'lcll',p:['About ¥2,700 to ¥3,500, by date','날짜에 따라 약 ¥2,700~3,500'],b:['Book a timed e-ticket online','온라인으로 시간 지정 표를 사세요'],g:['Elevator to the top, free wheelchair. Jan 4 opens at 9:00','꼭대기까지 엘리베이터, 휠체어 무료. 4일은 9시 오픈'],w:['About 30 minutes from Namba or Umeda','난바나 우메다에서 30분쯤'],t:'rain gma kids book'}],
+['solaniwa','extra','see','bay','spa','Solaniwa Onsen','소라니와 온천','空庭温泉 OSAKA BAY TOWER',
+ 'Yukata, hot springs, a rooftop garden and food in one building.','유카타, 온천, 옥상 정원, 식당이 한 건물에 있어요.',
+ {h:'11-23',s:'llll',p:['About ¥2,300 to ¥3,600, by date','날짜에 따라 약 ¥2,300~3,600'],v:[['김계정','4Se-7SOrkp4','a family stayed 6 hours and said it was worth the price','가족이 6시간 있었고 값어치를 했대요']],g:['The easiest wet-day plan for all ages','비 오는 날 온 가족에게 가장 편해요'],w:['Tattoos must be covered with their stickers','문신은 전용 스티커로 가려야 해요'],t:'rain gma kids'}],
+// EXTRA food
+['kome710','extra','eat','csl','set','710 GARDEN','710 가든','710 GARDEN なノにわ 大阪城',
+ 'Rice sets with natto, seafood or pork, beside the castle.','성 옆의 낫토, 해산물, 돼지고기 정식이에요.',
+ {tb:[3.43,99,'A270104/27147639'],h:'11-20',s:'lcll',v:[['おとらべる','F8VrIwCCpfg','“全部美味しい”, all of it was good','“全部美味しい”, 다 맛있었대요']],b:['Tabelog or 050-5456-1906','타베로그 또는 050-5456-1906'],p:['About ¥1,400','약 ¥1,400'],w:['Small staff, slow at noon','직원이 적어 점심에 느려요'],t:'gma kids book'}],
+['shuhari','extra','eat','csl','soba','Shuhari','슈하리 다니마치점','守破離 谷町四丁目店',
+ 'Handmade soba, a short walk from the castle.','성에서 가까운 수타 소바예요.',
+ {tb:[3.65,1299,'A270104/27017751'],h:'11:30-15',s:'uull',v:[['お散歩グルメ','2iTfjXMMU4M',0,0]],q:['No lunch bookings. Call first, 06-6944-8808','점심 예약 불가. 먼저 전화하세요, 06-6944-8808'],p:['¥1,000 to ¥3,000','¥1,000~3,000'],w:['Dinner hours not checked','저녁 시간은 확인 못 했어요'],t:'gma'}],
+['ajikuraya','extra','eat','ueh','oko','Ajikuraya','아지쿠라야','お好み焼き あじくらや 上本町',
+ 'The okonomiyaki a Korean food show picked as Osaka’s best.','〈또간집〉이 오사카 최고로 뽑은 오코노미야키예요.',
+ {tb:[3.60,638,'A270205/27103780'],h:['?','?','11-24','11-24'],s:'uull',v:[['또간집','ER8NwhJ6yH4','chosen as the best in Osaka','오사카 1등으로 뽑았어요'],['민경장군','NL45YJBwDj8','went there too','여기도 다녀왔어요']],b:['Tabelog or 06-6764-5213','타베로그 또는 06-6764-5213'],p:['¥2,000 to ¥4,000','¥2,000~4,000'],g:['70 seats, children welcome','70석, 아이 환영'],w:['Closed over New Year, dates not given. Call first','새해 휴무인데 날짜가 없어요. 먼저 전화하세요'],t:'kids book'}],
+['deserted','extra','eat','hotel','ramen','Most Deserted Ramen Bar','세상에서 가장 한가한 라멘집','世界一暇なラーメン屋 中之島',
+ 'Rich ramen in a stylish room, busy despite the name.','이름과 달리 늘 붐비는 세련된 라멘집이에요.',
+ {tb:[3.69,2591,'A270102/27077402'],h:'o',s:'uull',v:[['정준하','J1jUm4x2EmU','the first place they think of in Osaka','오사카 하면 가장 먼저 떠오른대요']],q:['No bookings. Lines up at lunch','예약 불가. 점심에 줄'],p:['About ¥1,000','약 ¥1,000'],g:['Table seats, close to the hotel','테이블석, 호텔에서 가까워요'],t:'kids gma'}],
+['lashang','extra','eat','hotel','dim','La Shang Sen','라샹센','熱香森 LA SHANG SEN 大阪',
+ 'Chinese lunch, a short walk from the hotel.','호텔에서 걸어가는 중식 점심이에요.',
+ {tb:[3.67,0,null],h:'11:30-15',s:'uull',b:['Book on its own site','공식 사이트에서 예약'],p:['¥1,000 to ¥2,000','¥1,000~2,000'],w:['Order food by 14:00','음식 주문은 14시까지'],t:'gma book'}],
+['kyutaro','extra','eat','hotel','udon','Udon Kyutaro','우동 큐타로 혼마치','うどん 久太郎 本町',
+ 'Thick udon in clear broth, for breakfast.','맑은 국물의 굵은 우동, 아침 메뉴예요.',
+ {tb:[3.81,2505,'A270106/27100801'],h:'7-10',s:'uuuu',v:[['하이갱스','LNnqLeGk9es','really good, full of people on their way to work','정말 맛있고 출근길 사람들로 가득하대요']],q:['Line up','줄 서기'],p:['Under ¥1,000','¥1,000 이하'],w:['Standing only, 10 places. Closes some weekdays','서서 먹는 10자리. 쉬는 평일이 있어요'],t:''}],
+['wannamanna','extra','eat','tenma','dim','wanna manna','와나마나 미나미모리마치','ワナマナ 南森町店',
+ 'Warm soy milk soup, egg crêpes and rice rolls for breakfast.','따뜻한 두유 수프와 단빙, 주먹밥 아침이에요.',
+ {tb:[3.48,330,'A270103/27122238'],h:['x','7-17:30','7-17:30','7-17:30'],s:'llll',v:[['하이갱스','LNnqLeGk9es','the best breakfast they had in Osaka','오사카에서 먹은 최고의 아침이래요']],q:['No bookings, 22 seats','예약 불가, 22석'],p:['¥1,000 to ¥2,000','¥1,000~2,000'],w:['Closed Sundays','일요일 휴무'],t:'gma kids'}],
+// EXTRA sweets
+['kitahama','extra','sweet','kth','tea','Kitahama Retro','기타하마 레트로','北浜レトロ',
+ 'English tea and cake in a 1912 brick house by the river.','1912년 벽돌집에서 마시는 영국식 홍차와 케이크예요.',
+ {tb:[3.68,1335,'A270102/27000121'],h:['?','?','11-19','11-19'],s:'uuuu',q:['No bookings, 40 seats','예약 불가, 40석'],p:['¥1,000 to ¥4,000, cash only','¥1,000~4,000, 현금만'],w:['It closes over New Year, dates not given. The tea room is upstairs','새해에 쉬는데 날짜가 없어요. 티룸은 2층이에요'],t:''}],
+['citybakery','extra','sweet','hotel','bread','THE CITY BAKERY','더 시티 베이커리 나카노시마','THE CITY BAKERY 中之島フェスティバルプラザ',
+ 'Pretzel croissants at real tables, for all seven.','일곱 명이 앉을 수 있는 프레첼 크루아상 카페예요.',
+ {tb:[3.53,272,'A270102/27141229'],h:'o',s:'uuuu',q:['No bookings','예약 불가'],p:['¥1,000 to ¥2,000','¥1,000~2,000'],g:['100 seats, near the hotel. Weekdays from 7:30','100석, 호텔 근처. 평일 7:30부터'],t:'rain gma kids'}],
+['shizuku','extra','sweet','hotel','daifuku','Mochisho Shizuku','모치쇼 시즈쿠 신마치','餅匠しづく 新町店',
+ 'Delicate mochi sweets in a gallery-like shop.','갤러리 같은 가게의 섬세한 모찌예요.',
+ {tb:[3.75,1204,'A270201/27024632'],h:'10:30-18',s:'uuuu',g:['Between the hotel and Shinsaibashi','호텔과 신사이바시 사이예요'],p:['¥1,000 to ¥2,000','¥1,000~2,000'],w:['8 seats. The tea room is by booking only','8석. 안쪽 다실은 예약제'],t:''}]
+];
+
+const $=i=>document.getElementById(i),P=Object.fromEntries(L.map(p=>[p[0],p]));
+const T={
+days:[['Jan 3','Sun','1월 3일','일'],['Jan 4','Mon','1월 4일','월'],['Jan 5','Tue','1월 5일','화'],['Jan 6','Wed','1월 6일','수']],
+cat:{see:['Places to see','볼 곳'],eat:['Food','밥'],sweet:['Desserts','디저트']},
+tag:{rain:['☔','Indoors or covered','비 와도 OK'],gma:['👵','Easy for Grandma','할머니도 편한 곳'],kids:['🧒','Good with kids','아이와'],book:['📞','Can book','예약 가능']}};
+const st={l:'en',r:'kita',d:0,t:-1,f:[]};
+try{const s=JSON.parse(localStorage.getItem('osaka-regions')||'{}');if(s.l)st.l=s.l;else if(/^ko/i.test(navigator.language))st.l='ko';if(REG[s.r])st.r=s.r}catch(e){if(/^ko/i.test(navigator.language))st.l='ko'}
+const GUIDE=/github\.io$|^localhost$/.test(location.hostname);
+{const u=new URLSearchParams(location.search),d=+u.get('day')-3;if(['ko','en'].includes(u.get('lang')))st.l=u.get('lang');st.u=d>=0&&d<4?d:-1}
+const t=(a,b)=>st.l=='ko'?b:a,tt=a=>a[st.l=='ko'?1:0];
+// Osaka time, whatever the phone is set to
+function now(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+ const d=p.day-3;return p.year==2027&&p.month==1&&d>=0&&d<4?{d,m:p.hour*60+p.minute}:null}
+{const n=now();if(st.u>=0)st.d=st.u;else if(n)st.d=n.d}
+const mins=s=>{const[a,b]=s.split(':');return a*60+(+b||0)};
+const hm=m=>{m=m%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const spec=(p,d)=>Array.isArray(p[10].h)?p[10].h[d]:p[10].h;
+// returns open | later | shut | closed | unknown for the chosen day and time
+function state(p){const h=spec(p,st.d);if(h=='x')return'closed';if(st.t<0)return h=='?'?'unknown':'open';if(h=='?'||h=='o')return'unknown';
+ const R=h.split(',').map(x=>x.split('-').map(mins));if(R.some(([a,b])=>st.t>=a&&st.t<b))return'open';return R.some(([a])=>st.t<a)?'later':'shut'}
+function hours(p,d){const h=spec(p,d),s=p[10].s[d];
+ if(h=='x')return['x',s=='c'?t('Closed','휴무'):t('Regular day off','정기 휴무')];
+ if(h=='?')return['u',t('Hours not confirmed','시간 확인 안 됨')];
+ const v=h=='o'?(s=='c'?t('Open','영업'):t('Usually open','보통 영업')):(p[10].r?t('About ','약 '):'')+h.split(',').map(x=>x.split('-').map(y=>hm(mins(y))).join('~')).join(', ');
+ return[s,v]}
+const sure={c:['New Year hours confirmed','새해 영업 확인'],l:['usual hours, likely open','평소 시간, 영업할 듯'],u:['usual hours, New Year not confirmed','평소 시간, 새해 영업은 미확인']};
+const art=k=>X[k]&&!BG[k]?'<svg viewBox="0 0 320 200" aria-hidden="true">'+X[k]+'</svg>':X[k]||G[k]?'<svg viewBox="0 0 320 200" aria-hidden="true"><path d="M0 0h320v200H0z" fill="'+(BG[k]||'#d8e2e6')+'"/>'+(X[k]||G[k])+'</svg>':'<svg viewBox="330 60 540 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+(SC[k]||SC.city)()+'</svg>';
+const gm=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p[7]+' 大阪');
+const li=(e,h)=>'<li><span aria-hidden="true">'+e+'</span><span>'+h+'</span></li>';
+const A1=(u,x)=>'<a href="'+u+'" target="_blank" rel="noopener">'+x+'</a>';
+const opened=new Set;
+function card(p){const[id,,,a,pic,en,ko,ja,de,dk,o]=p,s=state(p),[k,hv]=hours(p,st.d);let b='';
+ const lab=s=='later'?t('Opens later: ','아직 안 열었어요: '):s=='shut'?t('Closed by then: ','문 닫은 시간: '):'';
+ if(o.tb)b+=li('⭐',(o.tb[2]?A1('https://tabelog.com/osaka/A2701/'+o.tb[2]+'/','Tabelog '+o.tb[0].toFixed(2)):'Tabelog '+o.tb[0].toFixed(2))+(o.tb[1]?t(', '+o.tb[1].toLocaleString()+' reviews',', 후기 '+o.tb[1].toLocaleString()+'개'):''));
+ for(const v of o.v||[])b+=li('📺',A1('https://www.youtube.com/watch?v='+v[1],v[0])+(v[2]?': '+t(v[2],v[3]):t(' features it','에 나와요')));
+ b+=li('🕒','<span class="wk">'+[0,1,2,3].map(d=>{const[q,w]=hours(p,d);return'<span class="'+(d==st.d?'on ':'')+(q=='x'?'no':'')+'"><b>'+t(T.days[d][0],T.days[d][2])+'</b> '+w+'</span>'}).join('')+'</span>'+(k!='x'&&sure[k]&&hours(p,st.d)[0]!='x'&&spec(p,st.d)!='?'?'<small>'+t(T.days[st.d][0],T.days[st.d][2])+': '+tt(sure[k])+'</small>':''));
+ for(const[q,e]of[['b','📞'],['q','🚶'],['p','💴'],['g','✅'],['w','⚠️']])if(o[q])b+=li(e,tt(o[q]));
+ return'<article class="pl '+s+'" id="p-'+id+'"><button class="top" aria-expanded="'+opened.has(id)+'" data-id="'+id+'"><span class="ph">'+art(pic)+'</span><span class="tx"><span class="nm">'+t(en,ko)+'</span><span class="local" lang="ja">'+ja.split(' ').slice(0,id=='castle'||id=='janjan'?1:3).join(' ')+'</span><span class="d">'+t(de,dk)+'</span><span class="ln">'+(o.tb?'<b>⭐ '+o.tb[0].toFixed(2)+'</b>':'')+'<span>📍 '+tt(A[a])+'</span></span><span class="hr '+(k=='x'?'x':s=='open'?k:s=='unknown'?'u':'x')+'">🕒 '+lab+hv+(k=='u'&&s=='open'?t(', check first',', 먼저 확인'):'')+'</span></span><span class="ar" aria-hidden="true"></span></button><div class="more"><ul>'+b+'</ul><a class="btn" href="'+gm(p)+'" target="_blank" rel="noopener">'+t('Open in Google Maps','구글 지도에서 보기')+'</a></div></article>'}
+const ord={open:0,later:1,unknown:1,shut:2,closed:3};
+function list(){const R=L.filter(p=>p[1]==st.r),ok=p=>st.f.every(f=>(p[10].t||'').split(' ').includes(f));let h='',n=0;
+ for(const c of['see','eat','sweet']){const a=R.filter(p=>p[2]==c&&ok(p)).map((p,i)=>[p,i]).sort((x,y)=>ord[state(x[0])]-ord[state(y[0])]||x[1]-y[1]).map(x=>x[0]);n+=a.length;
+  h+='<section id="'+c+'"><h2>'+tt(T.cat[c])+'<span>'+a.length+'</span></h2>'+(a.length?'<div class="gr">'+a.map(card).join('')+'</div>':'<p class="none">'+t('Nothing matches. Turn off a filter.','맞는 곳이 없어요. 조건을 하나 꺼 보세요.')+'</p>')+'</section>'}
+ $('list').innerHTML=h}
+function draw(){const k=st.l=='ko',R=REG[st.r];document.documentElement.lang=st.l;document.title=t('Osaka by region','오사카 지역별 가이드');
+ $('tabs').innerHTML=Object.entries(REG).map(([i,r])=>'<button role="tab" data-r="'+i+'" aria-selected="'+(i==st.r)+'">'+(r.tab?tt(r.tab):t(r.en,r.ko))+'</button>').join('');
+ $('lang').innerHTML='<button data-l="ko" aria-pressed="'+k+'">한국어</button><button data-l="en" aria-pressed="'+!k+'">EN</button>';
+ $('cover').innerHTML='<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+SC[R.cv]()+'</svg><b lang="ja">'+R.ja+'</b>';
+ $('hd').innerHTML='<h1>'+t(R.en,R.ko)+'</h1><p class="sub">'+tt(R.sub)+'</p><p class="lead">'+tt(R.lead)+'</p>';
+ $('go').innerHTML=R.go.map(([n,a])=>'<div><h3>'+tt(n)+'</h3><ol>'+a.map(i=>'<li><button data-j="'+i+'">'+t(P[i][5],P[i][6])+'</button></li>').join('')+'</ol></div>').join('');
+ const n=now();
+ $('days').innerHTML=T.days.map((d,i)=>'<button data-d="'+i+'" aria-pressed="'+(i==st.d)+'">'+t(d[0]+' <small>'+d[1]+'</small>',d[2].slice(3)+' <small>'+d[3]+'</small>')+'</button>').join('');
+ $('time').innerHTML='<option value="-1">'+t('Any time','시간 상관없음')+'</option>'+(n?'<option value="now">'+t('Open now','지금 영업 중')+'</option>':'')+[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].map(h=>'<option value="'+h*60+'">'+t('Open at ','')+hm(h*60)+t('','에 영업')+'</option>').join('');$('time').value=st.now?'now':st.t;$('tl').textContent=t('Time','시간');
+ $('flt').innerHTML=Object.entries(T.tag).map(([i,x])=>'<button data-f="'+i+'" aria-pressed="'+st.f.includes(i)+'">'+x[0]+' '+t(x[1],x[2])+'</button>').join('');
+ $('jump').innerHTML=Object.entries(T.cat).map(([i,x])=>'<a href="#'+i+'">'+tt(x)+'</a>').join('');
+ $('fine').innerHTML=t('Checked on January 2, 2027. New Year hours can change, so call or open the map link before a long walk. Stars are Tabelog scores out of 5. On Tabelog, 3.5 and up is already very good. Comments beside 📺 come from the video’s subtitles.','2027년 1월 2일에 확인했어요. 새해 영업시간은 바뀔 수 있으니 멀리 걷기 전에 전화하거나 지도를 열어 보세요. 별점은 5점 만점 타베로그 점수이고, 3.5가 넘으면 아주 좋은 편이에요. 📺 옆의 말은 영상 자막에서 옮겼어요.');
+ if(GUIDE){document.body.classList.add('g');$('nav').hidden=false;const h='../?lang='+st.l+'#jan'+(st.d+3);$('nav').innerHTML='<a href="'+h+'">'+t('Plan','일정')+'</a><a href="'+h+'/food">'+t('Food map','맛집 지도')+'</a><a aria-current="page" href="#'+st.r+'">'+t('By area','동네별')+'</a><a href="'+h+'/prep">'+t('To do','준비')+'</a>'}
+ list();try{localStorage.setItem('osaka-regions',JSON.stringify({l:st.l,r:st.r}))}catch(e){}}
+function region(r){st.r=r;draw();if($('bar').getBoundingClientRect().top<=0)scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.r){region(d.r);try{history.replaceState(null,'','#'+d.r)}catch(x){}}
+ else if(d.l){st.l=d.l;draw()}
+ else if(d.d){st.d=+d.d;if(st.now){st.now=0;st.t=-1}draw()}
+ else if(d.f){const i=st.f.indexOf(d.f);i<0?st.f.push(d.f):st.f.splice(i,1);draw()}
+ else if(d.id){const o=b.getAttribute('aria-expanded')!='true';b.setAttribute('aria-expanded',o);o?opened.add(d.id):opened.delete(d.id)}
+ else if(d.j){st.f=[];opened.add(d.j);draw();$('p-'+d.j).scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+$('time').addEventListener('change',e=>{const v=e.target.value;if(v=='now'){const n=now();st.now=1;st.t=n.m;st.d=n.d}else{st.now=0;st.t=+v}draw()});
+const hash=()=>{const h=location.hash.slice(1);if(REG[h]&&h!=st.r)region(h)};addEventListener('hashchange',hash);
+if(REG[location.hash.slice(1)])st.r=location.hash.slice(1);draw();
+
+}
+</script></body></html>
