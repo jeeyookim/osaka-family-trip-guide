@@ -39,6 +39,7 @@ h2{font-size:clamp(32px,5vw,44px);line-height:1.1;margin:0;padding:34px 0 12px;b
 .none{color:var(--mute)}#fine{font-size:14px;color:var(--mute);margin:34px 0 0;padding:16px 0 40px;border-top:1px solid var(--ink);max-width:80ch}
 /* the guide's own menu, shown when this page sits next to the guide */
 body.g{padding-bottom:calc(64px + env(safe-area-inset-bottom))}#nav{position:fixed;inset:auto 0 0;z-index:30;background:var(--bg);border-top:1px solid var(--ink);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}#nav[hidden]{display:none}#nav a{flex:1;max-width:190px;height:56px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;color:var(--mute);border-top:4px solid transparent;margin-top:-1px;white-space:nowrap}#nav [aria-current]{color:var(--ink);font-weight:700;border-color:var(--red)}
+[hidden]{display:none!important}
 </style></head><body>
 <div id="bar"><div class="wrap"><nav id="tabs" role="tablist"></nav><div id="lang"></div></div></div>
 <header id="cover"></header>
@@ -208,9 +209,6 @@ const L=[
 ['motomura','kita','eat','osakast','katsu','Gyukatsu Motomura, LUCUA','규카츠 모토무라 루쿠아점','牛かつもと村 ルクア大阪店',
  'Beef cutlet you finish on a hot stone.','돌판에 직접 익혀 먹는 규카츠예요.',
  {tb:[3.19,213,'A270101/27100613'],h:'11-23',s:'llll',v:[['대추남','6PwX-47P3k0','tasty, but a 1 to 2 hour line','맛있지만 1~2시간 줄'],['현주zip','mzlxS63DtF0','prefers Tomita in Namba','난바의 토미타가 더 낫대요']],q:['No bookings','예약 불가'],p:['¥1,500 to ¥4,000','¥1,500~4,000'],w:['Low score for the line. Tomita in Minami is the better one','줄에 비해 점수가 낮아요. 미나미의 토미타가 나아요'],t:'rain'}],
-['kio','kita','eat','umeda','ramen','Kio ramen','라멘 키오','九州らーめん亀王 梅田',
- 'The tomato ramen Korean visitors line up for.','한국 여행자들이 줄 서는 토마토 라멘이에요.',
- {h:'o',s:'uuuu',v:[['또떠남','DK0XrbsnXUo','picks the tomato ramen','토마토 라멘을 꼽아요'],['여행톡톡','iLnIhWDbbPQ','says to go right at 11:00','11시에 맞춰 가라고 해요'],['현주zip','mzlxS63DtF0','a line formed 30 minutes after opening','오픈 30분 뒤부터 줄이 생겼대요']],p:['About ¥1,000','약 ¥1,000'],w:['Score and hours not checked. Many branches, so open the map link','점수와 영업시간은 확인 못 했어요. 지점이 많으니 지도를 열어 보세요'],t:'kids'}],
 // KITA sweets
 ['grenier','kita','sweet','umeda','mille','Grenier','그르니에 우메다','グルニエ 梅田',
  'Mille-feuille under a crackling burnt-sugar lid.','설탕을 태워 바삭하게 덮은 밀푀유예요.',
@@ -503,22 +501,23 @@ function card(p){const[id,,,a,pic,en,ko,ja,de,dk,o]=p,s=state(p),[k,hv]=hours(p,
  return'<article class="pl '+s+'" id="p-'+id+'"><button class="top" aria-expanded="'+opened.has(id)+'" data-id="'+id+'"><span class="ph">'+art(pic)+'</span><span class="tx"><span class="nm">'+t(en,ko)+'</span><span class="local" lang="ja">'+ja.split(' ').slice(0,id=='castle'||id=='janjan'?1:3).join(' ')+'</span><span class="d">'+t(de,dk)+'</span><span class="ln">'+(o.tb?'<b>⭐ '+o.tb[0].toFixed(2)+'</b>':'')+'<span>📍 '+tt(A[a])+'</span></span><span class="hr '+(k=='x'?'x':s=='open'?k:s=='unknown'?'u':'x')+'">🕒 '+lab+hv+(k=='u'&&s=='open'?t(', check first',', 먼저 확인'):'')+'</span></span><span class="ar" aria-hidden="true"></span></button><div class="more"><ul>'+b+'</ul><a class="btn" href="'+gm(p)+'" target="_blank" rel="noopener">'+t('Open in Google Maps','구글 지도에서 보기')+'</a></div></article>'}
 const ord={open:0,later:1,unknown:1,shut:2,closed:3};
 function list(){const R=L.filter(p=>p[1]==st.r),ok=p=>st.f.every(f=>(p[10].t||'').split(' ').includes(f));let h='',n=0;
- for(const c of['see','eat','sweet']){const a=R.filter(p=>p[2]==c&&ok(p)).map((p,i)=>[p,i]).sort((x,y)=>ord[state(x[0])]-ord[state(y[0])]||x[1]-y[1]).map(x=>x[0]);n+=a.length;
+ for(const c of GUIDE?['see']:['see','eat','sweet']){const a=R.filter(p=>p[2]==c&&ok(p)).map((p,i)=>[p,i]).sort((x,y)=>ord[state(x[0])]-ord[state(y[0])]||x[1]-y[1]).map(x=>x[0]);n+=a.length;
   h+='<section id="'+c+'"><h2>'+tt(T.cat[c])+'<span>'+a.length+'</span></h2>'+(a.length?'<div class="gr">'+a.map(card).join('')+'</div>':'<p class="none">'+t('Nothing matches. Turn off a filter.','맞는 곳이 없어요. 조건을 하나 꺼 보세요.')+'</p>')+'</section>'}
- $('list').innerHTML=h}
+ // in the guide, restaurants live in its Eat part, so there is one list to keep right
+ $('list').innerHTML=h+(GUIDE?'<a class="btn" target="_top" href="../#jan'+(st.d+3)+'/food">🍜 '+t('Restaurants in every area','동네별 맛집 보기')+'</a>':'')}
 function draw(){const k=st.l=='ko',R=REG[st.r];document.documentElement.lang=st.l;document.title=t('Osaka by region','오사카 지역별 가이드');
  $('tabs').innerHTML=Object.entries(REG).map(([i,r])=>'<button role="tab" data-r="'+i+'" aria-selected="'+(i==st.r)+'">'+(r.tab?tt(r.tab):t(r.en,r.ko))+'</button>').join('');
  $('lang').innerHTML='<button data-l="ko" aria-pressed="'+k+'">한국어</button><button data-l="en" aria-pressed="'+!k+'">EN</button>';
  $('cover').innerHTML='<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+SC[R.cv]()+'</svg><b lang="ja">'+R.ja+'</b>';
  $('hd').innerHTML='<h1>'+t(R.en,R.ko)+'</h1><p class="sub">'+tt(R.sub)+'</p><p class="lead">'+tt(R.lead)+'</p>';
- $('go').innerHTML=R.go.map(([n,a])=>'<div><h3>'+tt(n)+'</h3><ol>'+a.map(i=>'<li><button data-j="'+i+'">'+t(P[i][5],P[i][6])+'</button></li>').join('')+'</ol></div>').join('');
+ $('go').hidden=GUIDE;$('jump').hidden=GUIDE;if(GUIDE)document.title=t('Sights by area','동네별 볼 곳');$('go').innerHTML=R.go.map(([n,a])=>'<div><h3>'+tt(n)+'</h3><ol>'+a.map(i=>'<li><button data-j="'+i+'">'+t(P[i][5],P[i][6])+'</button></li>').join('')+'</ol></div>').join('');
  const n=now();
  $('days').innerHTML=T.days.map((d,i)=>'<button data-d="'+i+'" aria-pressed="'+(i==st.d)+'">'+t(d[0]+' <small>'+d[1]+'</small>',d[2].slice(3)+' <small>'+d[3]+'</small>')+'</button>').join('');
  $('time').innerHTML='<option value="-1">'+t('Any time','시간 상관없음')+'</option>'+(n?'<option value="now">'+t('Open now','지금 영업 중')+'</option>':'')+[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].map(h=>'<option value="'+h*60+'">'+t('Open at ','')+hm(h*60)+t('','에 영업')+'</option>').join('');$('time').value=st.now?'now':st.t;$('tl').textContent=t('Time','시간');
  $('flt').innerHTML=Object.entries(T.tag).map(([i,x])=>'<button data-f="'+i+'" aria-pressed="'+st.f.includes(i)+'">'+x[0]+' '+t(x[1],x[2])+'</button>').join('');
  $('jump').innerHTML=Object.entries(T.cat).map(([i,x])=>'<a href="#'+i+'">'+tt(x)+'</a>').join('');
  $('fine').innerHTML=t('Checked on January 2, 2027. New Year hours can change, so call or open the map link before a long walk. Stars are Tabelog scores out of 5. On Tabelog, 3.5 and up is already very good. Comments beside 📺 come from the video’s subtitles.','2027년 1월 2일에 확인했어요. 새해 영업시간은 바뀔 수 있으니 멀리 걷기 전에 전화하거나 지도를 열어 보세요. 별점은 5점 만점 타베로그 점수이고, 3.5가 넘으면 아주 좋은 편이에요. 📺 옆의 말은 영상 자막에서 옮겼어요.');
- if(GUIDE&&self===top){document.body.classList.add('g');$('nav').hidden=false;const h='../?lang='+st.l+'#jan'+(st.d+3);$('nav').innerHTML='<a href="'+h+'">'+t('Plan','일정')+'</a><a href="'+h+'/food">'+t('Food map','맛집 지도')+'</a><a aria-current="page" href="#'+st.r+'">'+t('By area','동네별')+'</a><a href="'+h+'/prep">'+t('To do','준비')+'</a>'}
+ if(GUIDE&&self===top){document.body.classList.add('g');$('nav').hidden=false;const h='../?lang='+st.l+'#jan'+(st.d+3);$('nav').innerHTML='<a href="'+h+'">'+t('Plan','일정')+'</a><a href="'+h+'/food">'+t('Eat','맛집')+'</a><a aria-current="page" href="#'+st.r+'">'+t('Sights','볼 곳')+'</a><a href="'+h+'/prep">'+t('To do','준비')+'</a>'}
  list();try{localStorage.setItem('osaka-regions',JSON.stringify({l:st.l,r:st.r}))}catch(e){}}
 function region(r){st.r=r;draw();if($('bar').getBoundingClientRect().top<=0)scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
